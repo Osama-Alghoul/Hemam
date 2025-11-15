@@ -1,0 +1,57 @@
+Standard Git Ignore File
+
+Compiled source
+
+###################
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.a
+*.lib
+
+Packages
+
+############
+
+Python
+
+*.egg
+*.pyc
+*.pyo
+*.pyd
+.Python
+pycache/
+
+Node
+
+/node_modules
+/npm-debug.log
+/yarn-error.log
+
+Logs and Data
+
+#################
+*.log
+*.sql
+*.sqlite
+/dist
+/build
+/out
+
+OS Generated Files
+
+######################
+.DS_Store
+Thumbs.db
+
+Editor/IDE files (Add specific ones as needed)
+
+##################################################
+.vscode/
+.idea/
+*.swp
+*.bak
+*~
