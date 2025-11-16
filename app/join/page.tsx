@@ -211,7 +211,7 @@ export default function JoinPage() {
                     onClick={() => {
                       if (step < 4) setStep(step + 1)
                     }}
-                    className="flex-1 rounded-full bg-gradient-to-r from-secondary to-primary text-white font-bold"
+                    className="flex-1 rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
                   >
                     {step === 4 ? 'إرسال الطلب' : 'التالي'}
                   </Button>

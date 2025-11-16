@@ -68,7 +68,7 @@ export default function CampsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {openCamps.map((camp) => (
               <Card key={camp.id} className="overflow-hidden rounded-3xl hover:shadow-xl transition-shadow">
-                <div className="aspect-[5/3] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
+                <div className="aspect-5/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
                   <img
                     src={camp.image || "/placeholder.svg"}
                     alt={camp.title}
@@ -97,7 +97,7 @@ export default function CampsPage() {
                   </div>
                   <div className="flex gap-3">
                     <Link href={`/camps/${camp.id}`} className="flex-1">
-                      <Button className="w-full rounded-full bg-gradient-to-r from-secondary to-primary text-white font-bold">
+                      <Button className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold">
                         عرض التفاصيل
                       </Button>
                     </Link>

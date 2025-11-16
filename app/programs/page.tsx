@@ -59,7 +59,7 @@ export default function ProgramsPage() {
             {programs.map((program, index) => (
               <Link key={index} href={program.href}>
                 <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group">
-                  <div className="aspect-[4/3] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
+                  <div className="aspect-4/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
                     <img
                       src={program.image || "/placeholder.svg"}
                       alt={program.title}

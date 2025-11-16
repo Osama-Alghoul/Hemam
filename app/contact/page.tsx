@@ -154,7 +154,7 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       size="lg"
-                      className="w-full rounded-full bg-gradient-to-r from-secondary to-primary text-white font-bold"
+                      className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
                     >
                       إرسال الرسالة
                     </Button>

@@ -30,7 +30,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
       {/* Hero Image */}
       <section className="py-0">
         <div className="container mx-auto px-4">
-          <div className="aspect-[21/9] bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
+          <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
             <img
               src="/leadership-camp-banner.jpg"
               alt="مخيم القيادة الشبابية"
@@ -60,7 +60,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                     <h2 className="text-2xl font-bold mb-6">معلومات المخيم</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0">
                           <Calendar className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -69,7 +69,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0">
                           <MapPin className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -78,7 +78,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0">
                           <Users className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -87,7 +87,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
-                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center flex-shrink-0">
+                        <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0">
                           <Clock className="h-6 w-6 text-white" />
                         </div>
                         <div>
@@ -124,7 +124,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                         'بناء الثقة بالنفس',
                       ].map((skill, index) => (
                         <div key={index} className="flex items-center gap-3">
-                          <Award className="h-5 w-5 text-primary flex-shrink-0" />
+                          <Award className="h-5 w-5 text-primary shrink-0" />
                           <span className="text-muted-foreground">{skill}</span>
                         </div>
                       ))}
@@ -147,7 +147,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                         { day: 'اليوم السادس', activity: 'عرض المشاريع والحفل الختامي' },
                       ].map((item, index) => (
                         <div key={index} className="flex items-start gap-4 p-4 bg-muted/50 rounded-2xl">
-                          <div className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center flex-shrink-0 text-white font-bold">
+                          <div className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center shrink-0 text-white font-bold">
                             {index + 1}
                           </div>
                           <div>
@@ -243,7 +243,7 @@ export default function CampDetailPage({ params }: { params: Promise<{ id: strin
                       <Button
                         type="submit"
                         size="lg"
-                        className="w-full rounded-full bg-gradient-to-r from-secondary to-primary text-white font-bold"
+                        className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
                       >
                         تأكيد التسجيل
                       </Button>
