@@ -1,6 +1,5 @@
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
-import { FloatingRegisterButton } from '@/components/floating-register-button'
 import { Card, CardContent } from '@/components/ui/card'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
@@ -32,9 +31,6 @@ export default function ProgramsPage() {
 
   return (
     <>
-      <Navbar />
-      <FloatingRegisterButton />
-
       {/* Breadcrumb */}
       <div className="bg-muted/30 py-4">
         <div className="container mx-auto px-4">
@@ -47,7 +43,7 @@ export default function ProgramsPage() {
       </div>
 
       {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-accent via-secondary to-primary text-white">
+      <section className="py-16 bg-linear-to-br from-accent via-secondary to-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">برامجنا</h1>
           <p className="text-xl text-balance max-w-2xl mx-auto opacity-95">
@@ -63,7 +59,7 @@ export default function ProgramsPage() {
             {programs.map((program, index) => (
               <Link key={index} href={program.href}>
                 <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group">
-                  <div className="aspect-[4/3] bg-gradient-to-br from-accent/20 to-primary/20 overflow-hidden">
+                  <div className="aspect-[4/3] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
                     <img
                       src={program.image || "/placeholder.svg"}
                       alt={program.title}
@@ -94,8 +90,6 @@ export default function ProgramsPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }

@@ -40,8 +40,6 @@ export default function CampsPage() {
 
   return (
     <>
-      <Navbar />
-
       {/* Breadcrumb */}
       <div className="bg-muted/30 py-4">
         <div className="container mx-auto px-4">
@@ -54,7 +52,7 @@ export default function CampsPage() {
       </div>
 
       {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-accent via-secondary to-primary text-white">
+      <section className="py-16 bg-linear-to-br from-accent via-secondary to-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">مخيمات همم</h1>
           <p className="text-xl text-balance max-w-2xl mx-auto opacity-95">
@@ -70,7 +68,7 @@ export default function CampsPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {openCamps.map((camp) => (
               <Card key={camp.id} className="overflow-hidden rounded-3xl hover:shadow-xl transition-shadow">
-                <div className="aspect-[5/3] bg-gradient-to-br from-accent/20 to-primary/20 overflow-hidden">
+                <div className="aspect-[5/3] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
                   <img
                     src={camp.image || "/placeholder.svg"}
                     alt={camp.title}
@@ -124,7 +122,7 @@ export default function CampsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {closedCamps.map((camp) => (
               <Card key={camp.id} className="overflow-hidden rounded-3xl opacity-75">
-                <div className="aspect-[4/3] bg-gradient-to-br from-accent/20 to-primary/20 overflow-hidden relative">
+                <div className="aspect-4/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden relative">
                   <img
                     src={camp.image || "/placeholder.svg"}
                     alt={camp.title}
@@ -151,8 +149,6 @@ export default function CampsPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }

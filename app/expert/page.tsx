@@ -3,25 +3,14 @@ import { Footer } from '@/components/footer'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import Breadcrumb from '@/components/ui/breadcrumb'
 
 export default function ExpertPage() {
   return (
     <>
-      <Navbar />
-
-      {/* Breadcrumb */}
-      <div className="bg-muted/30 py-4">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Link href="/" className="hover:text-primary">الرئيسية</Link>
-            <span>/</span>
-            <span className="text-foreground">اسأل خبير</span>
-          </div>
-        </div>
-      </div>
-
+      <Breadcrumb item="استشارة خبير" />
       {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-accent via-secondary to-primary text-white">
+      <section className="py-16 bg-linear-to-br from-accent via-secondary to-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">اسأل خبير</h1>
           <p className="text-xl text-balance max-w-2xl mx-auto opacity-95">
@@ -119,8 +108,6 @@ export default function ExpertPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }

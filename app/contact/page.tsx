@@ -8,8 +8,6 @@ import { Phone, Mail, MapPin, Facebook, Twitter, Instagram, Youtube } from 'luci
 export default function ContactPage() {
   return (
     <>
-      <Navbar />
-
       {/* Breadcrumb */}
       <div className="bg-muted/30 py-4">
         <div className="container mx-auto px-4">
@@ -22,7 +20,7 @@ export default function ContactPage() {
       </div>
 
       {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-accent via-secondary to-primary text-white">
+      <section className="py-16 bg-linear-to-br from-accent via-secondary to-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">تواصل معنا</h1>
           <p className="text-xl text-balance max-w-2xl mx-auto opacity-95">
@@ -39,7 +37,7 @@ export default function ContactPage() {
             <div className="space-y-6">
               <Card className="rounded-3xl">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center mb-4">
                     <Phone className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="font-bold text-lg mb-2">الهاتف</h3>
@@ -50,7 +48,7 @@ export default function ContactPage() {
 
               <Card className="rounded-3xl">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center mb-4">
                     <Mail className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="font-bold text-lg mb-2">البريد الإلكتروني</h3>
@@ -61,7 +59,7 @@ export default function ContactPage() {
 
               <Card className="rounded-3xl">
                 <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center mb-4">
+                  <div className="w-12 h-12 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center mb-4">
                     <MapPin className="h-6 w-6 text-white" />
                   </div>
                   <h3 className="font-bold text-lg mb-2">العنوان</h3>
@@ -72,31 +70,31 @@ export default function ContactPage() {
                 </CardContent>
               </Card>
 
-              <Card className="rounded-3xl bg-gradient-to-br from-accent/10 to-primary/10">
+              <Card className="rounded-3xl bg-linear-to-br from-accent/10 to-primary/10">
                 <CardContent className="p-6">
                   <h3 className="font-bold text-lg mb-4">تابعنا على</h3>
                   <div className="flex gap-3">
                     <Link
                       href="#"
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+                      className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
                     >
                       <Facebook className="h-5 w-5 text-white" />
                     </Link>
                     <Link
                       href="#"
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+                      className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
                     >
                       <Twitter className="h-5 w-5 text-white" />
                     </Link>
                     <Link
                       href="#"
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+                      className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
                     >
                       <Instagram className="h-5 w-5 text-white" />
                     </Link>
                     <Link
                       href="#"
-                      className="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+                      className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
                     >
                       <Youtube className="h-5 w-5 text-white" />
                     </Link>
@@ -167,8 +165,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }

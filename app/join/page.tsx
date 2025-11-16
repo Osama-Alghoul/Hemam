@@ -13,8 +13,6 @@ export default function JoinPage() {
 
   return (
     <>
-      <Navbar />
-
       {/* Breadcrumb */}
       <div className="bg-muted/30 py-4">
         <div className="container mx-auto px-4">
@@ -27,7 +25,7 @@ export default function JoinPage() {
       </div>
 
       {/* Hero */}
-      <section className="py-16 bg-gradient-to-br from-accent via-secondary to-primary text-white">
+      <section className="py-16 bg-linear-to-br from-accent via-secondary to-primary text-white">
         <div className="container mx-auto px-4 text-center">
           <h1 className="text-5xl font-bold mb-4">انضم إلى فريقنا</h1>
           <p className="text-xl text-balance max-w-2xl mx-auto opacity-95">
@@ -47,7 +45,7 @@ export default function JoinPage() {
                   <div
                     className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
                       step >= num
-                        ? 'bg-gradient-to-br from-accent to-primary text-white'
+                        ? 'bg-linear-to-br from-accent to-primary text-white'
                         : 'bg-muted text-muted-foreground'
                     }`}
                   >
@@ -223,8 +221,6 @@ export default function JoinPage() {
           </div>
         </div>
       </section>
-
-      <Footer />
     </>
   )
 }
