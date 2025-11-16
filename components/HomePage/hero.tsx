@@ -5,11 +5,11 @@ import { ArrowLeft } from "lucide-react";
 export default function Hero() {
     return(
         <section
-        className="relative min-h-[600px] flex items-center justify-center text-white bg-cover"
+        className="min-h-[600px] flex items-center justify-center text-white bg-cover"
         style={{ backgroundImage: "url('/HeroImage.jpg')" }}
       >
         <div className="container mx-auto px-4 py-20">
-          <div className="max-w-3xl mx-auto text-center text-primary ">
+          <div className="max-w-3xl mx-auto text-center text-primary">
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
               جيل يسمو وأحلام تشرق
             </h1>

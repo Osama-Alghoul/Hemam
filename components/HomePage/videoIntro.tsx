@@ -8,9 +8,15 @@ export default function VideoIntro() {
             شاهد رحلتنا في بناء جيل واعٍ ومتميز
           </p>
           <div className="aspect-video bg-card rounded-3xl shadow-lg overflow-hidden">
-            <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-accent/20 to-primary/20">
-              <p className="text-muted-foreground">فيديو تعريفي</p>
-            </div>
+            <iframe
+              className="w-full h-full" 
+              src="https://www.youtube.com/embed/26OneP-GMn8?si=Y1-uLp5OV7i50HG2"
+              title="YouTube video player"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            ></iframe>
           </div>
         </div>
       </div>
