@@ -1,6 +1,14 @@
-import Link from 'next/link'
-import Image from 'next/image'
-import { Facebook, Twitter, Instagram, Youtube, Mail, Phone, MapPin } from 'lucide-react'
+import Link from "next/link";
+import Image from "next/image";
+import {
+  Facebook,
+  Twitter,
+  Instagram,
+  Youtube,
+  Mail,
+  Phone,
+  MapPin,
+} from "lucide-react";
 
 export function Footer() {
   return (
@@ -17,7 +25,8 @@ export function Footer() {
               className="h-16 w-auto mb-4"
             />
             <p className="text-muted-foreground leading-relaxed">
-              منظمة همم لتطوير الشباب وبناء جيل واعٍ من خلال البرامج التعليمية والمخيمات والمشاريع المتنوعة
+              منظمة همم لتطوير الشباب وبناء جيل واعٍ من خلال البرامج التعليمية
+              والمخيمات والمشاريع المتنوعة
             </p>
           </div>
 
@@ -26,22 +35,34 @@ export function Footer() {
             <h3 className="font-bold text-lg mb-4">روابط سريعة</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/programs" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  href="/programs"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   برامجنا
                 </Link>
               </li>
               <li>
-                <Link href="/camps" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  href="/camps"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   المخيمات
                 </Link>
               </li>
               <li>
-                <Link href="/join" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  href="/join"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   انضم كمدرب
                 </Link>
               </li>
               <li>
-                <Link href="/reviews" className="text-muted-foreground hover:text-primary transition-colors">
+                <Link
+                  href="/reviews"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
                   آراء المشاركين
                 </Link>
               </li>
@@ -54,15 +75,15 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                <span>+966 50 123 4567</span>
+                <span>0524809090</span>
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span>info@himam.org</span>
+                <span>rowadhimam@gmail.com</span>
               </li>
               <li className="flex items-start gap-2 text-muted-foreground">
                 <MapPin className="h-4 w-4 mt-1" />
-                <span>الرياض، المملكة العربية السعودية</span>
+                <span>القدس، فلسطين</span>
               </li>
             </ul>
           </div>
@@ -74,21 +95,30 @@ export function Footer() {
             © 2025 همم - جميع الحقوق محفوظة
           </p>
           <div className="flex items-center gap-4">
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            <a
+              href="https://www.facebook.com/rowwad.himam"
+              target="_blank"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Facebook className="h-5 w-5" />
-            </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
-              <Twitter className="h-5 w-5" />
-            </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            </a>
+            <a
+              href="https://www.instagram.com/rowwad.himam/"
+              target="_blank"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Instagram className="h-5 w-5" />
-            </Link>
-            <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+            </a>
+            <a
+              href="https://www.youtube.com/channel/UC951WVOa09tYJCAQ31CbqSQ"
+              target="_blank"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
               <Youtube className="h-5 w-5" />
-            </Link>
+            </a>
           </div>
         </div>
       </div>
     </footer>
-  )
+  );
 }
