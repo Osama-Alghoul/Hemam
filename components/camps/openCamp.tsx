@@ -4,6 +4,7 @@ import { Card, CardContent } from "../ui/card";
 import Link from "next/link";
 import { Button } from "../ui/button";
 import { Camp } from "@/types/Camps";
+import Image from "next/image";
 
 export default function OpenCamp({
   id,
@@ -60,12 +61,19 @@ export default function OpenCamp({
               عرض التفاصيل
             </Button>
           </Link>
-          <Button
-            size="lg"
-            className="rounded-full bg-green-500 hover:bg-green-600 text-white px-6"
-          >
-            <MessageCircle className="h-5 w-5" />
-          </Button>
+          <a href="https://wa.me/972524809090" target="_blank">
+            <Button
+              size="lg"
+              className="rounded-full bg-green-500 hover:bg-green-600 text-white px-6"
+            >
+              <Image
+                src="/whatsapp.svg"
+                alt="whatsapp"
+                width={24}
+                height={24}
+              />
+            </Button>
+          </a>
         </div>
       </CardContent>
     </Card>

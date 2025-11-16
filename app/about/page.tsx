@@ -9,9 +9,13 @@ import HeroBanner from "@/components/ui/heroBanner";
 export default function AboutPage() {
   return (
     <>
-      <Breadcrumb item="عن همم" />
       <HeroBanner title="عن همم" subtitle=" جيل يسمو وأحلام تشرق" />
-
+      <Breadcrumb
+        items={[
+          { label: "الصفحة الرئيسية", path: "/" },
+          { label: "عن همم", path: "/about" },
+        ]}
+      />
       {/* About Content */}
       <section className="py-20">
         <div className="container mx-auto px-4">

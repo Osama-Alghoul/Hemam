@@ -1,17 +1,51 @@
 import Link from "next/link";
 
-export default function Breadcrumb({ item }: { item: string }) {
+const Breadcrumbs = ({ items }: { items: { label: string; path?: string }[] }) => {
+  if (!items || items.length === 0) {
+    return null;
+  }
+
   return (
-    <div className="bg-muted/30 py-4">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary">
-            الرئيسية
-          </Link>
-          <span>/</span>
-          <span className="text-foreground">{item}</span>
-        </div>
-      </div>
-    </div>
+    <nav aria-label="breadcrumb" className="px-4 sm:px-6 lg:px-[135px] py-4">
+      <ol className="flex items-center">
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+
+          return (
+            <li key={item.label} className="flex items-center">
+              {isLast ? (
+                // Current (last) item: styled as bold text, no link
+                <span
+                  className="md:text-sm text-xs truncate"
+                  aria-current="page"
+                >
+                  {item.label}
+                </span>
+              ) : (
+                // Intermediate item: styled as a clickable link
+                <>
+                  <Link
+                    href={item.path as string}
+                    className="md:text-sm text-xs opacity-50 hover:text-primary transition duration-150 ease-in-out"
+                  >
+                    {item.label}
+                  </Link>
+
+                  {/* Separator icon */}
+                  <span
+                    className="mx-2 opacity-50 font-normal"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
-}
+};
+
+export default Breadcrumbs;

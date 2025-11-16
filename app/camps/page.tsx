@@ -7,37 +7,44 @@ export default function CampsPage() {
   const openCamps = [
     {
       id: 1,
-      title: "مخيم القيادة الشبابية",
-      description: 'مخيم تدريبي لتطوير مهارات القيادة والتخطيط',
+      title: "برنامج صيف 2025مـ - 1446هـ",
+      description: "مخيم تدريبي لتطوير مهارات القيادة والتخطيط",
       date: "2025-05-15T09:13:50.000Z",
       location: "الرياض",
       capacity: 50,
-      image: "/leadership-camp.jpg",
-    },
-    {
-      id: 2,
-      title: "مخيم الإبداع والابتكار",
-      description: 'مخيم لتنمية مهارات التفكير الإبداعي',
-      date: "2025-02-16T09:13:50.000Z",
-      location: "جدة",
-      capacity: 40,
-      image: "/innovation-camp.png",
+      image: "/camps/camp3.jpeg",
     },
   ];
 
   const closedCamps = [
     {
       id: 3,
-      title: "مخيم الصيف 2024",
+      title: "برنامج صيف 2023مـ - 1444هـ",
       description: "مخيم صيفي شامل للشباب",
-      date: "2024-7-16T09:13:50.000Z",
-      image: "/summer-camp-fun.png",
+      date: "2023-01-15T09:13:50.000Z",
+      image: "/camps/camp1.jpeg",
+      location: "الرياض",
+      capacity: 40,
+    },
+    {
+      id: 2,
+      title: "برنامج صيف 2024مـ - 1445هـ",
+      description: "مخيم لتنمية مهارات التفكير الإبداعي",
+      date: "2024-01-15T09:13:50.000Z",
+      location: "جدة",
+      capacity: 40,
+      image: "/camps/camp2.jpeg",
     },
   ];
 
   return (
     <>
-      <Breadcrumb item="المخيمات" />
+      <Breadcrumb
+        items={[
+          { label: "الصفحة الرئيسية", path: "/" },
+          { label: "المخيمات", path: "/camps" },
+        ]}
+      />
       <HeroBanner
         title="مخيمات همم"
         subtitle="مخيمات تدريبية وترفيهية متميزة للشباب"

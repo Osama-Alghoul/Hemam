@@ -16,9 +16,9 @@ export default function ProjectsSlider() {
         </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { title: "مشروع روافد المجد", image: "/youth-training.jpg" },
-            { title: "مشروع نماء", image: "/education-program.png" },
-            { title: "أكاديمية صفوة", image: "/leadership-academy.jpg" },
+            { title: "مَشروع نقرأ لغدٍ أرحَب", image: "/projects/proj31.jpg" },
+            { title: "مخيم بَصمتي القيادي", image: "/projects/proj21.jpeg" },
+            { title: "درب النجاح", image: "/projects/proj11.jpeg" },
           ].map((project, index) => (
             <Card
               key={index}
