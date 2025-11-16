@@ -1,5 +1,4 @@
-"use clint";
-import { CheckCircle, Upload } from "lucide-react";
+"use client";
 import { useState } from "react";
 import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
@@ -10,110 +9,99 @@ export default function JoinForm() {
     <section className="py-20">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto">
-          {/* Progress Steps */}
-          <div className="flex items-center justify-between mb-12">
-            {[1, 2, 3, 4].map((num) => (
-              <div key={num} className="flex items-center flex-1">
-                <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${
-                    step >= num
-                      ? "bg-linear-to-br from-accent to-primary text-white"
-                      : "bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {step > num ? <CheckCircle className="h-6 w-6" /> : num}
-                </div>
-                {num < 4 && (
-                  <div
-                    className={`h-1 flex-1 mx-2 ${
-                      step > num ? "bg-primary" : "bg-muted"
-                    }`}
-                  />
-                )}
-              </div>
-            ))}
-          </div>
-
           <Card className="rounded-3xl">
             <CardContent className="p-8">
-              {step === 1 && (
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">المعلومات الشخصية</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-2">
-                        الاسم الكامل
-                      </label>
-                      <input
-                        type="text"
-                        className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                        placeholder="أدخل اسمك الكامل"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-2">
-                        العمر
-                      </label>
-                      <input
-                        type="number"
-                        className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                        placeholder="أدخل عمرك"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium mb-2">
-                        رقم الجوال
-                      </label>
-                      <input
-                        type="tel"
-                        className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                        placeholder="+966 50 123 4567"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-2">
-                        البريد الإلكتروني
-                      </label>
-                      <input
-                        type="email"
-                        className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                        placeholder="email@example.com"
-                      />
-                    </div>
-                  </div>
+              <div className="space-y-6">
+                <h2 className="text-2xl font-bold">المعلومات الشخصية</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium mb-2">
-                      المدينة
+                      الاسم الكامل
                     </label>
                     <input
                       type="text"
                       className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="أدخل مدينتك"
+                      placeholder="أدخل اسمك الكامل"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      العمر
+                    </label>
+                    <input
+                      type="number"
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                      placeholder="أدخل عمرك"
                     />
                   </div>
                 </div>
-              )}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      رقم الجوال مع مقدمة البلد
+                    </label>
+                    <input
+                      type="tel"
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                      placeholder="+970 50 123 4567"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      البريد الإلكتروني
+                    </label>
+                    <input
+                      type="email"
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                      placeholder="email@example.com"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    مكان الاقامة
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    placeholder="اين تقيم حالياً"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    الجنس
+                  </label>
+                  <select className="w-full px-4 py-3 rounded-xl border border-input bg-background">
+                    <option value={"male"}>ذكر</option>
+                    <option value={"female"}>انثى</option>
+                  </select>
+                </div>
 
-              {step === 2 && (
-                <div className="space-y-6">
+                <div className="space-y-6 pt-5">
                   <h2 className="text-2xl font-bold">الخبرة والمهارات</h2>
                   <div>
                     <label className="block text-sm font-medium mb-2">
                       المؤهل العلمي
                     </label>
                     <select className="w-full px-4 py-3 rounded-xl border border-input bg-background">
-                      <option>اختر المؤهل</option>
                       <option>ثانوية عامة</option>
                       <option>بكالوريوس</option>
                       <option>ماجستير</option>
-                      <option>دكتوراه</option>
+                      <option>غير ذلك</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2">
-                      التخصص
+                      في حال اخترت (غير ذلك)
+                    </label>
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      التخصص العام
                     </label>
                     <input
                       type="text"
@@ -123,7 +111,7 @@ export default function JoinForm() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2">
-                      سنوات الخبرة في التدريب
+                      سنوات الخبرة كمدرب؟
                     </label>
                     <input
                       type="number"
@@ -133,86 +121,134 @@ export default function JoinForm() {
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2">
-                      المجالات التي يمكنك التدريب فيها
+                      إسم البرنامج / الدورة التي ترغب تقديمها مع همم
                     </label>
-                    <textarea
-                      rows={4}
+                    <input
+                      type="text"
                       className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="اذكر المجالات والموضوعات التي تتقنها..."
+                      placeholder="اسم البرنامج / الدورة"
                     />
                   </div>
                 </div>
-              )}
 
-              {step === 3 && (
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">رفع المستندات</h2>
-                  <div className="space-y-4">
-                    {[
-                      "السيرة الذاتية (PDF)",
-                      "صورة من الهوية",
-                      "شهادات الخبرة (اختياري)",
-                    ].map((doc, index) => (
-                      <div
-                        key={index}
-                        className="border-2 border-dashed border-border rounded-2xl p-6 text-center hover:border-primary transition-colors cursor-pointer"
-                      >
-                        <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
-                        <p className="text-sm font-medium mb-1">{doc}</p>
-                        <p className="text-xs text-muted-foreground">
-                          اسحب الملف هنا أو انقر للاختيار
-                        </p>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    هل تمتلك صفحات على مواقع التواصل الاجتماعي
+                  </label>
+                  <textarea
+                    rows={5}
+                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    placeholder="أخبرنا عن دوافعك وأهدافك..."
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    هل قدمت دورات تدريبية مسبقًا
+                  </label>
+                  <div>
+                    <input type="radio" id="yes" name="previousCourses" />
+                    <label htmlFor="yes" className="pl-5">
+                      نعم
+                    </label>
+
+                    <input type="radio" id="no" name="previousCourses"/>
+                    <label htmlFor="no">لا</label>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    إذا كان الجواب نعم - أين وما هي؟
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    placeholder="الدورات التدريبية التي قدمتها"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    ما مخرجات الدورة أو البرنامج التدريبي الذي ستقدمه
+                  </label>
+                  <textarea
+                    rows={5}
+                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    placeholder="مخرجات الدورة / البرنامج"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    نبذة مختصرة عنك
+                  </label>
+                  <textarea
+                    rows={5}
+                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    placeholder="نبذة مختصرة"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium mb-2">
+                    المجال الذي ستدرب فيه
+                  </label>
+                  <div className="flex justify-between">
+                    <div className="[&_div]:flex [&_div]:gap-2 shrink-0">
+                      <div>
+                        <input type="checkbox" id="leadership" />
+                        <label htmlFor="leadership">قيادة</label>
                       </div>
-                    ))}
+                      <div>
+                        <input type="checkbox" id="tarb" />
+                        <label htmlFor="tarb">تربية</label>
+                      </div>
+                      <div>
+                        <input type="checkbox" id="odt" />
+                        <label htmlFor="odt">فعاليات odt</label>
+                      </div>
+                      <div>
+                        <input type="checkbox" id="rlgn" />
+                        <label htmlFor="rlgn">علوم شرعية</label>
+                      </div>
+                    </div>
+                    <div className="[&_div]:flex [&_div]:gap-2 shrink-0">
+                      <div>
+                        <input type="checkbox" id="mangement" />
+                        <label htmlFor="mangement">ادارة</label>
+                      </div>
+                      <div>
+                        <input type="checkbox" id="thinking" />
+                        <label htmlFor="thinking">
+                          توجيه مجموعات تفكير إبداعي وتحفيزي
+                        </label>
+                      </div>
+                      <div>
+                        <input type="checkbox" id="support" />
+                        <label htmlFor="support">دعم نفسي</label>
+                      </div>
+                      <div>
+                        <input type="checkbox" id="else" />
+                        <label htmlFor="else">غير ذلك</label>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              )}
-
-              {step === 4 && (
-                <div className="space-y-6">
-                  <h2 className="text-2xl font-bold">معلومات إضافية</h2>
                   <div>
                     <label className="block text-sm font-medium mb-2">
-                      لماذا تريد الانضمام لفريق همم؟
+                      في حال اخترت (غير ذلك) - ما المجالات الإضافية التي ترغب
+                      بالتدريب فيها
                     </label>
-                    <textarea
-                      rows={5}
+                    <input
+                      type="text"
                       className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="أخبرنا عن دوافعك وأهدافك..."
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      ما الذي يميزك كمدرب؟
-                    </label>
-                    <textarea
-                      rows={5}
-                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="اذكر نقاط قوتك ومهاراتك الخاصة..."
+                      placeholder="المجالات"
                     />
                   </div>
                 </div>
-              )}
-
+              </div>
               <div className="flex gap-4 mt-8">
-                {step > 1 && (
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    onClick={() => setStep(step - 1)}
-                    className="flex-1 rounded-full"
-                  >
-                    السابق
-                  </Button>
-                )}
                 <Button
                   size="lg"
-                  onClick={() => {
-                    if (step < 4) setStep(step + 1);
-                  }}
                   className="flex-1 rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
                 >
-                  {step === 4 ? "إرسال الطلب" : "التالي"}
+                  إرسال الطلب
                 </Button>
               </div>
             </CardContent>
