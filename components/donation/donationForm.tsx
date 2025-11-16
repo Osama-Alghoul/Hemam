@@ -38,12 +38,11 @@ export default function DonationForm() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">
-                    أو أدخل مبلغاً آخر
+                    الدولة
                   </label>
                   <input
-                    type="number"
                     className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                    placeholder="أدخل المبلغ بالريال"
+                    placeholder="اسم الدولة"
                   />
                 </div>
 
@@ -56,6 +55,32 @@ export default function DonationForm() {
                     className="w-full px-4 py-3 rounded-xl border border-input bg-background"
                     placeholder="email@example.com"
                   />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      مبلغ التبرع
+                    </label>
+                    <input
+                      type="number"
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                      placeholder="ما هو مبلغ التبرع؟"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium mb-2">
+                      العملة
+                    </label>
+                    <select
+                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+                    >
+                      <option value="ISR">شيكل اسرائيلي</option>
+                      <option value="USD">دولار امريكي</option>
+                      <option value="EUR">يورو اوروبي</option>
+                      <option value="TRY">ليرة تركية</option>
+                    </select>
+                  </div>
                 </div>
 
                 <div>

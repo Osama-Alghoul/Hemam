@@ -10,7 +10,7 @@ export default function Achievements() {
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold mb-4">إنجازاتنا</h2>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
           {[
             { value: 150000, label: "مستفيد ومستفيدة", icon: <Earth className="h-8 w-8 mx-auto mb-3 text-primary"/> },
             { value: 30, label: "تطوير مؤسسات وفِرق", icon: <BriefcaseBusiness className="h-8 w-8 mx-auto mb-3 text-primary"/> },
