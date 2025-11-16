@@ -6,7 +6,10 @@ export default function ReviewsPage() {
 
   return (
     <>
-      <Breadcrumb item="آراء المشاركين" />
+      <Breadcrumb items={[
+                { label: "الصفحة الرئيسية", path: "/" },
+                { label: "آراء المشاركين", path: "/reviews" },
+              ]} />
       <HeroBanner title='آراء المشاركين' subtitle='اقرأ تجارب وآراء من شاركوا في برامجنا ومخيماتنا' />
       <ReviewsGrid />
     </>
