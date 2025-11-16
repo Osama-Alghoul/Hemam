@@ -1,6 +1,6 @@
 import { Mail, Phone } from "lucide-react";
-import { Button } from "../ui/button";
 import { Card, CardContent } from "../ui/card";
+import ContactFrom from "../contact/contactFrom";
 
 export default function Contact() {
   return (
@@ -11,61 +11,7 @@ export default function Contact() {
           <p className="text-center text-muted-foreground mb-8 text-lg">
             نسعد بتواصلك معنا للإجابة على استفساراتك
           </p>
-          <Card className="rounded-3xl">
-            <CardContent className="p-8">
-              <form className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      الاسم
-                    </label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="اسمك الكامل"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">
-                      البريد الإلكتروني
-                    </label>
-                    <input
-                      type="email"
-                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                      placeholder="email@example.com"
-                    />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">
-                    رقم الجوال
-                  </label>
-                  <input
-                    type="tel"
-                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                    placeholder="+970 50 123 4567"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">
-                    الرسالة
-                  </label>
-                  <textarea
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                    placeholder="اكتب رسالتك هنا..."
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
-                >
-                  إرسال
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <ContactFrom />
 
           {/* Contact Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
