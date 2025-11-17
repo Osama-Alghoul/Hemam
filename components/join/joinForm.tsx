@@ -190,7 +190,7 @@ export default function JoinForm() {
                   <label className="block text-sm font-medium mb-2">
                     المجال الذي ستدرب فيه
                   </label>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between gap-4">
                     <div className="[&_div]:flex [&_div]:gap-2 shrink-0">
                       <div>
                         <input type="checkbox" id="leadership" />
@@ -209,7 +209,7 @@ export default function JoinForm() {
                         <label htmlFor="rlgn">علوم شرعية</label>
                       </div>
                     </div>
-                    <div className="[&_div]:flex [&_div]:gap-2 shrink-0">
+                    <div className="[&_div]:flex [&_div]:gap-2">
                       <div>
                         <input type="checkbox" id="mangement" />
                         <label htmlFor="mangement">ادارة</label>

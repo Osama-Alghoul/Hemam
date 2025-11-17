@@ -1,15 +1,3 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Facebook,
-  Twitter,
-  Instagram,
-  Youtube,
-} from "lucide-react";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import Info from "@/components/contact/info";
