@@ -20,7 +20,7 @@ export default function Hero() {
               <Link href="/camps">
                 <Button
                   size="lg"
-                  className="rounded-full bg-white text-primary hover:bg-white/90 font-bold px-8 py-6 text-lg"
+                  className="rounded-full bg-white text-primary hover:bg-white/90 font-bold px-8 py-6 text-lg shadow-sm border-2 border-primary"
                 >
                   سجّل في المخيمات
                   <ArrowLeft className="mr-2 h-5 w-5" />
@@ -30,7 +30,7 @@ export default function Hero() {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-2 border-white text-secondary hover:bg-white hover:text-primary font-bold px-8 py-6 text-lg"
+                  className="rounded-full border-2 border-secondary text-secondary hover:bg-white hover:text-primary hover:border-primary font-bold px-8 py-6 text-lg"
                 >
                   تعرّف على برامجنا
                 </Button>
