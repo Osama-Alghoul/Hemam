@@ -49,31 +49,33 @@ export default function AnuualProgramsPage() {
       />
       <section>
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 gap-8">
             {programs.map((program, index) => (
               <Link key={index} href={program.href}>
-                <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group ">
-                  <div className="aspect-4/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
-                    <Image
-                      src={program.image || "/placeholder.svg"}
-                      alt={program.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                      width={500}
-                      height={500}
-                    />
-                  </div>
-                  <CardContent className="p-8 flex flex-col justify-between flex-1">
-                    <div>
-                      <h2 className="text-2xl font-bold mb-3">
-                        {program.title}
-                      </h2>
-                      <p className="text-muted-foreground mb-4 leading-relaxed">
-                        {program.description}
-                      </p>
+                <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group p-0">
+                  <CardContent className="flex flex-col md:flex-row items-center flex-wrap px-0 gap-8">
+                    <div className="w-full md:w-48">
+                      <Image
+                        src={program.image || "/placeholder.svg"}
+                        alt={program.title}
+                        className="object-fill w-full group-hover:scale-110 transition-transform duration-300 rounded-sm"
+                        width={200}
+                        height={200}
+                      />
                     </div>
-                    <div className="flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
-                      <span>عرض التفاصيل</span>
-                      <ArrowLeft className="h-4 w-4" />
+                    <div className="flex flex-col justify-between flex-1 p-4 md:p-0">
+                      <div>
+                        <h2 className="text-2xl font-bold mb-3">
+                          {program.title}
+                        </h2>
+                        <p className="text-muted-foreground mb-4 leading-relaxed">
+                          {program.description}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
+                        <span>عرض التفاصيل</span>
+                        <ArrowLeft className="h-4 w-4" />
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
