@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
 import { ArrowLeft } from "lucide-react";
+import { ImageCardWithModal } from "../ui/imageCardWithModal";
 
 export default function ProjectsSlider() {
   return (
@@ -16,25 +17,29 @@ export default function ProjectsSlider() {
         </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { title: "مَشروع نقرأ لغدٍ أرحَب", image: "/projects/proj31.jpg" },
-            { title: "مخيم بَصمتي القيادي", image: "/projects/proj21.jpeg" },
-            { title: "درب النجاح", image: "/projects/proj11.jpeg" },
+            {
+              title: "مَشروع نقرأ لغدٍ أرحَب",
+              images: ["/projects/proj31.jpg"],
+            },
+            {
+              title: "مخيم بَصمتي القيادي",
+              images: [
+                "/projects/proj21.jpeg",
+                "/projects/proj22.jpeg",
+                "/projects/proj23.jpeg",
+                "/projects/proj24.jpeg",
+              ],
+            },
+            {
+              title: "درب النجاح",
+              images: [
+                "/projects/proj11.jpeg",
+                "/projects/proj12.jpeg",
+                "/projects/proj13.jpeg",
+              ],
+            },
           ].map((project, index) => (
-            <Card
-              key={index}
-              className="overflow-hidden rounded-3xl group cursor-pointer hover:shadow-xl transition-shadow"
-            >
-              <div className="aspect-4/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
-                <img
-                  src={project.image || "/placeholder.svg"}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold">{project.title}</h3>
-              </CardContent>
-            </Card>
+              <ImageCardWithModal {...project} key={index} />
           ))}
         </div>
       </div>

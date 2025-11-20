@@ -12,10 +12,11 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 
 interface ImageCardProps {
   title: string;
-  description: string;
+  description?: string;
   images: string[];
   className?: string;
 }
@@ -45,6 +46,12 @@ export function ImageCardWithModal({
 
   return (
     <>
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }} 
+      viewport={{ once: true }} 
+      transition={{ duration: 0.5 }}
+    >
       <Card className={cn("overflow-hidden", className)}>
         <div
           className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
@@ -58,11 +65,11 @@ export function ImageCardWithModal({
           />
         </div>
         <CardHeader>
-          <CardTitle>{title}</CardTitle>
+          <CardTitle className="md:text-xl md:font-bold text-base">{title}</CardTitle>
           <CardDescription className="">{description}</CardDescription>
         </CardHeader>
       </Card>
-
+</motion.div>
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-4xl p-0">
           <DialogTitle className="sr-only">{title}</DialogTitle>
