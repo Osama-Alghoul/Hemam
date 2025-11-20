@@ -27,15 +27,15 @@ export default function OpenCamp({
     day: "numeric",
   });
   return (
-    <Card className="overflow-hidden rounded-3xl hover:shadow-xl transition-shadow">
-      <div className="aspect-5/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
+    <Card className="overflow-hidden rounded-3xl hover:shadow-xl transition-shadow md:flex-row items-center p-0">
+      <div className="w-[400px] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
         <img
           src={image || "/placeholder.svg"}
           alt={title}
           className="w-full h-full object-cover"
         />
       </div>
-      <CardContent className="p-8">
+      <CardContent className="md:p-8 p-4">
         <Badge className="mb-3 bg-green-500 text-white">مفتوح للتسجيل</Badge>
         <h3 className="text-2xl font-bold mb-3">{title}</h3>
         <p className="text-muted-foreground mb-6 leading-relaxed">
