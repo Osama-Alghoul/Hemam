@@ -21,7 +21,7 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
-                <ImageCardWithModal key={project.title} {...project} />
+              <ImageCardWithModal key={project.title} {...project} />
             ))}
           </div>
         </div>

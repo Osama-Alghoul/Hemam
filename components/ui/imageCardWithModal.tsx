@@ -46,32 +46,34 @@ export function ImageCardWithModal({
 
   return (
     <>
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }} 
-      viewport={{ once: true }} 
-      transition={{ duration: 0.5 }}
-    >
-      <Card className={cn("overflow-hidden", className)}>
-        <div
-          className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
-          onClick={() => setIsModalOpen(true)}
-        >
-          <Image
-            src={images[0] || "/placeholder.svg"}
-            alt={title}
-            fill
-            className="object-cover transition-transform hover:scale-105"
-          />
-        </div>
-        <CardHeader>
-          <CardTitle className="md:text-xl md:font-bold text-base">{title}</CardTitle>
-          <CardDescription className="">{description}</CardDescription>
-        </CardHeader>
-      </Card>
-</motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+      >
+        <Card className={cn("overflow-hidden", className)}>
+          <div
+            className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
+            onClick={() => setIsModalOpen(true)}
+          >
+            <Image
+              src={images[0] || "/placeholder.svg"}
+              alt={title}
+              fill
+              className="object-cover transition-transform hover:scale-105"
+            />
+          </div>
+          <CardHeader>
+            <CardTitle className="md:text-xl md:font-bold text-base">
+              {title}
+            </CardTitle>
+            <CardDescription className="">{description}</CardDescription>
+          </CardHeader>
+        </Card>
+      </motion.div>
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-4xl p-0">
+        <DialogContent className="max-w-4xl p-0 overflow-hidden">
           <DialogTitle className="sr-only">{title}</DialogTitle>
           <div className="relative">
             <Button
@@ -84,7 +86,7 @@ export function ImageCardWithModal({
               <span className="sr-only">Close</span>
             </Button>
 
-            <div className="relative aspect-video w-full bg-muted">
+            <div className="relative aspect-video bg-muted">
               <Image
                 src={images[currentImageIndex] || "/placeholder.svg"}
                 alt={`${title} - Image ${currentImageIndex + 1}`}
@@ -122,7 +124,7 @@ export function ImageCardWithModal({
             </div>
 
             {hasMultipleImages && (
-              <div className="flex gap-2 overflow-x-auto p-4">
+              <div className="flex gap-2 p-4 w-fit flex-wrap justify-start mx-auto">
                 {images.map((image, index) => (
                   <button
                     key={index}
