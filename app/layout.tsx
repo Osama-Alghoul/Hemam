@@ -19,6 +19,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
+      <head>
+        <link
+          rel="preload"
+          href="/HeroImage.jpg"
+          as="image"
+          fetchPriority="high"
+        />
+      </head>
       <body className={`${cairo.className} font-sans antialiased`}>
         <Navbar />
         {children}
