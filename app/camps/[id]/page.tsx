@@ -1,11 +1,8 @@
 "use client";
 
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import Link from "next/link";
 import { Calendar, MapPin, Users, Clock, Award } from "lucide-react";
 import { use } from "react";
 import Breadcrumbs from "@/components/ui/breadcrumb";

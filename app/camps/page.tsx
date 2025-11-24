@@ -10,7 +10,7 @@ export default function CampsPage() {
       title: "برنامج صيف 2025مـ - 1446هـ",
       description: "مخيم تدريبي لتطوير مهارات القيادة والتخطيط",
       date: "2025-05-15T09:13:50.000Z",
-      location: "الرياض",
+      location: "فلسطين - تركيا",
       capacity: 50,
       image: "/camps/camp3.jpeg",
     },
@@ -23,7 +23,7 @@ export default function CampsPage() {
       description: "مخيم صيفي شامل للشباب",
       date: "2023-01-15T09:13:50.000Z",
       image: "/camps/camp1.jpeg",
-      location: "الرياض",
+      location: "فلسطين - القدس",
       capacity: 40,
     },
     {
