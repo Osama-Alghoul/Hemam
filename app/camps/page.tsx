@@ -39,15 +39,15 @@ export default function CampsPage() {
 
   return (
     <>
+      <HeroBanner
+        title="مخيمات همم"
+        subtitle="مخيمات تدريبية وترفيهية متميزة للشباب"
+      />
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "المخيمات", path: "/camps" },
         ]}
-      />
-      <HeroBanner
-        title="مخيمات همم"
-        subtitle="مخيمات تدريبية وترفيهية متميزة للشباب"
       />
       {/* Open Camps */}
       <section className="py-20">

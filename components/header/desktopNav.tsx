@@ -6,7 +6,7 @@ export default function DesktopNav({
   navItems: { href: string; label: string }[];
 }) {
   return (
-    <div className="hidden md:flex items-center gap-8">
+    <div className="hidden lg:flex items-center gap-8">
       {navItems.map((item) => (
         <Link
           key={item.href}

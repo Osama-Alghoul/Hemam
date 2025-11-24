@@ -34,7 +34,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -44,7 +44,6 @@ export function Navbar() {
         {isOpen && (
           <MobileNav
             navItems={navItems}
-            isOpen={isOpen}
             setIsOpen={setIsOpen}
           />
         )}

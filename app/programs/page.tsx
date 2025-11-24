@@ -1,5 +1,3 @@
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -48,7 +46,7 @@ export default function ProgramsPage() {
       {/* Programs Grid */}
       <section className="py-20">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {programs.map((program, index) => (
               <Link key={index} href={program.href}>
                 <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group">
@@ -62,7 +60,7 @@ export default function ProgramsPage() {
                     />
                   </div>
                   <CardContent className="p-8">
-                    <h2 className="text-2xl font-bold mb-3">{program.title}</h2>
+                    <h2 className="md:text-2xl text-xl font-bold mb-3">{program.title}</h2>
                     <p className="text-muted-foreground mb-4 leading-relaxed">
                       {program.description}
                     </p>

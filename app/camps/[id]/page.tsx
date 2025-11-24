@@ -41,7 +41,7 @@ export default function CampDetailPage({
       <section className="py-12">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl font-bold mb-8">
+            <h1 className="md:text-4xl text-3xl font-bold mb-8">
               برنامج صيف 2025مـ - 1446هـ
             </h1>
             <Button className="bg-green-400">
@@ -67,7 +67,7 @@ export default function CampDetailPage({
               </TabsList>
 
               <TabsContent value="details" className="space-y-8">
-                <Card className="rounded-3xl">
+                <Card className="rounded-3xl" dir="rtl">
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">معلومات المخيم</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -115,7 +115,7 @@ export default function CampDetailPage({
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-3xl">
+                <Card className="rounded-3xl" dir="rtl">
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-4">عن المخيم</h2>
                     <p className="text-muted-foreground leading-relaxed mb-4">
@@ -131,7 +131,7 @@ export default function CampDetailPage({
                   </CardContent>
                 </Card>
 
-                <Card className="rounded-3xl">
+                <Card className="rounded-3xl" dir="rtl">
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">ماذا ستتعلم؟</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -154,7 +154,7 @@ export default function CampDetailPage({
               </TabsContent>
 
               <TabsContent value="activities" className="space-y-6">
-                <Card className="rounded-3xl">
+                <Card className="rounded-3xl" dir="rtl">
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">
                       الأنشطة والبرنامج
@@ -204,7 +204,7 @@ export default function CampDetailPage({
               </TabsContent>
 
               <TabsContent value="photos" className="space-y-6">
-                <Card className="rounded-3xl">
+                <Card className="rounded-3xl" dir="rtl">
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">معرض الصور</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
