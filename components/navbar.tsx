@@ -14,7 +14,7 @@ export function Navbar() {
   const navItems = [
     { href: "/", label: "الرئيسية" },
     { href: "/about", label: "عن همم" },
-    { href: "/programs", label: "برامجنا" },
+    { href: "/programs", label: "الأنشطة" },
     { href: "/reviews", label: "التقييمات"},
     { href: "/join", label: "انضم لنا" },
     { href: "/donate", label: "التبرع" },
