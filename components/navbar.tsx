@@ -15,8 +15,10 @@ export function Navbar() {
     { href: "/", label: "الرئيسية" },
     { href: "/about", label: "عن همم" },
     { href: "/programs", label: "برامجنا" },
+    { href: "/reviews", label: "التقييمات"},
     { href: "/join", label: "انضم لنا" },
     { href: "/donate", label: "التبرع" },
+    { href: "/expert", label: "استشارة خبير" },
     { href: "/contact", label: "تواصل معنا" },
   ];
 

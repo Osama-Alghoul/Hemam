@@ -21,14 +21,6 @@ export default function ContactPage() {
 
             <div className="lg:col-span-2">
               <ContactFrom />
-              <iframe
-                style={{ border: 0 }}
-                className="w-full h-60 rounded-3xl pt-3"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=31.771222,35.227111&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              ></iframe>
             </div>
           </div>
         </div>
