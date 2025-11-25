@@ -46,7 +46,7 @@ export default function ExpertPage() {
                       <input
                         type="tel"
                         className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                        placeholder="+970 50 123 4567"
+                        placeholder="+972 50 123 4567"
                       />
                     </div>
                   </div>

@@ -15,7 +15,7 @@ import Link from "next/link";
 export default function Info() {
   return (
     <div className="space-y-6">
-      <InfoCard title="الهاتف" info="+970524809090" Icon={Phone} />
+      <InfoCard title="الهاتف" info="+972524809090" Icon={Phone} />
       <InfoCard
         title="البريد الإلكتروني"
         info="rowadhimam@gmail.com"
