@@ -56,7 +56,7 @@ export default function ReviewsGrid() {
           {reviews.map((review, index) => (
             <Card
               key={index}
-              className="rounded-3xl hover:shadow-lg transition-shadow"
+              className="rounded-3xl hover:shadow-lg transition-shadow p-0"
             >
               <CardContent className="p-8">
                 <div className="flex items-center gap-4 mb-4">

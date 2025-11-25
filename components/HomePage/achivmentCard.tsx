@@ -40,7 +40,7 @@ const AnimatedAchievementCard = ({
 
   return (
     <Card ref={cardRef} className="rounded-3xl">
-      <CardContent className="p-8 text-center">
+      <CardContent className="p-8 text-center md:px-8 px-4">
         {icon}
         <h3 className="text-4xl font-bold text-primary mb-2">
           {inView ? (

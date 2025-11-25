@@ -6,7 +6,7 @@ export default function Trainers() {
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold text-center mb-12">مدربونا</h2>
         <div className="relative">
-          <div className="overflow-x-auto pb-4 scrollbar-hide">
+          <div className="overflow-x-auto pb-4 scrollbar-hide snap-x snap-mandatory">
             <div className="flex gap-6 min-w-max px-4">
               {[
                 { src: "/trainers/T1.jpg" },
@@ -29,7 +29,7 @@ export default function Trainers() {
               ].map((trainer, index) => (
                 <div
                   key={index}
-                  className="w-[200px] h-[200px] relative overflow-hidden rounded-3xl shrink-0 group cursor-pointer hover:shadow-xl transition-shadow"
+                  className="w-[200px] h-[200px] relative overflow-hidden rounded-3xl shrink-0 group cursor-pointer hover:shadow-xl transition-shadow snap-center"
                 >
                   <Image
                     src={trainer.src}

@@ -6,13 +6,13 @@ export default function Partners() {
       <div className="container mx-auto px-4">
         <h2 className="text-4xl font-bold text-center mb-12">شركاؤنا</h2>
         <div className="relative overflow-hidden">
-          <div className="flex gap-8 overflow-x-auto scrollbar-hide">
+          <div className="flex gap-8 overflow-x-auto scrollbar-hide snap-x snap-mandatory">
             <div className="flex gap-8 shrink-0">
               {["P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"].map(
                 (partner, index) => (
                   <div
                     key={index}
-                    className="w-[200px] h-[200px] relative overflow-hidden rounded-3xl shrink-0 group cursor-pointer hover:shadow-xl transition-shadow"
+                    className="w-[200px] h-[200px] relative overflow-hidden rounded-3xl shrink-0 group cursor-pointer hover:shadow-xl transition-shadow snap-start"
                   >
                     <Image
                       src={`/Partners/${partner}.jpg`}
