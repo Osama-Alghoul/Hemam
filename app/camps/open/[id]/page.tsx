@@ -20,18 +20,21 @@ export default function CampDetailPage({
       <Breadcrumbs
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
+          { label: "الأنشطة", path: "/programs" },
           { label: "المخيمات", path: "/camps" },
-          { label: "مخيم القيادة الشبابية", path: `/camps/${id}` },
+          { label: "الملهمون الطامحون", path: `/camps/${id}` },
         ]}
       />
       {/* Hero Image */}
       <section className="py-0">
         <div className="container mx-auto px-4">
           <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
-            <img
-              src="/camps/camp3.jpeg"
-              alt="برنامج صيف 2025مـ - 1446هـ"
+            <Image
+              src="/camps/camp1.jpeg"
+              alt="الملهمون الطامحون 2"
               className="w-full h-full object-cover"
+              width={400}
+              height={300}
             />
           </div>
         </div>
@@ -42,7 +45,7 @@ export default function CampDetailPage({
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <h1 className="md:text-4xl text-3xl font-bold mb-8">
-              برنامج صيف 2025مـ - 1446هـ
+              الملهمون الطامحون 2
             </h1>
             <Button className="bg-green-400">
               للتسجيل عبر
@@ -55,13 +58,13 @@ export default function CampDetailPage({
             </Button>
             <Tabs defaultValue="details" className="w-full mt-5">
               <TabsList className="w-full justify-start mb-8 bg-muted rounded-full p-2">
-                <TabsTrigger value="details" className="rounded-full px-6">
+                <TabsTrigger value="details" className="rounded-full px-6 py-3">
                   التفاصيل
                 </TabsTrigger>
-                <TabsTrigger value="activities" className="rounded-full px-6">
+                <TabsTrigger value="activities" className="rounded-full px-6 py-3">
                   الأنشطة
                 </TabsTrigger>
-                <TabsTrigger value="photos" className="rounded-full px-6">
+                <TabsTrigger value="photos" className="rounded-full px-6 py-3">
                   الصور
                 </TabsTrigger>
               </TabsList>
