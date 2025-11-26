@@ -160,3 +160,18 @@ export const projects = [
   //   images: [],
   // },
 ];
+
+
+export const camps = [
+  {
+    id: 1,
+    title: "الملهمون الطامحون",
+    description:
+      "نبني آفاق المستقبل",
+    images: ["/camps/camp1.jpeg"],
+    target: "العمر: 13 - 17",
+    gender: "male-female",
+    location: "القاهرة",
+    campDate: new Date("2026-03-01"),
+  },
+]

@@ -1,0 +1,17 @@
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Transformed by: SVG Repo Mixer Tools -->
+<svg width="800px" height="800px" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" fill="#0069c7">
+<g id="SVGRepo_bgCarrier" stroke-width="0"/>
+<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="SVGRepo_iconCarrier">
+<defs>
+<style>.cls-1{fill:none;stroke:#0069c7;stroke-miterlimit:10;stroke-width:1.91px;}</style>
+</defs>
+<circle class="cls-1" cx="6.28" cy="6.27" r="4.77"/>
+<circle class="cls-1" cx="17.73" cy="17.73" r="4.77"/>
+<line class="cls-1" x1="17.73" y1="3.41" x2="17.73" y2="12.95"/>
+<line class="cls-1" x1="6.28" y1="11.05" x2="6.28" y2="22.5"/>
+<polyline class="cls-1" points="12.84 7.11 17.73 2.22 22.62 7.11"/>
+<line class="cls-1" x1="1.5" y1="17.73" x2="11.05" y2="17.73"/>
+</g>
+</svg>

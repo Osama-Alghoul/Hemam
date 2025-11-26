@@ -12,7 +12,7 @@ export default function CampsPage() {
       date: "2025-05-15T09:13:50.000Z",
       location: "فلسطين - تركيا",
       capacity: 50,
-      image: "/camps/camp3.jpeg",
+      image: "/camps/main-camp3.jpeg",
     },
   ];
 
@@ -22,7 +22,7 @@ export default function CampsPage() {
       title: "برنامج صيف 2023مـ - 1444هـ",
       description: "مخيم صيفي شامل للشباب",
       date: "2023-01-15T09:13:50.000Z",
-      image: "/camps/camp1.jpeg",
+      image: "/camps/main-camp1.jpeg",
       location: "فلسطين - القدس",
       capacity: 40,
     },
@@ -33,7 +33,7 @@ export default function CampsPage() {
       date: "2024-01-15T09:13:50.000Z",
       location: "جدة",
       capacity: 40,
-      image: "/camps/camp2.jpeg",
+      image: "/camps/main-camp2.jpeg",
     },
   ];
 
@@ -50,7 +50,7 @@ export default function CampsPage() {
         ]}
       />
       {/* Open Camps */}
-      <section className="py-20">
+      <section className="pt-10">
         <div className="container mx-auto px-4">
           <h2 className="md:text-4xl text-2xl font-bold mb-12">
             المخيمات المفتوحة للتسجيل
