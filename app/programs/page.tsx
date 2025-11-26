@@ -39,7 +39,7 @@ export default function ProgramsPage() {
       <Breadcrumbs
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
-          { label: "برامجنا", path: "/programs" },
+          { label: "الأنشطة", path: "/programs" },
         ]}
       />
 

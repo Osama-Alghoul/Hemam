@@ -43,7 +43,7 @@ export default function AnuualProgramsPage() {
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
-          { label: "البرامج", path: "/programs" },
+          { label: "الأنشطة", path: "/programs" },
           { label: "برامجنا السنوية", path: "/programs/anuual" },
         ]}
       />
