@@ -7,7 +7,6 @@ import { Camp } from "@/types/Camps";
 import Image from "next/image";
 
 export default function OpenCamp({
-  id,
   image,
   title,
   description,
@@ -29,10 +28,12 @@ export default function OpenCamp({
   return (
     <Card className="overflow-hidden rounded-3xl hover:shadow-xl transition-shadow md:flex-row items-center p-0">
       <div className="w-[400px] bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
-        <img
+        <Image
           src={image || "/placeholder.svg"}
           alt={title}
           className="w-full h-full object-cover"
+          width={400}
+          height={300}
         />
       </div>
       <CardContent className="md:p-8 p-4">
@@ -56,7 +57,7 @@ export default function OpenCamp({
           </div>
         </div>
         <div className="flex gap-3">
-          <Link href={`/camps/${id}`} className="flex-1">
+          <Link href={`/camps/open`} className="flex-1">
             <Button className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold">
               عرض التفاصيل
             </Button>

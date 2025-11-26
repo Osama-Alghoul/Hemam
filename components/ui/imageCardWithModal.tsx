@@ -9,16 +9,26 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
+import ModalCardDetails from "./modalCardDetails";
 
 interface ImageCardProps {
   title: string;
   description?: string;
   images: string[];
   className?: string;
+  target?: string;
+  gender?: string;
+  location?: string;
+  campDate?: Date;
+  id?: number;
 }
 
 export function ImageCardWithModal({
@@ -26,9 +36,19 @@ export function ImageCardWithModal({
   description,
   images,
   className,
+  target,
+  gender,
+  location,
+  campDate,
+  id,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const formattedDate = campDate?.toLocaleDateString("ar-EG-u-nu-latn", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
 
   const hasMultipleImages = images.length > 1;
 
@@ -52,7 +72,7 @@ export function ImageCardWithModal({
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <Card className={cn("overflow-hidden", className)}>
+        <Card className={cn("overflow-hidden pt-0 h-full", className)}>
           <div
             className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
             onClick={() => setIsModalOpen(true)}
@@ -68,7 +88,10 @@ export function ImageCardWithModal({
             <CardTitle className="md:text-xl md:font-bold text-base">
               {title}
             </CardTitle>
-            <CardDescription className="">{description}</CardDescription>
+            <CardDescription className="">
+              <p>{description}</p>
+              <ModalCardDetails target={target} gender={gender} location={location} formattedDate={formattedDate} id={id} />
+            </CardDescription>
           </CardHeader>
         </Card>
       </motion.div>
@@ -152,6 +175,7 @@ export function ImageCardWithModal({
               <p className="text-muted-foreground text-sm mt-1">
                 {description}
               </p>
+              <ModalCardDetails target={target} gender={gender} location={location} formattedDate={formattedDate} id={id} />
             </div>
           </div>
         </DialogContent>
