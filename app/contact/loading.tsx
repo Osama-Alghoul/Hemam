@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   const InfoCardSkeleton = () => (
-    <div className="p-6 bg-white dark:bg-gray-900 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 mb-6 flex flex-col items-end text-right">
+    <div className="p-6 bg-white rounded-2xl shadow-lg border border-gray-100 mb-6 flex flex-col items-end text-right">
       <Skeleton className="w-1/4 h-6 mb-3" /> {/* Icon/Title Placeholder */}
       <Skeleton className="w-3/4 h-4 mb-2" /> {/* Main text line 1 */}
       <Skeleton className="w-1/2 h-4" /> {/* Main text line 2 */}
@@ -12,7 +12,7 @@ export default function Loading() {
   return (
     <div dir="rtl">
       {/* 1. Hero Banner Skeleton */}
-      <div className="bg-gray-100 dark:bg-gray-900 py-16 text-right">
+      <div className="bg-gray-100 py-16 text-right">
         <div className="container mx-auto px-4 max-w-6xl">
           <Skeleton className="w-1/3 h-10 mb-2 mr-auto" /> {/* Title */}
           <Skeleton className="w-1/4 h-5 mr-auto" /> {/* Subtitle */}
@@ -45,7 +45,7 @@ export default function Loading() {
             <div className="lg:col-span-2 space-y-8">
               
               {/* Contact Form Skeleton */}
-              <div className="p-8 bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800">
+              <div className="p-8 bg-white rounded-3xl shadow-2xl border border-gray-100">
                 <Skeleton className="w-1/3 h-8 mb-6 mr-auto" /> {/* Form Title */}
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
