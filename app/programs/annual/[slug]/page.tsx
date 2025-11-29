@@ -1,10 +1,7 @@
-import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { Calendar, Users, Award, Clock } from "lucide-react";
-import Image from "next/image";
-import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
+import AnnualCard from "./AnnualCard";
 
 // Mock data for different programs
 const programs = {
@@ -213,7 +210,7 @@ export default async function ProgramPage({
                 {programs["creative-arts"].history.map((entry, index) => (
                   <div
                     key={entry.year}
-                    className={`relative flex flex-col md:flex-row gap-8 items-start ${
+                    className={`relative flex flex-col md:flex-row gap-8 ${
                       index % 2 === 0 ? "md:flex-row-reverse" : ""
                     }`}
                   >
@@ -225,44 +222,9 @@ export default async function ProgramPage({
                     </div>
 
                     {/* Content Card */}
-                    <Card
-                      className={`flex-1 overflow-hidden py-0 ${
-                        index % 2 === 0
-                          ? "md:mr-[calc(15%+2rem)]"
-                          : "md:ml-[calc(15%+2rem)]"
-                      }`}
-                    >
-                      <div className="relative h-64 md:h-80 overflow-hidden">
-                        <Image
-                          src={entry.image[0] || "/placeholder.svg"}
-                          alt={`${programs["creative-arts"].title} ${entry.year}`}
-                          fill
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="p-6 md:p-8">
-                        <div className="flex items-center gap-2 mb-4">
-                          <Award className="h-5 w-5 text-primary" />
-                          <h3 className="text-xl font-semibold">الانجازات</h3>
-                        </div>
-                        <ul className="space-y-3">
-                          {entry.achievements.map((achievement, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-3 text-muted-foreground"
-                            >
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                              <span className="text-sm leading-relaxed">
-                                {achievement}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </Card>
-
-                    {/* Spacer for alternating layout */}
-                    <div className="hidden md:block flex-1" />
+                    
+                    <AnnualCard {...entry} />
+                    
                   </div>
                 ))}
               </div>

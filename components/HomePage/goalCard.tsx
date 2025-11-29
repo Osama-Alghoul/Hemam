@@ -20,7 +20,7 @@ export default function GoalCard({
       viewport={{ once: true }} 
       transition={{ duration: 0.5 }}
     >
-      <Card className="border-2 hover:border-primary transition-colors rounded-3xl">
+      <Card className="border-2 hover:border-primary transition-colors rounded-3xl h-full">
         <CardContent className="p-8 text-center">
           <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center">
             {icon}
