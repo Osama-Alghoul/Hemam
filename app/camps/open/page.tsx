@@ -14,8 +14,8 @@ export default function CampDetailPage({
   return (
     <>
       <HeroBanner
-        title="المشاريع"
-        subtitle="مشاريع نوعية تستهدف شرائح مختلفة من المجتمع"
+        title="مخيمات همم"
+        subtitle="مخيمات تدريبية وترفيهية متميزة للشباب"
       />
       <Breadcrumbs
         items={[
