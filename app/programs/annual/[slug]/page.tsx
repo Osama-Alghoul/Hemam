@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Users, Award, Clock } from "lucide-react";
+import { Calendar, Users, Clock } from "lucide-react";
 import AnnualCard from "./AnnualCard";
 
 // Mock data for different programs
@@ -215,7 +215,7 @@ export default async function ProgramPage({
                     }`}
                   >
                     {/* Year Badge */}
-                    <div className="flex-shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2 z-10">
+                    <div className="shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2 z-10">
                       <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg">
                         {entry.year}
                       </div>
