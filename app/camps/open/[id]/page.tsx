@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -216,10 +214,12 @@ export default function CampDetailPage({
                           key={photo}
                           className="aspect-square bg-linear-to-br from-accent/20 to-primary/20 rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform"
                         >
-                          <img
+                          <Image
                             src={`/camp-activity-.jpg?height=300&width=300&query=camp+activity+${photo}`}
                             alt={`صورة ${photo}`}
                             className="w-full h-full object-cover"
+                            height={200}
+                            width={200}
                           />
                         </div>
                       ))}
