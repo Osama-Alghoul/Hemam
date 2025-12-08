@@ -250,13 +250,6 @@ export default async function ProgramPage({
                   ? "سجل الان"
                   : "Join Waitlist"}
               </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="font-semibold bg-transparent"
-              >
-                باقي المواسم
-              </Button>
             </div>
           </div>
         </div>
