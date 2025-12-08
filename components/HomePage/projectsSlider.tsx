@@ -1,10 +1,13 @@
 import Link from "next/link";
-import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
 import { ArrowLeft } from "lucide-react";
 import { ImageCardWithModal } from "../ui/imageCardWithModal";
+import { ProjectsProps } from "@/types/projects";
 
-export default function ProjectsSlider() {
+export default async function ProjectsSlider() {
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+  const res = await fetch(`${NEXT_URL}/api/guest/homepage/projects`);
+  const projects : ProjectsProps = await res.json();
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -16,29 +19,7 @@ export default function ProjectsSlider() {
           </Button>
         </Link>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            {
-              title: "مَشروع نقرأ لغدٍ أرحَب",
-              images: ["/projects/proj31.jpg"],
-            },
-            {
-              title: "مخيم بَصمتي القيادي",
-              images: [
-                "/projects/proj21.jpeg",
-                "/projects/proj22.jpeg",
-                "/projects/proj23.jpeg",
-                "/projects/proj24.jpeg",
-              ],
-            },
-            {
-              title: "درب النجاح",
-              images: [
-                "/projects/proj11.jpeg",
-                "/projects/proj12.jpeg",
-                "/projects/proj13.jpeg",
-              ],
-            },
-          ].map((project, index) => (
+          {projects.data.map((project, index) => (
               <ImageCardWithModal {...project} key={index} />
           ))}
         </div>
