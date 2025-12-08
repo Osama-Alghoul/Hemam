@@ -6,13 +6,13 @@ import { type CampsApiResponse } from "@/types/Camps";
 
 export default async function CampsPage() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
-    const data = await fetch(`${NEXT_URL}/api/guest/activites/camps`, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        cache: "force-cache",
-      });
-    const camps: CampsApiResponse = await data.json();
+  const data = await fetch(`${NEXT_URL}/api/guest/activites/camps`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "force-cache",
+  });
+  const camps: CampsApiResponse = await data.json();
   return (
     <>
       <HeroBanner

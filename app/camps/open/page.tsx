@@ -1,15 +1,18 @@
-import { use } from "react";
 import Breadcrumbs from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
-import { camps } from "@/public/content/projects";
+import { type Camp } from "@/types/Camps";
+import Link from "next/link";
 
-export default function CampDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = use(params);
+export default async function CampDetailPage() {
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+  const data = await fetch(`${NEXT_URL}/api/guest/activites/camps/open`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "force-cache",
+  });
+  const camps: { data: Camp[] } = await data.json();
 
   return (
     <>
@@ -27,8 +30,10 @@ export default function CampDetailPage({
       <section className="min-h-screen bg-background p-8">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {camps.map((project) => (
-              <ImageCardWithModal key={project.title} {...project} />
+            {camps.data.map((project) => (
+              <Link href={`/camps/open/${project.id}`} key={project.title}>
+                <ImageCardWithModal {...project} ShowModal={false} />
+              </Link>
             ))}
           </div>
         </div>
