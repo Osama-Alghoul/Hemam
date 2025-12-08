@@ -1,9 +1,13 @@
 import Breadcrumbs from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
-import { projects } from "@/public/content/projects";
+import { type ProjectsProps } from "@/types/projects";
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+  const projects = await fetch(`${NEXT_URL}/api/guest/activites/projects`);
+  const projectsData: ProjectsProps = await projects.json();
+
   return (
     <>
       <HeroBanner
@@ -20,7 +24,7 @@ export default function ProjectsPage() {
       <section className="min-h-screen bg-background p-8">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
+            {projectsData.data.map((project) => (
               <ImageCardWithModal key={project.title} {...project} />
             ))}
           </div>
