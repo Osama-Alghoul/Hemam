@@ -1,10 +1,10 @@
 import { Calendar } from "lucide-react";
 import { Card, CardContent } from "../ui/card";
 import { Badge } from "../ui/badge";
-import { Camp } from "@/types/Camps";
+import { type Camp } from "@/types/Camps";
 
-export default function ClosedCamp({ image, title, description, date }: Camp) {
-  const paddedDateString = date.replace(
+export default function ClosedCamp({ image, title, description, start_date }: Camp) {
+  const paddedDateString = start_date.replace(
     /-(\d)(?=-|T)/g,
     (match, p1) => `0${p1}`
   );

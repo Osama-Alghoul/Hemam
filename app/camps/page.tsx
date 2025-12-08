@@ -2,41 +2,17 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import OpenCamp from "@/components/camps/openCamp";
 import ClosedCamp from "@/components/camps/closedCamp";
+import { type CampsApiResponse } from "@/types/Camps";
 
-export default function CampsPage() {
-  const openCamps = [
-    {
-      id: 1,
-      title: "برنامج صيف 2025مـ - 1446هـ",
-      description: "مخيم تدريبي لتطوير مهارات القيادة والتخطيط",
-      date: "2025-05-15T09:13:50.000Z",
-      location: "فلسطين - تركيا",
-      capacity: 50,
-      image: "/camps/main-camp3.jpeg",
-    },
-  ];
-
-  const closedCamps = [
-    {
-      id: 3,
-      title: "برنامج صيف 2023مـ - 1444هـ",
-      description: "مخيم صيفي شامل للشباب",
-      date: "2023-01-15T09:13:50.000Z",
-      image: "/camps/main-camp1.jpeg",
-      location: "فلسطين - القدس",
-      capacity: 40,
-    },
-    {
-      id: 2,
-      title: "برنامج صيف 2024مـ - 1445هـ",
-      description: "مخيم لتنمية مهارات التفكير الإبداعي",
-      date: "2024-01-15T09:13:50.000Z",
-      location: "جدة",
-      capacity: 40,
-      image: "/camps/main-camp2.jpeg",
-    },
-  ];
-
+export default async function CampsPage() {
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+    const data = await fetch(`${NEXT_URL}/api/guest/activites/camps`, {
+        headers: {
+          "Content-Type": "application/json",
+        },
+        cache: "force-cache",
+      });
+    const camps: CampsApiResponse = await data.json();
   return (
     <>
       <HeroBanner
@@ -56,7 +32,7 @@ export default function CampsPage() {
             المخيمات المفتوحة للتسجيل
           </h2>
           <div className="grid grid-cols-1 gap-8">
-            {openCamps.map((camp) => (
+            {camps.open.map((camp) => (
               <OpenCamp {...camp} key={camp.id} />
             ))}
           </div>
@@ -68,7 +44,7 @@ export default function CampsPage() {
         <div className="container mx-auto px-4">
           <h2 className="text-4xl font-bold mb-12">المخيمات المغلقة</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {closedCamps.map((camp) => (
+            {camps.closed.map((camp) => (
               <ClosedCamp {...camp} key={camp.id} />
             ))}
           </div>

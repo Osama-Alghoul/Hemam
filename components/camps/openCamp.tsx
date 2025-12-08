@@ -10,11 +10,11 @@ export default function OpenCamp({
   image,
   title,
   description,
-  date,
-  location,
+  start_date,
+  locations,
   capacity,
 }: Camp) {
-  const paddedDateString = date.replace(
+  const paddedDateString = start_date.replace(
     /-(\d)(?=-|T)/g,
     (match, p1) => `0${p1}`
   );
@@ -49,7 +49,7 @@ export default function OpenCamp({
           </div>
           <div className="flex items-center gap-3 text-muted-foreground">
             <MapPin className="h-5 w-5 text-primary" />
-            <span>{location}</span>
+            <span>{locations.join(" - ")}</span>
           </div>
           <div className="flex items-center gap-3 text-muted-foreground">
             <Users className="h-5 w-5 text-primary" />
@@ -62,19 +62,6 @@ export default function OpenCamp({
               عرض التفاصيل
             </Button>
           </Link>
-          <a href="https://wa.me/972524809090" target="_blank">
-            <Button
-              size="lg"
-              className="rounded-full bg-green-500 hover:bg-green-600 text-white px-6"
-            >
-              <Image
-                src="/whatsapp.svg"
-                alt="whatsapp"
-                width={24}
-                height={24}
-              />
-            </Button>
-          </a>
         </div>
       </CardContent>
     </Card>
