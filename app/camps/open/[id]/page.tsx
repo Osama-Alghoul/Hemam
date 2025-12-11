@@ -2,16 +2,23 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar, MapPin, Users, Clock, Award } from "lucide-react";
-import { use } from "react";
 import Breadcrumbs from "@/components/ui/breadcrumb";
 import Image from "next/image";
+import { type CampDetailsProps } from "@/types/Camps";
 
-export default function CampDetailPage({
+export default async function CampDetailPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: { id: string };
 }) {
-  const { id } = use(params);
+  const { id } = await params;
+  console.log(id);
+
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+  
+  const res = await fetch(`${NEXT_URL}/api/guest/activites/camps/open/${id}`);
+  const camp: CampDetailsProps = await res.json();
+
 
   return (
     <>
@@ -28,7 +35,7 @@ export default function CampDetailPage({
         <div className="container mx-auto px-4">
           <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
             <Image
-              src="/camps/camp1.jpeg"
+              src={camp.data.main_image}
               alt="الملهمون الطامحون 2"
               className="w-full h-full object-cover"
               width={400}
@@ -43,23 +50,20 @@ export default function CampDetailPage({
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <h1 className="md:text-4xl text-3xl font-bold mb-8">
-              الملهمون الطامحون 2
+              {camp.data.title}
             </h1>
-            <Button className="bg-green-400">
-              للتسجيل عبر
-              <Image
-                src="/whatsapp.svg"
-                alt="whatsapp"
-                width={20}
-                height={20}
-              />
+            <Button className="bg-primary text-white hover:bg-primary/90">
+              سجل الان
             </Button>
             <Tabs defaultValue="details" className="w-full mt-5">
               <TabsList className="w-full justify-start mb-8 bg-muted rounded-full p-2">
                 <TabsTrigger value="details" className="rounded-full px-6 py-3">
                   التفاصيل
                 </TabsTrigger>
-                <TabsTrigger value="activities" className="rounded-full px-6 py-3">
+                <TabsTrigger
+                  value="activities"
+                  className="rounded-full px-6 py-3"
+                >
                   الأنشطة
                 </TabsTrigger>
                 <TabsTrigger value="photos" className="rounded-full px-6 py-3">
@@ -80,7 +84,7 @@ export default function CampDetailPage({
                           <p className="text-sm text-muted-foreground">
                             التاريخ
                           </p>
-                          <p className="font-bold text-lg">15-20 يناير 2025</p>
+                          <p className="font-bold text-lg">{camp.data.info.start_date}</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -91,7 +95,7 @@ export default function CampDetailPage({
                           <p className="text-sm text-muted-foreground">
                             الموقع
                           </p>
-                          <p className="font-bold text-lg">القدس - فلسطين</p>
+                          <p className="font-bold text-lg">{camp.data.info.locations.join(", ")}</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -100,7 +104,7 @@ export default function CampDetailPage({
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">السعة</p>
-                          <p className="font-bold text-lg">50 مشارك</p>
+                          <p className="font-bold text-lg">{camp.data.info.capacity} مشارك</p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -109,7 +113,7 @@ export default function CampDetailPage({
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">المدة</p>
-                          <p className="font-bold text-lg">6 أيام</p>
+                          <p className="font-bold text-lg">{camp.data.info.duration} أيام</p>
                         </div>
                       </div>
                     </div>
@@ -120,14 +124,7 @@ export default function CampDetailPage({
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-4">عن المخيم</h2>
                     <p className="text-muted-foreground leading-relaxed mb-4">
-                      مخيم برنامج صيف 2025مـ - 1446هـ هو برنامج تدريبي متكامل
-                      يهدف إلى تطوير مهارات القيادة والتخطيط لدى الشباب من خلال
-                      ورش عمل تفاعلية وأنشطة عملية.
-                    </p>
-                    <p className="text-muted-foreground leading-relaxed">
-                      يتضمن المخيم مجموعة من المحاور الأساسية في القيادة والعمل
-                      الجماعي والتخطيط الاستراتيجي، مع تطبيقات عملية ومشاريع
-                      جماعية.
+                      {camp.data.about}
                     </p>
                   </CardContent>
                 </Card>
@@ -136,14 +133,7 @@ export default function CampDetailPage({
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">ماذا ستتعلم؟</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {[
-                        "أساسيات القيادة الفعالة",
-                        "مهارات التخطيط الاستراتيجي",
-                        "إدارة الفرق والعمل الجماعي",
-                        "مهارات التواصل والإقناع",
-                        "حل المشكلات واتخاذ القرارات",
-                        "بناء الثقة بالنفس",
-                      ].map((skill, index) => (
+                      {camp.data.learnings.map((skill, index) => (
                         <div key={index} className="flex items-center gap-3">
                           <Award className="h-5 w-5 text-primary shrink-0" />
                           <span className="text-muted-foreground">{skill}</span>
@@ -161,29 +151,7 @@ export default function CampDetailPage({
                       الأنشطة والبرنامج
                     </h2>
                     <div className="space-y-4">
-                      {[
-                        {
-                          day: "اليوم الأول",
-                          activity: "استقبال المشاركين وجلسة افتتاحية",
-                        },
-                        {
-                          day: "اليوم الثاني",
-                          activity: "ورشة عمل: أساسيات القيادة",
-                        },
-                        {
-                          day: "اليوم الثالث",
-                          activity: "تدريب عملي: العمل الجماعي",
-                        },
-                        { day: "اليوم الرابع", activity: "مشروع جماعي تطبيقي" },
-                        {
-                          day: "اليوم الخامس",
-                          activity: "ورشة عمل: التخطيط الاستراتيجي",
-                        },
-                        {
-                          day: "اليوم السادس",
-                          activity: "عرض المشاريع والحفل الختامي",
-                        },
-                      ].map((item, index) => (
+                      {camp.data.activities.map((item, index) => (
                         <div
                           key={index}
                           className="flex items-start gap-4 p-4 bg-muted/50 rounded-2xl"
@@ -192,9 +160,9 @@ export default function CampDetailPage({
                             {index + 1}
                           </div>
                           <div>
-                            <p className="font-bold">{item.day}</p>
+                            <p className="font-bold">{item.title}</p>
                             <p className="text-muted-foreground">
-                              {item.activity}
+                              {item.description}
                             </p>
                           </div>
                         </div>
@@ -209,14 +177,14 @@ export default function CampDetailPage({
                   <CardContent className="p-8">
                     <h2 className="text-2xl font-bold mb-6">معرض الصور</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {[1, 2, 3, 4, 5, 6].map((photo) => (
+                      {camp.data.images.map((photo) => (
                         <div
                           key={photo}
                           className="aspect-square bg-linear-to-br from-accent/20 to-primary/20 rounded-2xl overflow-hidden cursor-pointer hover:scale-105 transition-transform"
                         >
                           <Image
-                            src={`/camp-activity-.jpg?height=300&width=300&query=camp+activity+${photo}`}
-                            alt={`صورة ${photo}`}
+                            src={photo}
+                            alt={`صورة`}
                             className="w-full h-full object-cover"
                             height={200}
                             width={200}
