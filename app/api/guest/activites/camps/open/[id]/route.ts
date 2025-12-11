@@ -5,7 +5,7 @@ export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params; // ← هنا المشكلة كانت
+  const { id } = await context.params;
 
   if (!id) {
     return NextResponse.json({ error: "ID not provided" }, { status: 400 });

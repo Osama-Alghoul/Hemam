@@ -5,6 +5,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent } from "../ui/card";
 import { Facebook, Youtube, Instagram } from "lucide-react";
 import { useState } from "react";
+import toast, { Toaster } from 'react-hot-toast';
 
 export default function ContactFrom() {
   const [formData, setFormData] = useState<ContactFrom>({
@@ -35,6 +36,7 @@ export default function ContactFrom() {
 
       if (response.ok) {
         setStatus(`✅ ${result.message}`);
+        toast.success(result.message);
         setFormData({
           name: "",
           phone: "",
@@ -44,16 +46,19 @@ export default function ContactFrom() {
         });
       } else {
         setStatus(`❌ ${result.message || "Submission failed."}`);
+        toast.error(result.message || "Submission failed.");
       }
     } catch (error) {
       // 4. Handle network or unexpected errors
       setStatus("❌ An unexpected error occurred. Please try again.");
+      toast.error("حدث خطأ غير متوقع.");
     } finally {
       setIsLoading(false);
     }
   };
   return (
     <>
+      <Toaster />
       <Card className="rounded-3xl">
         <CardContent className="p-8">
           <h2 className="text-2xl font-bold mb-6">أرسل لنا رسالة</h2>
@@ -150,9 +155,8 @@ export default function ContactFrom() {
               className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
               disabled={isLoading}
             >
-              {isLoading ? "جاري التحميل..." : "ارسل"}
+              {isLoading ? "جاري الارسال..." : "ارسل"}
             </Button>
-            <p>{status}</p>
           </form>
         </CardContent>
       </Card>
