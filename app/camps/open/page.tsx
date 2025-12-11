@@ -2,7 +2,6 @@ import Breadcrumbs from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { type Camp } from "@/types/Camps";
-import Link from "next/link";
 
 export default async function CampDetailPage() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
@@ -31,9 +30,9 @@ export default async function CampDetailPage() {
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {camps.data.map((project) => (
-              <Link href={`/camps/open/${project.id}`} key={project.title}>
-                <ImageCardWithModal {...project} ShowModal={false} />
-              </Link>
+              <div key={project.id}>
+                <ImageCardWithModal {...project} ShowModal={false} linkto={`/camps/open/${project.id}`}/>
+              </div>
             ))}
           </div>
         </div>

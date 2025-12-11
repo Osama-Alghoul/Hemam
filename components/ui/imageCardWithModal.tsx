@@ -5,6 +5,7 @@ import Image from "next/image";
 import {
   Card,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -14,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import ModalCardDetails from "./modalCardDetails";
+import Link from "next/link";
 
 interface ImageCardProps {
   title: string;
@@ -27,6 +29,7 @@ interface ImageCardProps {
   campDate?: Date;
   id?: number;
   ShowModal?: boolean;
+  linkto?: string;
 }
 
 export function ImageCardWithModal({
@@ -41,6 +44,7 @@ export function ImageCardWithModal({
   campDate,
   id,
   ShowModal = true,
+  linkto,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -99,6 +103,13 @@ export function ImageCardWithModal({
               />
             </CardDescription>
           </CardHeader>
+          <Activity mode={linkto ? "visible" : "hidden"}>
+            <CardFooter>
+              <Link href={`${linkto}`}>
+                <Button>المزيد</Button>
+              </Link>
+            </CardFooter>
+          </Activity>
         </Card>
       </motion.div>
       <Activity mode={ShowModal ? "visible" : "hidden"}>
