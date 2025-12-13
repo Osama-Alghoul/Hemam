@@ -1,0 +1,93 @@
+"use client"
+
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
+import { cn } from "@/lib/utils"
+import { Button } from "@/components/ui/button"
+import {
+  LayoutDashboard,
+  Calendar,
+  FolderKanban,
+  Tent,
+  Users,
+  Mail,
+  FileText,
+  MessageSquare,
+  BarChart3,
+  Settings,
+  LogOut,
+} from "lucide-react"
+
+const navigation = [
+  { name: "لوحة التحكم", href: "/admin/dashboard", icon: LayoutDashboard },
+  { name: "البرامج السنوية", href: "/admin/annual-programs", icon: Calendar },
+  { name: "المشاريع", href: "/admin/projects", icon: FolderKanban },
+  { name: "المخيمات", href: "/admin/camps", icon: Tent },
+  { name: "المدربون", href: "/admin/trainers", icon: Users },
+  { name: "التواصلات", href: "/admin/contacts", icon: Mail },
+  { name: "طلبات الانضمام", href: "/admin/applications", icon: FileText },
+  { name: "الاستشارات", href: "/admin/consultations", icon: MessageSquare },
+  { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
+  { name: "الاعدادات", href: "/admin/settings", icon: Settings },
+]
+
+export function AdminSidebar() {
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
+        },
+      })
+    } catch (err) {
+      console.log("[v0] Logout error:", err)
+    }
+    localStorage.removeItem("admin_token")
+    router.push("/admin/login")
+  }
+
+  return (
+    <div className="flex flex-col h-full bg-card border-r border-border">
+      <div className="p-6">
+        <h1 className="text-2xl font-bold text-primary">لوحة التحكم</h1>
+        <p className="text-sm text-muted-foreground mt-1">نظام الادارة</p>
+      </div>
+
+      <nav className="flex-1 px-3 space-y-1">
+        {navigation.map((item) => {
+          const isActive = pathname === item.href || pathname?.startsWith(item.href + "/")
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+                isActive
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
+              )}
+            >
+              <item.icon className="w-5 h-5 shrink-0" />
+              {item.name}
+            </Link>
+          )
+        })}
+      </nav>
+
+      <div className="p-3 border-t border-border">
+        <Button
+          variant="ghost"
+          className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+          onClick={handleLogout}
+        >
+          <LogOut className="w-5 h-5" />
+          تسجيل الخروج
+        </Button>
+      </div>
+    </div>
+  )
+}
