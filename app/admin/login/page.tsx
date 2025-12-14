@@ -28,9 +28,7 @@ export default function AdminLoginPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       })
-
       const data = await res.json()
-
       if (res.ok) {
         // Store token
         localStorage.setItem("admin_token", data.token)
@@ -63,6 +61,7 @@ export default function AdminLoginPage() {
               <Input
                 id="email"
                 type="email"
+                name="email"
                 placeholder="admin@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -74,6 +73,7 @@ export default function AdminLoginPage() {
               <Input
                 id="password"
                 type="password"
+                name="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
