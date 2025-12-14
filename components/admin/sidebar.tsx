@@ -44,7 +44,7 @@ export function AdminSidebar() {
         },
       })
     } catch (err) {
-      console.log("[v0] Logout error:", err)
+      console.log("Logout error:", err)
     }
     localStorage.removeItem("admin_token")
     router.push("/admin/login")
