@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+import { useState, useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
   DialogContent,
@@ -14,138 +14,260 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { createAnnualProgram, updateAnnualProgram } from "@/lib/admin-api"
-import { Switch } from "@/components/ui/switch"
+} from "@/components/ui/dialog";
+import { createAnnualProgram, updateAnnualProgram } from "@/lib/admin-api";
+import { Switch } from "@/components/ui/switch";
+import { AnnualProgramAdmin } from "@/types/annual-admin";
+import { Upload, X } from "lucide-react";
+import Image from "next/image";
 
 interface AnnualProgramDialogProps {
-  open: boolean
-  onClose: (refresh?: boolean) => void
-  program?: any
+  open: boolean;
+  onClose: (refresh?: boolean) => void;
+  program?: AnnualProgramAdmin;
 }
 
-export function AnnualProgramDialog({ open, onClose, program }: AnnualProgramDialogProps) {
-  const [formData, setFormData] = useState({
+export function AnnualProgramDialog({
+  open,
+  onClose,
+  program,
+}: AnnualProgramDialogProps) {
+  const [formData, setFormData] = useState<AnnualProgramAdmin>({
+    id: 0,
     title: "",
-    title_ar: "",
     description: "",
-    description_ar: "",
-    year: new Date().getFullYear(),
-    is_active: true,
-  })
-  const [loading, setLoading] = useState(false)
+    isOpen: true,
+    image: "",
+    applicationDeadline: "",
+    duration: "",
+    capacity: "",
+    history: [],
+  });
+  const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string>("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (program) {
       setFormData({
-        title: program.title || program.name || "",
-        title_ar: program.title_ar || program.name_ar || "",
+        id: program.id,
+        title: program.title || "",
         description: program.description || "",
-        description_ar: program.description_ar || "",
-        year: program.year || new Date().getFullYear(),
-        is_active: program.is_active ?? true,
-      })
+        isOpen: program.isOpen ?? true,
+        image: program.image || "",
+        applicationDeadline: program.applicationDeadline
+          ? program.applicationDeadline.split("T")[0].split(" ")[0]
+          : "",
+        duration: program.duration || "",
+        capacity: program.capacity || "",
+        history: program.history || [],
+      });
+      setImagePreview(program.image || "");
     } else {
       setFormData({
+        id: 0,
         title: "",
-        title_ar: "",
         description: "",
-        description_ar: "",
-        year: new Date().getFullYear(),
-        is_active: true,
-      })
+        isOpen: true,
+        image: "",
+        applicationDeadline: "",
+        duration: "",
+        capacity: "",
+        history: [],
+      });
+      setImagePreview("");
     }
-  }, [program, open])
+    setImageFile(null);
+  }, [program, open]);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImageFile(file);
+      const url = URL.createObjectURL(file);
+      setImagePreview(url);
+    }
+  };
+
+  const removeImage = () => {
+    setImageFile(null);
+    setImagePreview("");
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+    e.preventDefault();
+    setLoading(true);
+
     try {
-      if (program) {
-        await updateAnnualProgram(program.id, formData)
-      } else {
-        await createAnnualProgram(formData)
+      const data = new FormData();
+      data.append("title", formData.title);
+      data.append("description", formData.description);
+      data.append("isOpen", formData.isOpen ? "1" : "0");
+      data.append("applicationDeadline", formData.applicationDeadline);
+      data.append("duration", formData.duration);
+      data.append("capacity", formData.capacity);
+
+      if (imageFile) {
+        data.append("image", imageFile);
       }
-      onClose(true)
+
+      if (program) {
+        data.append("_method", "PUT"); // Use if backend requires it for multipart/form-data updates
+        await updateAnnualProgram(program.id, data);
+      } else {
+        await createAnnualProgram(data);
+      }
+      onClose(true);
     } catch (error) {
-      console.log("[v0] Save error:", error)
+      console.log("Save error:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <Dialog open={open} onOpenChange={() => onClose()}>
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{program ? "تعديل البرنامج" : "اضافة برنامج جديد"}</DialogTitle>
-          <DialogDescription>{program ? "عدل تفاصيل البرنامج" : "عمل برنامج سنوي جديد"}</DialogDescription>
+          <DialogTitle>
+            {program ? "تعديل البرنامج" : "اضافة برنامج جديد"}
+          </DialogTitle>
+          <DialogDescription>
+            {program ? "عدل تفاصيل البرنامج" : "عمل برنامج سنوي جديد"}
+          </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="space-y-2">
+            <Label>صورة البرنامج</Label>
+            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
+              {imagePreview ? (
+                <div className="relative w-full max-w-sm aspect-video">
+                  <Image
+                    src={imagePreview}
+                    alt="Preview"
+                    fill
+                    className="object-cover rounded-md"
+                  />
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    className="absolute top-2 right-2 h-6 w-6"
+                    onClick={removeImage}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <div
+                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload className="h-8 w-8 text-muted-foreground mb-2" />
+                  <span className="text-sm text-muted-foreground">
+                    اضغط لرفع صورة
+                  </span>
+                </div>
+              )}
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleImageChange}
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="title">العنوان (انجليزي)</Label>
+              <Label htmlFor="title">العنوان</Label>
               <Input
                 id="title"
                 value={formData.title}
-                onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, title: e.target.value })
+                }
                 required
               />
             </div>
+
             <div className="space-y-2">
-              <Label htmlFor="title_ar">العنوان (عربي)</Label>
+              <Label htmlFor="applicationDeadline">آخر موعد للتقديم</Label>
               <Input
-                id="title_ar"
-                value={formData.title_ar}
-                onChange={(e) => setFormData({ ...formData, title_ar: e.target.value })}
-                dir="rtl"
+                id="applicationDeadline"
+                type="date"
+                value={formData.applicationDeadline}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    applicationDeadline: e.target.value,
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="duration">المدة</Label>
+              <Input
+                id="duration"
+                value={formData.duration}
+                onChange={(e) =>
+                  setFormData({ ...formData, duration: e.target.value })
+                }
+                placeholder="مثال: 6 أشهر"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="capacity">العدد المتاح</Label>
+              <Input
+                id="capacity"
+                value={formData.capacity}
+                onChange={(e) =>
+                  setFormData({ ...formData, capacity: e.target.value })
+                }
+                placeholder="مثال: 20"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">الوصف (انجليزي)</Label>
+            <Label htmlFor="description">الوصف</Label>
             <Textarea
               id="description"
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              rows={3}
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="description_ar">الوصف (عربي)</Label>
-            <Textarea
-              id="description_ar"
-              value={formData.description_ar}
-              onChange={(e) => setFormData({ ...formData, description_ar: e.target.value })}
-              rows={3}
-              dir="rtl"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="year">السنة</Label>
-            <Input
-              id="year"
-              type="number"
-              value={formData.year}
-              onChange={(e) => setFormData({ ...formData, year: Number.parseInt(e.target.value) })}
-              required
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
+              rows={4}
             />
           </div>
 
           <div className="flex items-center gap-2">
             <Switch
-              id="is_active"
-              checked={formData.is_active}
-              onCheckedChange={(checked) => setFormData({ ...formData, is_active: checked })}
+              id="isOpen"
+              checked={formData.isOpen}
+              onCheckedChange={(checked) =>
+                setFormData({ ...formData, isOpen: checked })
+              }
             />
-            <Label htmlFor="is_active">نشط</Label>
+            <Label htmlFor="isOpen">نشط (متاح للتسجيل)</Label>
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onClose()} disabled={loading}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onClose()}
+              disabled={loading}
+            >
               الغاء
             </Button>
             <Button type="submit" disabled={loading}>
@@ -155,5 +277,5 @@ export function AnnualProgramDialog({ open, onClose, program }: AnnualProgramDia
         </form>
       </DialogContent>
     </Dialog>
-  )
+  );
 }

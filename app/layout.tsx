@@ -8,7 +8,7 @@ import { Footer } from "@/components/footer";
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
 export const metadata: Metadata = {
-  title: "همم - جيل يسمو وأحلام تشرق",
+  title: "مركز همم - Himam Center",
   description: "منظمة همم لتطوير الشباب والبرامج التعليمية والمخيمات",
 };
 

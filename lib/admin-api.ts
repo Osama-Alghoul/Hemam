@@ -7,7 +7,7 @@ function getAuthHeaders() {
   return {
     "Content-Type": "application/json",
     ...(token && { Authorization: `Bearer ${token}` }),
-  };  
+  };
 }
 
 export async function adminFetch(endpoint: string, options: RequestInit = {}) {
@@ -51,17 +51,41 @@ export async function getAnnualPrograms() {
 }
 
 export async function createAnnualProgram(data: any) {
-  const res = await adminFetch("/api/admin/annual-programs", {
+  const token = localStorage.getItem("admin_token");
+  const isFormData = data instanceof FormData;
+
+  const headers: HeadersInit = {
+    Authorization: `Bearer ${token}`,
+  };
+
+  if (!isFormData) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const res = await fetch(`${API_BASE}/api/admin/annual-programs`, {
     method: "POST",
-    body: JSON.stringify(data),
+    headers,
+    body: isFormData ? data : JSON.stringify(data),
   });
   return res.json();
 }
 
 export async function updateAnnualProgram(id: number, data: any) {
-  const res = await adminFetch(`/api/admin/annual-programs/${id}`, {
+  const token = localStorage.getItem("admin_token");
+  const isFormData = data instanceof FormData;
+
+  const headers: HeadersInit = {
+    Authorization: `Bearer ${token}`,
+  };
+
+  if (!isFormData) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  const res = await fetch(`${API_BASE}/api/admin/annual-programs/${id}`, {
     method: "POST",
-    body: JSON.stringify(data),
+    headers,
+    body: isFormData ? data : JSON.stringify(data),
   });
   return res.json();
 }

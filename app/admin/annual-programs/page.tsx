@@ -32,9 +32,10 @@ import {
 import { AnnualProgramDialog } from "@/components/admin/annual-program-dialog";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
+import { AnnualProgramAdmin } from "@/types/annual-admin";
 
 export default function AnnualProgramsPage() {
-  const [programs, setPrograms] = useState<any[]>([]);
+  const [programs, setPrograms] = useState<AnnualProgramAdmin[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -47,7 +48,7 @@ export default function AnnualProgramsPage() {
   const loadPrograms = async () => {
     try {
       const data = await getAnnualPrograms();
-      setPrograms(data.data || data);
+      setPrograms(data.data);
     } catch (error) {
       console.log("Load programs error:", error);
     } finally {
@@ -130,10 +131,10 @@ export default function AnnualProgramsPage() {
                   {programs.map((program) => (
                     <TableRow key={program.id}>
                       <TableCell className="font-medium">
-                        {program.title || program.name}
+                        {program.title}
                       </TableCell>
                       <TableCell className="max-w-md truncate">
-                        {program.description || program.description_ar}
+                        {program.description}
                       </TableCell>
                       <TableCell>
                         <Image
@@ -145,9 +146,9 @@ export default function AnnualProgramsPage() {
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={program.is_active ? "default" : "secondary"}
+                          variant={program.isOpen ? "default" : "secondary"}
                         >
-                          {program.is_active ? "نشط" : "غير نشط"}
+                          {program.isOpen ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
