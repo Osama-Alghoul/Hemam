@@ -5,7 +5,7 @@ import { Statistics } from "@/types/statistics";
 export default async function Achievements() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
   const res = await fetch(`${NEXT_URL}/api/guest/homepage/statistics`, {
-    cache: "no-store",
+    cache: "force-cache",
   });
 
   const statistics: Statistics = await res.json();

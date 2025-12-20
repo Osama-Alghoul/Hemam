@@ -32,16 +32,14 @@ export function AnnualProgramDialog({
   onClose,
   program,
 }: AnnualProgramDialogProps) {
-  const [formData, setFormData] = useState<AnnualProgramAdmin>({
-    id: 0,
-    title: "",
-    description: "",
-    isOpen: true,
-    image: "",
-    applicationDeadline: "",
+  const [formData, setFormData] = useState({
+    title_ar: "",
+    description_ar: "",
+    is_open: true,
+    application_deadline: "",
     duration: "",
     capacity: "",
-    history: [],
+    order: 0,
   });
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -51,30 +49,26 @@ export function AnnualProgramDialog({
   useEffect(() => {
     if (program) {
       setFormData({
-        id: program.id,
-        title: program.title || "",
-        description: program.description || "",
-        isOpen: program.isOpen ?? true,
-        image: program.image || "",
-        applicationDeadline: program.applicationDeadline
+        title_ar: program.title || "",
+        description_ar: program.description || "",
+        is_open: program.isOpen ?? true,
+        application_deadline: program.applicationDeadline
           ? program.applicationDeadline.split("T")[0].split(" ")[0]
           : "",
         duration: program.duration || "",
         capacity: program.capacity || "",
-        history: program.history || [],
+        order: 0, // Not in current type, but needed for API
       });
       setImagePreview(program.image || "");
     } else {
       setFormData({
-        id: 0,
-        title: "",
-        description: "",
-        isOpen: true,
-        image: "",
-        applicationDeadline: "",
+        title_ar: "",
+        description_ar: "",
+        is_open: true,
+        application_deadline: "",
         duration: "",
         capacity: "",
-        history: [],
+        order: 0,
       });
       setImagePreview("");
     }
@@ -104,19 +98,20 @@ export function AnnualProgramDialog({
 
     try {
       const data = new FormData();
-      data.append("title", formData.title);
-      data.append("description", formData.description);
-      data.append("isOpen", formData.isOpen ? "1" : "0");
-      data.append("applicationDeadline", formData.applicationDeadline);
+      data.append("title_ar", formData.title_ar);
+      data.append("description_ar", formData.description_ar);
+      data.append("is_open", formData.is_open ? "1" : "0");
+      data.append("application_deadline", formData.application_deadline);
       data.append("duration", formData.duration);
       data.append("capacity", formData.capacity);
+      data.append("order", formData.order.toString());
 
       if (imageFile) {
         data.append("image", imageFile);
       }
 
       if (program) {
-        data.append("_method", "PUT"); // Use if backend requires it for multipart/form-data updates
+        data.append("_method", "PUT");
         await updateAnnualProgram(program.id, data);
       } else {
         await createAnnualProgram(data);
@@ -183,31 +178,63 @@ export function AnnualProgramDialog({
             </div>
           </div>
 
+          <div className="space-y-2">
+            <Label htmlFor="title_ar">العنوان</Label>
+            <Input
+              id="title_ar"
+              value={formData.title_ar}
+              onChange={(e) =>
+                setFormData({ ...formData, title_ar: e.target.value })
+              }
+              required
+              dir="rtl"
+              placeholder="برنامج القيادة الصيفي"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="description_ar">الوصف</Label>
+            <Textarea
+              id="description_ar"
+              value={formData.description_ar}
+              onChange={(e) =>
+                setFormData({ ...formData, description_ar: e.target.value })
+              }
+              rows={4}
+              dir="rtl"
+              placeholder="برنامج قيادي مكثّف..."
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="title">العنوان</Label>
+              <Label htmlFor="application_deadline">آخر موعد للتقديم</Label>
               <Input
-                id="title"
-                value={formData.title}
+                id="application_deadline"
+                type="date"
+                value={formData.application_deadline}
                 onChange={(e) =>
-                  setFormData({ ...formData, title: e.target.value })
+                  setFormData({
+                    ...formData,
+                    application_deadline: e.target.value,
+                  })
                 }
-                required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="applicationDeadline">آخر موعد للتقديم</Label>
+              <Label htmlFor="order">ترتيب العرض</Label>
               <Input
-                id="applicationDeadline"
-                type="date"
-                value={formData.applicationDeadline}
+                id="order"
+                type="number"
+                value={formData.order}
                 onChange={(e) =>
                   setFormData({
                     ...formData,
-                    applicationDeadline: e.target.value,
+                    order: Number.parseInt(e.target.value) || 0,
                   })
                 }
+                min="0"
               />
             </div>
           </div>
@@ -222,6 +249,7 @@ export function AnnualProgramDialog({
                   setFormData({ ...formData, duration: e.target.value })
                 }
                 placeholder="مثال: 6 أشهر"
+                dir="rtl"
               />
             </div>
 
@@ -238,27 +266,15 @@ export function AnnualProgramDialog({
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">الوصف</Label>
-            <Textarea
-              id="description"
-              value={formData.description}
-              onChange={(e) =>
-                setFormData({ ...formData, description: e.target.value })
-              }
-              rows={4}
-            />
-          </div>
-
           <div className="flex items-center gap-2">
             <Switch
-              id="isOpen"
-              checked={formData.isOpen}
+              id="is_open"
+              checked={formData.is_open}
               onCheckedChange={(checked) =>
-                setFormData({ ...formData, isOpen: checked })
+                setFormData({ ...formData, is_open: checked })
               }
             />
-            <Label htmlFor="isOpen">نشط (متاح للتسجيل)</Label>
+            <Label htmlFor="is_open">نشط (متاح للتسجيل)</Label>
           </div>
 
           <DialogFooter>

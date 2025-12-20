@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
       setRecentContacts(data.recent_contacts || [])
       setRecentApplications(data.recent_applications || [])
     } catch (error) {
-      console.log("[v0] Dashboard load error:", error)
+      console.log("Dashboard load error:", error)
     } finally {
       setLoading(false)
     }

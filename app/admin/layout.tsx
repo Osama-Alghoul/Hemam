@@ -1,41 +1,48 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { usePathname, useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
-import { AdminSidebar } from "@/components/admin/sidebar"
-import { AdminHeader } from "@/components/admin/header"
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AdminSidebar } from "@/components/admin/sidebar";
+import { AdminHeader } from "@/components/admin/header";
+import { checkAdminAuth } from "./actions";
 
 export default function AdminLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const pathname = usePathname();
+  const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     // Check authentication
     if (pathname !== "/admin/login") {
-      const token = localStorage.getItem("admin_token")
-      if (!token) {
-        router.push("/admin/login")
-      }
+      const checkAuth = async () => {
+        const isAuthenticated = await checkAdminAuth();
+        if (!isAuthenticated) {
+          router.push("/admin/login");
+        }
+      };
+      checkAuth();
     }
-  }, [pathname, router])
+  }, [pathname, router]);
 
   // Don't show layout on login page
   if (pathname === "/admin/login") {
-    return <>{children}</>
+    return <>{children}</>;
   }
 
   return (
     <div className="h-screen flex">
       {/* Mobile sidebar overlay */}
       {sidebarOpen && (
-        <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={() => setSidebarOpen(false)}
+        />
       )}
 
       {/* Sidebar */}
@@ -53,5 +60,5 @@ export default function AdminLayout({
         <main className="flex-1 overflow-y-auto bg-muted/30">{children}</main>
       </div>
     </div>
-  )
+  );
 }

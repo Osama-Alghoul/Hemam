@@ -7,7 +7,7 @@ export default function HomePage() {
   const router = useRouter()
 
   useEffect(() => {
-    router.push("/admin/login")
+    router.push("/admin/dashboard")
   }, [router])
 
   return null

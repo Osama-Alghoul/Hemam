@@ -1,106 +1,138 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const BASE_URL = process.env.BASE_API_URL;
 
 export async function GET(
-  req: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params;
+  try {
+    const { id } = await context.params;
 
-  if (!id) {
-    return NextResponse.json({ error: "ID not provided" }, { status: 400 });
-  }
+    if (!id) {
+      return NextResponse.json({ error: "ID not provided" }, { status: 400 });
+    }
 
-  const apiRes = await fetch(`${BASE_URL}/api/admin/annual-programs/${id}`, {
-    headers: {
-      Authorization: `Bearer ${req.headers.get("Authorization")}`,
-    },
-  });
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_token");
 
-  if (!apiRes.ok) {
+    const response = await fetch(
+      `${BASE_URL}/api/admin/annual-programs/${id}`,
+      {
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: token ? `admin_token=${token.value}` : "",
+        },
+        cache: "no-store",
+      }
+    );
+
+    if (!response.ok) {
+      return NextResponse.json(
+        { message: "Failed to fetch annual program" },
+        { status: response.status }
+      );
+    }
+
+    const data = await response.json();
+    return NextResponse.json(data, { status: 200 });
+  } catch (error: any) {
+    console.error("Error fetching annual program:", error.message);
+
     return NextResponse.json(
-      { error: "Failed to fetch annual program" },
-      { status: apiRes.status }
+      { message: "Internal Server Error" },
+      { status: 500 }
     );
   }
-
-  const data = await apiRes.json();
-  return NextResponse.json(data);
 }
 
 export async function POST(
-  req: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params;
+  try {
+    const { id } = await context.params;
 
-  if (!id) {
-    return NextResponse.json({ error: "ID not provided" }, { status: 400 });
-  }
+    if (!id) {
+      return NextResponse.json({ error: "ID not provided" }, { status: 400 });
+    }
 
-  const contentType = req.headers.get("content-type") || "";
-  const authHeader = req.headers.get("Authorization");
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_token");
+    const formData = await request.formData();
 
-  let fetchOptions: RequestInit = {
-    headers: {
-      Authorization: `Bearer ${authHeader}`,
-    },
-  };
+    const response = await fetch(
+      `${BASE_URL}/api/admin/annual-programs/${id}`,
+      {
+        method: "POST",
+        headers: {
+          Cookie: token ? `admin_token=${token.value}` : "",
+        },
+        body: formData,
+      }
+    );
 
-  if (contentType.includes("multipart/form-data")) {
-    fetchOptions.method = "POST"; // Backend should handle _method: PUT in formData
-    fetchOptions.body = await req.formData();
-  } else {
-    fetchOptions.method = "PUT";
-    fetchOptions.headers = {
-      ...fetchOptions.headers,
-      "Content-Type": "application/json",
-    };
-    fetchOptions.body = JSON.stringify(await req.json());
-  }
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      return NextResponse.json(
+        { message: "Failed to update annual program", ...errorData },
+        { status: response.status }
+      );
+    }
 
-  const apiRes = await fetch(
-    `${BASE_URL}/api/admin/annual-programs/${id}`,
-    fetchOptions
-  );
+    const data = await response.json();
+    return NextResponse.json(data, { status: 200 });
+  } catch (error: any) {
+    console.error("Error updating annual program:", error.message);
 
-  if (!apiRes.ok) {
-    const errorData = await apiRes.json().catch(() => ({}));
     return NextResponse.json(
-      { error: "Failed to update annual program", ...errorData },
-      { status: apiRes.status }
+      { message: "Internal Server Error" },
+      { status: 500 }
     );
   }
-
-  const data = await apiRes.json();
-  return NextResponse.json(data);
 }
 
 export async function DELETE(
-  req: Request,
+  request: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  const { id } = await context.params;
+  try {
+    const { id } = await context.params;
 
-  if (!id) {
-    return NextResponse.json({ error: "ID not provided" }, { status: 400 });
-  }
+    if (!id) {
+      return NextResponse.json({ error: "ID not provided" }, { status: 400 });
+    }
 
-  const apiRes = await fetch(`${BASE_URL}/api/admin/annual-programs/${id}`, {
-    method: "DELETE",
-    headers: {
-      Authorization: `Bearer ${req.headers.get("Authorization")}`,
-    },
-  });
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_token");
 
-  if (!apiRes.ok) {
+    const response = await fetch(
+      `${BASE_URL}/api/admin/annual-programs/${id}`,
+      {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: token ? `admin_token=${token.value}` : "",
+        },
+      }
+    );
+
+    if (!response.ok) {
+      return NextResponse.json(
+        { message: "Failed to delete annual program" },
+        { status: response.status }
+      );
+    }
+
+    const data = await response.json();
+    return NextResponse.json(data, { status: 200 });
+  } catch (error: any) {
+    console.error("Error deleting annual program:", error.message);
+
     return NextResponse.json(
-      { error: "Failed to delete annual program" },
-      { status: apiRes.status }
+      { message: "Internal Server Error" },
+      { status: 500 }
     );
   }
-
-  const data = await apiRes.json();
-  return NextResponse.json(data);
 }

@@ -15,13 +15,11 @@ export default function ContactFrom() {
     subject: "",
     message: "",
   });
-  const [status, setStatus] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    setStatus("");
 
     try {
       const response = await fetch("/api/guest/contact", {
@@ -35,7 +33,6 @@ export default function ContactFrom() {
       const result = await response.json();
 
       if (response.ok) {
-        setStatus(`✅ ${result.message}`);
         toast.success(result.message);
         setFormData({
           name: "",
@@ -45,12 +42,9 @@ export default function ContactFrom() {
           message: "",
         });
       } else {
-        setStatus(`❌ ${result.message || "Submission failed."}`);
         toast.error(result.message || "Submission failed.");
       }
     } catch (error) {
-      // 4. Handle network or unexpected errors
-      setStatus("❌ An unexpected error occurred. Please try again.");
       toast.error("حدث خطأ غير متوقع.");
     } finally {
       setIsLoading(false);

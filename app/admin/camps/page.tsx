@@ -18,9 +18,10 @@ import {
 } from "@/components/ui/alert-dialog"
 import { CampDialog } from "@/components/admin/camp-dialog"
 import { Badge } from "@/components/ui/badge"
+import { CampAdmin } from "@/types/camps-admin"
 
 export default function CampsPage() {
-  const [camps, setCamps] = useState<any[]>([])
+  const [camps, setCamps] = useState<CampAdmin[]>([])
   const [loading, setLoading] = useState(true)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
@@ -109,13 +110,13 @@ export default function CampsPage() {
                 <TableBody>
                   {camps.map((camp) => (
                     <TableRow key={camp.id}>
-                      <TableCell className="font-medium">{camp.name || camp.title}</TableCell>
-                      <TableCell>{camp.location}</TableCell>
+                      <TableCell className="font-medium">{camp.title.ar}</TableCell>
+                      <TableCell>{camp.locations.map((location) => location.name.ar).join(", ")}</TableCell>
                       <TableCell>{camp.start_date}</TableCell>
-                      <TableCell>{camp.end_date}</TableCell>
+                      <TableCell>{camp.duration} شهر</TableCell>
                       <TableCell>
-                        <Badge variant={camp.is_active ? "default" : "secondary"}>
-                          {camp.is_active ? "نشط" : "غير نشط"}
+                        <Badge variant={camp.is_open ? "default" : "secondary"}>
+                          {camp.is_open ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">

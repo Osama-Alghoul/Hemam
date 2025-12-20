@@ -33,8 +33,8 @@ export async function getDashboard() {
   const res = await adminFetch("/api/admin/dashboard", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
+    credentials: "include",
   });
   return res.json();
 }
@@ -102,7 +102,6 @@ export async function getProjects() {
   const res = await adminFetch("/api/admin/projects", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
@@ -112,21 +111,14 @@ export async function createProject(data: FormData) {
   const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/projects`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     body: data,
   });
   return res.json();
 }
 
 export async function updateProject(id: number, data: FormData) {
-  const token = localStorage.getItem("admin_token");
-  const res = await fetch(`${API_BASE}/api/admin/projects/${id}`, {
+  const res = await fetch(`/api/admin/projects/${id}`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     body: data,
   });
   return res.json();
@@ -144,24 +136,23 @@ export async function getCamps() {
   const res = await adminFetch("/api/admin/camps", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
 }
 
-export async function createCamp(data: any) {
-  const res = await adminFetch("/api/admin/camps", {
+export async function createCamp(data: FormData) {
+  const res = await fetch(`${API_BASE}/api/admin/camps`, {
     method: "POST",
-    body: JSON.stringify(data),
+    body: data,
   });
   return res.json();
 }
 
-export async function updateCamp(id: number, data: any) {
-  const res = await adminFetch(`/api/admin/camps/${id}`, {
+export async function updateCamp(id: number, data: FormData) {
+  const res = await fetch(`${API_BASE}/api/admin/camps/${id}`, {
     method: "POST",
-    body: JSON.stringify(data),
+    body: data,
   });
   return res.json();
 }
@@ -178,7 +169,6 @@ export async function getTrainers() {
   const res = await adminFetch("/api/admin/trainers", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
@@ -188,9 +178,6 @@ export async function createTrainer(data: FormData) {
   const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/trainers`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     body: data,
   });
   return res.json();
@@ -200,9 +187,6 @@ export async function updateTrainer(id: number, data: FormData) {
   const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/trainers/${id}`, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     body: data,
   });
   return res.json();
@@ -220,12 +204,7 @@ export async function getContacts(status?: string) {
   const url = status
     ? `/api/admin/contacts?status=${status}`
     : "/api/admin/contacts";
-  const res = await adminFetch(url, {
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
-    },
-  });
+  const res = await adminFetch(url);
   return res.json();
 }
 
@@ -277,7 +256,6 @@ export async function getConsultations(status?: string) {
   const res = await adminFetch(url, {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
@@ -307,7 +285,6 @@ export async function getSettings() {
   const res = await adminFetch("/api/admin/settings", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
@@ -326,7 +303,6 @@ export async function getStatistics() {
   const res = await adminFetch("/api/admin/statistics", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();

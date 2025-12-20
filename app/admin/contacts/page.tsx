@@ -1,12 +1,18 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getContacts, markContactRead, deleteContact } from "@/lib/admin-api"
-import { Mail, Trash2, Check } from "lucide-react"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { getContacts, markContactRead, deleteContact } from "@/lib/admin-api";
+import { Mail, Trash2, Check } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,76 +22,97 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Badge } from "@/components/ui/badge"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { type ContactsAdmin } from "@/types/contacts-admin";
 
 export default function ContactsPage() {
-  const [contacts, setContacts] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [detailDialogOpen, setDetailDialogOpen] = useState(false)
-  const [selectedContact, setSelectedContact] = useState<any>(null)
-  const [filter, setFilter] = useState<"all" | "unread" | "read">("all")
+  const [contacts, setContacts] = useState<ContactsAdmin[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
+  const [selectedContact, setSelectedContact] = useState<any>(null);
+  const [filter, setFilter] = useState<"all" | "unread" | "read">("all");
 
   useEffect(() => {
-    loadContacts()
-  }, [filter])
+    loadContacts();
+  }, [filter]);
 
   const loadContacts = async () => {
     try {
-      const data = await getContacts(filter === "all" ? undefined : filter)
-      setContacts(data.data || data)
+      const data = await getContacts(filter === "all" ? undefined : filter);
+      const contactsArray = Array.isArray(data)
+        ? data
+        : data.data && Array.isArray(data.data)
+        ? data.data
+        : [];
+      setContacts(contactsArray);
     } catch (error) {
-      console.log("Load contacts error:", error)
+      console.log("Load contacts error:", error);
+      setContacts([]);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleMarkRead = async (id: number) => {
     try {
-      await markContactRead(id)
-      await loadContacts()
+      await markContactRead(id);
+      await loadContacts();
     } catch (error) {
-      console.log("Mark read error:", error)
+      console.log("Mark read error:", error);
     }
-  }
+  };
 
   const handleDelete = async () => {
-    if (!selectedContact) return
+    if (!selectedContact) return;
     try {
-      await deleteContact(selectedContact.id)
-      await loadContacts()
-      setDeleteDialogOpen(false)
-      setSelectedContact(null)
+      await deleteContact(selectedContact.id);
+      await loadContacts();
+      setDeleteDialogOpen(false);
+      setSelectedContact(null);
     } catch (error) {
-      console.log("Delete error:", error)
+      console.log("Delete error:", error);
     }
-  }
+  };
 
   const handleViewDetails = (contact: any) => {
-    setSelectedContact(contact)
-    setDetailDialogOpen(true)
+    setSelectedContact(contact);
+    setDetailDialogOpen(true);
     if (contact.status === "unread") {
-      handleMarkRead(contact.id)
+      handleMarkRead(contact.id);
     }
-  }
+  };
 
-  const filteredContacts =
-    filter === "all" ? contacts : contacts.filter((c) => c.status === filter || c.is_read === (filter === "read"))
-
+  const filteredContacts = Array.isArray(contacts)
+    ? filter === "all"
+      ? contacts
+      : contacts.filter((c) => c.is_read === (filter === "read"))
+    : [];
   return (
     <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">التواصلات</h1>
-          <p className="text-muted-foreground mt-1">طلبات التواصل من المستخدمين</p>
+          <p className="text-muted-foreground mt-1">
+            طلبات التواصل من المستخدمين
+          </p>
         </div>
       </div>
 
-      <Tabs value={filter} onValueChange={(v) => setFilter(v as any)} className="space-y-4">
+      <Tabs
+        value={filter}
+        onValueChange={(v) => setFilter(v as any)}
+        className="space-y-4"
+      >
         <TabsList>
           <TabsTrigger value="all">جميع الرسائل</TabsTrigger>
           <TabsTrigger value="unread">غير مقروءة</TabsTrigger>
@@ -96,7 +123,9 @@ export default function ContactsPage() {
           {loading ? (
             <Card>
               <CardContent className="pt-6">
-                <div className="text-center py-8 text-muted-foreground">جار التحميل...</div>
+                <div className="text-center py-8 text-muted-foreground">
+                  جار التحميل...
+                </div>
               </CardContent>
             </Card>
           ) : filteredContacts.length === 0 ? (
@@ -114,7 +143,7 @@ export default function ContactsPage() {
                 <Card
                   key={contact.id}
                   className={`cursor-pointer hover:border-primary/50 transition-colors ${
-                    contact.status === "unread" || !contact.is_read ? "border-l-4 border-l-primary" : ""
+                    !contact.is_read ? "border-l-4 border-l-primary" : ""
                   }`}
                   onClick={() => handleViewDetails(contact)}
                 >
@@ -122,9 +151,14 @@ export default function ContactsPage() {
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <CardTitle className="text-lg">{contact.name}</CardTitle>
-                          {(contact.status === "unread" || !contact.is_read) && (
-                            <Badge variant="secondary" className="bg-primary/10 text-primary">
+                          <CardTitle className="text-lg">
+                            {contact.name}
+                          </CardTitle>
+                          {!contact.is_read && (
+                            <Badge
+                              variant="secondary"
+                              className="bg-primary/10 text-primary"
+                            >
                               جديد
                             </Badge>
                           )}
@@ -137,13 +171,13 @@ export default function ContactsPage() {
                         </CardDescription>
                       </div>
                       <div className="flex items-center gap-2">
-                        {contact.status === "unread" || !contact.is_read ? (
+                        {!contact.is_read ? (
                           <Button
                             variant="ghost"
                             size="icon"
                             onClick={(e) => {
-                              e.stopPropagation()
-                              handleMarkRead(contact.id)
+                              e.stopPropagation();
+                              handleMarkRead(contact.id);
                             }}
                           >
                             <Check className="w-4 h-4" />
@@ -153,9 +187,9 @@ export default function ContactsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={(e) => {
-                            e.stopPropagation()
-                            setSelectedContact(contact)
-                            setDeleteDialogOpen(true)
+                            e.stopPropagation();
+                            setSelectedContact(contact);
+                            setDeleteDialogOpen(true);
                           }}
                         >
                           <Trash2 className="w-4 h-4 text-destructive" />
@@ -164,15 +198,20 @@ export default function ContactsPage() {
                     </div>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{contact.message}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2">
+                      {contact.message}
+                    </p>
                     <p className="text-xs text-muted-foreground mt-2">
-                      {new Date(contact.created_at).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "short",
-                        day: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                      {new Date(contact.created_at).toLocaleDateString(
+                        "en-US",
+                        {
+                          year: "numeric",
+                          month: "short",
+                          day: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        }
+                      )}
                     </p>
                   </CardContent>
                 </Card>
@@ -187,7 +226,9 @@ export default function ContactsPage() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>تفاصيل الرسالة</DialogTitle>
-            <DialogDescription>رسالة من {selectedContact?.name}</DialogDescription>
+            <DialogDescription>
+              رسالة من {selectedContact?.name}
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
@@ -215,20 +256,25 @@ export default function ContactsPage() {
             <div>
               <Label>الرسالة</Label>
               <div className="mt-2 p-4 bg-muted rounded-lg">
-                <p className="text-sm whitespace-pre-wrap">{selectedContact?.message}</p>
+                <p className="text-sm whitespace-pre-wrap">
+                  {selectedContact?.message}
+                </p>
               </div>
             </div>
             <div>
               <Label>تم الاستلام</Label>
               <p className="text-sm mt-1">
                 {selectedContact?.created_at &&
-                  new Date(selectedContact.created_at).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
+                  new Date(selectedContact.created_at).toLocaleDateString(
+                    "en-US",
+                    {
+                      year: "numeric",
+                      month: "long",
+                      day: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }
+                  )}
               </p>
             </div>
           </div>
@@ -246,16 +292,23 @@ export default function ContactsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>الغاء</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground">
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }
 
 function Label({ children }: { children: React.ReactNode }) {
-  return <label className="text-sm font-medium text-muted-foreground">{children}</label>
+  return (
+    <label className="text-sm font-medium text-muted-foreground">
+      {children}
+    </label>
+  );
 }

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
 const API_BASE = process.env.BASE_API_URL;
 const BACKEND_API_URL = `${API_BASE}/api/admin/login`;
@@ -13,19 +14,46 @@ export async function POST(request: Request) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(credentials),
+      credentials: "include",
     });
+
+    const setCookieHeader = backendResponse.headers.get("Set-Cookie");
+
+    if (!backendResponse.ok) {
+      const data = await backendResponse.json();
+      return NextResponse.json(data, { status: backendResponse.status });
+    }
+
+    let tokenValue = null;
+    if (setCookieHeader) {
+      const match = setCookieHeader.match(/admin_token=([^;]+)/i);
+      if (match && match[1]) {
+        tokenValue = match[1];
+      }
+    }
+
+    if (!tokenValue) {
+      console.error(
+        "Backend login succeeded but did not provide the admin_token in Set-Cookie."
+      );
+    }
 
     const data = await backendResponse.json();
 
-    if (!backendResponse.ok) {
-      return NextResponse.json(data, { status: backendResponse.status });
+    if (tokenValue) {
+      const cookiestore = await cookies();
+      cookiestore.set("admin_token", tokenValue, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        path: "/",
+      });
     }
 
     return NextResponse.json(
       {
         status: "success",
         user: data.user,
-        token: data.token,
         message: "تم تسجيل الدخول بنجاح",
       },
       { status: 200 }

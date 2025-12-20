@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { getTrainers, deleteTrainer } from "@/lib/admin-api"
 import { Plus, Edit, Trash2, Users, Phone, MailIcon } from "lucide-react"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
@@ -19,9 +19,11 @@ import {
 import { TrainerDialog } from "@/components/admin/trainer-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { type Trainer } from "@/types/trainers-admin"
+import Image from "next/image"
 
 export default function TrainersPage() {
-  const [trainers, setTrainers] = useState<any[]>([])
+  const [trainers, setTrainers] = useState<Trainer[]>([])
   const [loading, setLoading] = useState(true)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
@@ -99,11 +101,10 @@ export default function TrainersPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>المدرب</TableHead>
-                    <TableHead>Contact</TableHead>
-                    <TableHead>التخصص</TableHead>
-                    <TableHead>الخبرة</TableHead>
+                    <TableHead>تاريخ التسجيل</TableHead>
                     <TableHead>الحالة</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead>الصورة</TableHead>
+                    <TableHead className="text-right">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -112,9 +113,9 @@ export default function TrainersPage() {
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar>
-                            <AvatarImage src={trainer.image || trainer.photo} />
+                            <AvatarImage src={trainer.image} />
                             <AvatarFallback>
-                              {trainer.name
+                              {trainer.name.ar
                                 ?.split(" ")
                                 .map((n: string) => n[0])
                                 .join("")
@@ -122,33 +123,19 @@ export default function TrainersPage() {
                             </AvatarFallback>
                           </Avatar>
                           <div>
-                            <p className="font-medium">{trainer.name}</p>
-                            <p className="text-sm text-muted-foreground">{trainer.title}</p>
+                            <p className="font-medium">{trainer.name.ar}</p>
+                            <p className="text-sm text-muted-foreground">{trainer.bio.ar}</p>
                           </div>
                         </div>
                       </TableCell>
-                      <TableCell>
-                        <div className="space-y-1">
-                          {trainer.email && (
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <MailIcon className="w-3.5 h-3.5" />
-                              <span className="truncate max-w-[200px]">{trainer.email}</span>
-                            </div>
-                          )}
-                          {trainer.phone && (
-                            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                              <Phone className="w-3.5 h-3.5" />
-                              <span>{trainer.phone}</span>
-                            </div>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell>{trainer.specialty || trainer.field}</TableCell>
-                      <TableCell>{trainer.experience_years ? `${trainer.experience_years} years` : "-"}</TableCell>
+                      <TableCell>{trainer.created_at}</TableCell>
                       <TableCell>
                         <Badge variant={trainer.is_active ? "default" : "secondary"}>
                           {trainer.is_active ? "نشط" : "غير نشط"}
                         </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <Image src={trainer.image} alt="صورة المدرب" width={100} height={100} />
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">

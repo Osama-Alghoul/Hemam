@@ -18,9 +18,10 @@ import {
 } from "@/components/ui/alert-dialog"
 import { ProjectDialog } from "@/components/admin/project-dialog"
 import { Badge } from "@/components/ui/badge"
+import { ProjectsArray } from "@/types/projects-admin"
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<any[]>([])
+  const [projects, setProjects] = useState<ProjectsArray>([])
   const [loading, setLoading] = useState(true)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
@@ -98,19 +99,19 @@ export default function ProjectsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>العنوان</TableHead>
-                    <TableHead>الوصف</TableHead>
-                    <TableHead>الصور</TableHead>
-                    <TableHead>الحالة</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead className="text-center">العنوان</TableHead>
+                    <TableHead className="text-center">الوصف</TableHead>
+                    <TableHead className="text-center">الصور</TableHead>
+                    <TableHead className="text-center">الحالة</TableHead>
+                    <TableHead className="text-center">الاجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {projects.map((project) => (
                     <TableRow key={project.id}>
-                      <TableCell className="font-medium">{project.title || project.name}</TableCell>
+                      <TableCell className="font-medium">{project.title.ar}</TableCell>
                       <TableCell className="max-w-md truncate">
-                        {project.description || project.description_ar}
+                        {project.description.ar}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1 text-muted-foreground">
@@ -120,7 +121,7 @@ export default function ProjectsPage() {
                       </TableCell>
                       <TableCell>
                         <Badge variant={project.is_active ? "default" : "secondary"}>
-                          {project.is_active ? "Active" : "Inactive"}
+                          {project.is_active ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
