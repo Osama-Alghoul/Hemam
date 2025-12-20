@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
@@ -28,10 +26,8 @@ export default function RootLayout({
         />
       </head>
       <body className={`${cairo.className} font-sans antialiased`}>
-        <Navbar />
         {children}
         <Analytics />
-        <Footer />
       </body>
     </html>
   );

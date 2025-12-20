@@ -7,10 +7,13 @@ import Trainers from "@/components/HomePage/trainers";
 import Partners from "@/components/HomePage/partners";
 import Contact from "@/components/HomePage/contact";
 import Donation from "@/components/HomePage/dontations";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
 
 export default function HomePage() {
   return (
     <>
+    <Navbar />
       <Hero />
       <VideoIntro />
       <Goals />
@@ -20,6 +23,7 @@ export default function HomePage() {
       <Partners />
       <Contact />
       <Donation />
+      <Footer />
     </>
   );
 }
