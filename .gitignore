@@ -58,3 +58,9 @@ Editor/IDE files (Add specific ones as needed)
 *.swp
 *.bak
 *~
+
+# Addons
+
+api.md
+
+#####################
