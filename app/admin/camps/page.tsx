@@ -1,11 +1,24 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getCamps, deleteCamp } from "@/lib/admin-api"
-import { Plus, Edit, Trash2, Tent } from "lucide-react"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { getCamps, deleteCamp } from "@/lib/admin-api";
+import { Plus, Edit, Trash2, Tent } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,55 +28,58 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { CampDialog } from "@/components/admin/camp-dialog"
-import { Badge } from "@/components/ui/badge"
-import { CampAdmin } from "@/types/camps-admin"
+} from "@/components/ui/alert-dialog";
+import { CampDialog } from "@/components/admin/camp-dialog";
+import { Badge } from "@/components/ui/badge";
+import { CampAdmin } from "@/types/camps-admin";
 
 export default function CampsPage() {
-  const [camps, setCamps] = useState<CampAdmin[]>([])
-  const [loading, setLoading] = useState(true)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [selectedCamp, setSelectedCamp] = useState<any>(null)
+  const [openCamps, setOpenCamps] = useState<CampAdmin[]>([]);
+  const [closedCamps, setClosedCamps] = useState<CampAdmin[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [selectedCamp, setSelectedCamp] = useState<any>(null);
 
   useEffect(() => {
-    loadCamps()
-  }, [])
+    loadCamps();
+  }, []);
 
   const loadCamps = async () => {
     try {
-      const data = await getCamps()
-      setCamps(data.data || data)
+      const data = await getCamps();
+      const camps = Array.isArray(data) ? data : data.data || [];
+      setOpenCamps(camps.filter((c: any) => c.is_open));
+      setClosedCamps(camps.filter((c: any) => !c.is_open));
     } catch (error) {
-      console.log("Load camps error:", error)
+      console.log("Load camps error:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleEdit = (camp: any) => {
-    setSelectedCamp(camp)
-    setDialogOpen(true)
-  }
+    setSelectedCamp(camp);
+    setDialogOpen(true);
+  };
 
   const handleDelete = async () => {
-    if (!selectedCamp) return
+    if (!selectedCamp) return;
     try {
-      await deleteCamp(selectedCamp.id)
-      await loadCamps()
-      setDeleteDialogOpen(false)
-      setSelectedCamp(null)
+      await deleteCamp(selectedCamp.id);
+      await loadCamps();
+      setDeleteDialogOpen(false);
+      setSelectedCamp(null);
     } catch (error) {
-      console.log("Delete error:", error)
+      console.log("Delete error:", error);
     }
-  }
+  };
 
   const handleDialogClose = (refresh?: boolean) => {
-    setDialogOpen(false)
-    setSelectedCamp(null)
-    if (refresh) loadCamps()
-  }
+    setDialogOpen(false);
+    setSelectedCamp(null);
+    if (refresh) loadCamps();
+  };
 
   return (
     <div className="p-6 space-y-6">
@@ -84,12 +100,18 @@ export default function CampsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-8 text-muted-foreground">جار التحميل...</div>
-          ) : camps.length === 0 ? (
+            <div className="text-center py-8 text-muted-foreground">
+              جار التحميل...
+            </div>
+          ) : openCamps.length === 0 && closedCamps.length === 0 ? (
             <div className="text-center py-12">
               <Tent className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">لا يوجد أي مخيمات</p>
-              <Button variant="outline" className="mt-4 bg-transparent" onClick={() => setDialogOpen(true)}>
+              <Button
+                variant="outline"
+                className="mt-4 bg-transparent"
+                onClick={() => setDialogOpen(true)}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 اضف مخيمك الأول
               </Button>
@@ -99,37 +121,79 @@ export default function CampsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>الاسم</TableHead>
-                    <TableHead>العنوان</TableHead>
-                    <TableHead>تاريخ البدء</TableHead>
-                    <TableHead>تاريخ الانتهاء</TableHead>
-                    <TableHead>الحالة</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead className="text-center">الاسم</TableHead>
+                    <TableHead className="text-center">العنوان</TableHead>
+                    <TableHead className="text-center">تاريخ البدء</TableHead>
+                    <TableHead className="text-center">تاريخ الانتهاء</TableHead>
+                    <TableHead className="text-center">الحالة</TableHead>
+                    <TableHead className="text-center">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {camps.map((camp) => (
+                  {openCamps.map((camp) => (
                     <TableRow key={camp.id}>
-                      <TableCell className="font-medium">{camp.title.ar}</TableCell>
-                      <TableCell>{camp.locations.map((location) => location.name.ar).join(", ")}</TableCell>
-                      <TableCell>{camp.start_date}</TableCell>
-                      <TableCell>{camp.duration} شهر</TableCell>
+                      <TableCell className="font-medium">
+                        {camp.title.ar}
+                      </TableCell>
                       <TableCell>
-                        <Badge variant={camp.is_open ? "default" : "secondary"}>
-                          {camp.is_open ? "نشط" : "غير نشط"}
-                        </Badge>
+                        {camp.locations.map((l: any) => l.name.ar).join(", ")}
+                      </TableCell>
+                      <TableCell>{camp.start_date}</TableCell>
+                      <TableCell>{camp.duration} يوم</TableCell>
+                      <TableCell>
+                        <Badge variant="default">نشط</Badge>
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(camp)}>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => handleEdit(camp)}
+                          >
                             <Edit className="w-4 h-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
                             onClick={() => {
-                              setSelectedCamp(camp)
-                              setDeleteDialogOpen(true)
+                              setSelectedCamp(camp);
+                              setDeleteDialogOpen(true);
+                            }}
+                          >
+                            <Trash2 className="w-4 h-4 text-destructive" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                  {closedCamps.map((camp) => (
+                    <TableRow key={camp.id}>
+                      <TableCell className="font-medium">
+                        {camp.title.ar}
+                      </TableCell>
+                      <TableCell>
+                        {camp.locations.map((l: any) => l.name.ar).join(", ")}
+                      </TableCell>
+                      <TableCell>{camp.start_date}</TableCell>
+                      <TableCell>{camp.duration} يوم</TableCell>
+                      <TableCell>
+                        <Badge variant="secondary">غير نشط</Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => handleEdit(camp)}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => {
+                              setSelectedCamp(camp);
+                              setDeleteDialogOpen(true);
                             }}
                           >
                             <Trash2 className="w-4 h-4 text-destructive" />
@@ -145,7 +209,11 @@ export default function CampsPage() {
         </CardContent>
       </Card>
 
-      <CampDialog open={dialogOpen} onClose={handleDialogClose} camp={selectedCamp} />
+      <CampDialog
+        open={dialogOpen}
+        onClose={handleDialogClose}
+        camp={selectedCamp}
+      />
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
@@ -157,12 +225,15 @@ export default function CampsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>الغاء</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground">
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }

@@ -22,10 +22,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { createCamp, updateCamp } from "@/lib/admin-api";
+import { createCamp, updateCamp, getCamp } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
-import { X, Upload, Plus } from "lucide-react";
+import { X, Upload, Plus, AlertCircle } from "lucide-react";
 import Image from "next/image";
+import { useToast } from "@/components/ui/use-toast";
 
 interface CampDialogProps {
   open: boolean;
@@ -58,33 +59,66 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
     Array<{ title_ar: string; description_ar: string }>
   >([{ title_ar: "", description_ar: "" }]);
   const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
   const mainImageRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const fetchCampDetails = async () => {
+      if (camp?.id && open) {
+        setLoading(true);
+        try {
+          const detailedCamp = await getCamp(camp.id);
+          const data = detailedCamp.data || detailedCamp;
+
+          setFormData({
+            title_ar: data.title?.ar || data.title_ar || "",
+            description_ar: data.description?.ar || data.description_ar || "",
+            about_ar: data.about?.ar || data.about_ar || "",
+            age_range: data.age_range || "",
+            start_date: data.start_date || "",
+            duration: data.duration || 0,
+            capacity: data.capacity || 0,
+            is_open: data.is_open ?? true,
+            status: data.status || "upcoming",
+          });
+          setMainImagePreview(data.main_image || "");
+          setLocations(
+            data.locations?.length > 0
+              ? data.locations.map((l: any) => ({
+                  name_ar: l.name?.ar || l.name_ar || "",
+                }))
+              : [{ name_ar: "" }]
+          );
+          setLearnings(
+            data.learnings?.length > 0
+              ? data.learnings.map((l: any) => ({
+                  title_ar: l.title?.ar || l.title_ar || "",
+                }))
+              : [{ title_ar: "" }]
+          );
+          setActivities(
+            data.activities?.length > 0
+              ? data.activities.map((a: any) => ({
+                  title_ar: a.title?.ar || a.title_ar || "",
+                  description_ar: a.description?.ar || a.description_ar || "",
+                }))
+              : [{ title_ar: "", description_ar: "" }]
+          );
+        } catch (error) {
+          console.error("Error fetching camp details:", error);
+          toast({
+            title: "خطأ",
+            description: "فشل في جلب تفاصيل المخيم",
+            variant: "destructive",
+          });
+        } finally {
+          setLoading(false);
+        }
+      }
+    };
+
     if (camp) {
-      setFormData({
-        title_ar: camp.title?.ar || camp.title_ar || "",
-        description_ar: camp.description?.ar || camp.description_ar || "",
-        about_ar: camp.about?.ar || camp.about_ar || "",
-        age_range: camp.age_range || "",
-        start_date: camp.start_date || "",
-        duration: camp.duration || 0,
-        capacity: camp.capacity || 0,
-        is_open: camp.is_open ?? true,
-        status: camp.status || "upcoming",
-      });
-      setMainImagePreview(camp.main_image || "");
-      setLocations(
-        camp.locations?.length > 0 ? camp.locations : [{ name_ar: "" }]
-      );
-      setLearnings(
-        camp.learnings?.length > 0 ? camp.learnings : [{ title_ar: "" }]
-      );
-      setActivities(
-        camp.activities?.length > 0
-          ? camp.activities
-          : [{ title_ar: "", description_ar: "" }]
-      );
+      fetchCampDetails();
     } else {
       setFormData({
         title_ar: "",
@@ -133,6 +167,39 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Basic validation
+    if (!camp && !mainImage) {
+      toast({
+        title: "خطأ",
+        description: "يرجى اختيار صورة رئيسية للمخيم",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // File size validation (2MB limit as per backend)
+    const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+    if (mainImage && mainImage.size > MAX_FILE_SIZE) {
+      toast({
+        title: "خطأ في حجم الملف",
+        description: "حجم الصورة الرئيسية يجب أن لا يتجاوز 2 ميجابايت",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    for (const file of galleryImages) {
+      if (file.size > MAX_FILE_SIZE) {
+        toast({
+          title: "خطأ في حجم الملف",
+          description: `حجم الصورة "${file.name}" يتجاوز 2 ميجابايت`,
+          variant: "destructive",
+        });
+        return;
+      }
+    }
+
     setLoading(true);
     try {
       const data = new FormData();
@@ -181,17 +248,42 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
 
       // Gallery images
       galleryImages.forEach((file, index) => {
-        data.append(`images[${index}][url]`, file);
+        // Correctly append images so Laravel sees them as an array of files
+        data.append(`images[${index}]`, file);
       });
 
+      let response;
       if (camp) {
-        await updateCamp(camp.id, data);
+        response = await updateCamp(camp.id, data);
       } else {
-        await createCamp(data);
+        response = await createCamp(data);
       }
+
+      if (response.errors) {
+        // Handle Laravel validation errors
+        const firstError = Object.values(response.errors)[0] as string[];
+        toast({
+          title: "خطأ في البيانات",
+          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "تم بنجاح",
+        description: camp
+          ? "تم تحديث بيانات المخيم بنجاح"
+          : "تم اضافة المخيم بنجاح",
+      });
       onClose(true);
     } catch (error) {
       console.log("Save error:", error);
+      toast({
+        title: "خطأ",
+        description: "حدث خطأ غير متوقع أثناء الحفظ",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
@@ -207,390 +299,412 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Main Image */}
-          <div className="space-y-2">
-            <Label>الصورة الرئيسية</Label>
-            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
-              {mainImagePreview ? (
-                <div className="relative w-full max-w-sm aspect-video">
-                  <Image
-                    src={mainImagePreview}
-                    alt="Preview"
-                    fill
-                    className="object-cover rounded-md"
-                  />
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    size="icon"
-                    className="absolute top-2 right-2 h-6 w-6"
-                    onClick={removeMainImage}
-                  >
-                    <X className="h-4 w-4" />
-                  </Button>
-                </div>
-              ) : (
-                <div
-                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
-                  onClick={() => mainImageRef.current?.click()}
-                >
-                  <Upload className="h-8 w-8 text-muted-foreground mb-2" />
-                  <span className="text-sm text-muted-foreground">
-                    اضغط لرفع الصورة الرئيسية
-                  </span>
-                </div>
-              )}
-              <input
-                ref={mainImageRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={handleMainImageChange}
-              />
+          {loading && !formData.title_ar ? (
+            <div className="flex items-center justify-center p-12">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+              <span className="mr-3">جار جلب البيانات...</span>
             </div>
-          </div>
-
-          {/* Basic Info */}
-          <div className="space-y-2">
-            <Label htmlFor="title_ar">اسم المخيم</Label>
-            <Input
-              id="title_ar"
-              value={formData.title_ar}
-              onChange={(e) =>
-                setFormData({ ...formData, title_ar: e.target.value })
-              }
-              required
-              dir="rtl"
-              placeholder="مخيم صيف 2025"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="description_ar">الوصف</Label>
-            <Textarea
-              id="description_ar"
-              value={formData.description_ar}
-              onChange={(e) =>
-                setFormData({ ...formData, description_ar: e.target.value })
-              }
-              rows={3}
-              dir="rtl"
-              placeholder="مخيم تدريبي صيفي..."
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="about_ar">عن المخيم</Label>
-            <Textarea
-              id="about_ar"
-              value={formData.about_ar}
-              onChange={(e) =>
-                setFormData({ ...formData, about_ar: e.target.value })
-              }
-              rows={3}
-              dir="rtl"
-              placeholder="مخيم شامل لتطوير المهارات..."
-            />
-          </div>
-
-          {/* Details Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="age_range">الفئة العمرية</Label>
-              <Input
-                id="age_range"
-                value={formData.age_range}
-                onChange={(e) =>
-                  setFormData({ ...formData, age_range: e.target.value })
-                }
-                placeholder="14-17"
-                dir="ltr"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="start_date">تاريخ البدء</Label>
-              <Input
-                id="start_date"
-                type="date"
-                value={formData.start_date}
-                onChange={(e) =>
-                  setFormData({ ...formData, start_date: e.target.value })
-                }
-                required
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-3 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="duration">المدة (أيام)</Label>
-              <Input
-                id="duration"
-                type="number"
-                value={formData.duration}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    duration: Number.parseInt(e.target.value) || 0,
-                  })
-                }
-                required
-                min="1"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="capacity">عدد المشاركين</Label>
-              <Input
-                id="capacity"
-                type="number"
-                value={formData.capacity}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    capacity: Number.parseInt(e.target.value) || 0,
-                  })
-                }
-                required
-                min="1"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="status">الحالة</Label>
-              <Select
-                value={formData.status}
-                onValueChange={(value: any) =>
-                  setFormData({ ...formData, status: value })
-                }
-              >
-                <SelectTrigger id="status">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="upcoming">قادم</SelectItem>
-                  <SelectItem value="ongoing">جاري</SelectItem>
-                  <SelectItem value="completed">منتهي</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* Locations */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label>المواقع</Label>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setLocations([...locations, { name_ar: "" }])}
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                اضافة موقع
-              </Button>
-            </div>
-            <div className="space-y-2">
-              {locations.map((location, index) => (
-                <div key={index} className="flex gap-2">
-                  <Input
-                    value={location.name_ar}
-                    onChange={(e) => {
-                      const newLocations = [...locations];
-                      newLocations[index].name_ar = e.target.value;
-                      setLocations(newLocations);
-                    }}
-                    placeholder="القدس"
-                    dir="rtl"
-                  />
-                  {locations.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() =>
-                        setLocations(locations.filter((_, i) => i !== index))
-                      }
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Learnings */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label>ماذا سيتعلم المشاركون</Label>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setLearnings([...learnings, { title_ar: "" }])}
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                اضافة
-              </Button>
-            </div>
-            <div className="space-y-2">
-              {learnings.map((learning, index) => (
-                <div key={index} className="flex gap-2">
-                  <Input
-                    value={learning.title_ar}
-                    onChange={(e) => {
-                      const newLearnings = [...learnings];
-                      newLearnings[index].title_ar = e.target.value;
-                      setLearnings(newLearnings);
-                    }}
-                    placeholder="مهارات القيادة"
-                    dir="rtl"
-                  />
-                  {learnings.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      onClick={() =>
-                        setLearnings(learnings.filter((_, i) => i !== index))
-                      }
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Activities */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <Label>الأنشطة</Label>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  setActivities([
-                    ...activities,
-                    { title_ar: "", description_ar: "" },
-                  ])
-                }
-              >
-                <Plus className="w-4 h-4 mr-2" />
-                اضافة نشاط
-              </Button>
-            </div>
-            <div className="space-y-3">
-              {activities.map((activity, index) => (
-                <div key={index} className="p-4 border rounded-lg space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label>نشاط {index + 1}</Label>
-                    {activities.length > 1 && (
+          ) : (
+            <>
+              {/* Main Image */}
+              <div className="space-y-2">
+                <Label>الصورة الرئيسية</Label>
+                <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
+                  {mainImagePreview ? (
+                    <div className="relative w-full max-w-sm aspect-video">
+                      <img
+                        src={mainImagePreview}
+                        alt="Preview"
+                        className="rounded-md"
+                      />
                       <Button
                         type="button"
-                        variant="ghost"
+                        variant="destructive"
                         size="icon"
-                        onClick={() =>
-                          setActivities(
-                            activities.filter((_, i) => i !== index)
-                          )
-                        }
+                        className="absolute top-2 right-2 h-6 w-6"
+                        onClick={removeMainImage}
                       >
-                        <X className="w-4 h-4" />
+                        <X className="h-4 w-4" />
                       </Button>
-                    )}
-                  </div>
-                  <Input
-                    value={activity.title_ar}
-                    onChange={(e) => {
-                      const newActivities = [...activities];
-                      newActivities[index].title_ar = e.target.value;
-                      setActivities(newActivities);
-                    }}
-                    placeholder="ورشة القيادة"
-                    dir="rtl"
-                  />
-                  <Textarea
-                    value={activity.description_ar}
-                    onChange={(e) => {
-                      const newActivities = [...activities];
-                      newActivities[index].description_ar = e.target.value;
-                      setActivities(newActivities);
-                    }}
-                    placeholder="ورشة تفاعلية..."
-                    dir="rtl"
-                    rows={2}
+                    </div>
+                  ) : (
+                    <div
+                      className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
+                      onClick={() => mainImageRef.current?.click()}
+                    >
+                      <Upload className="h-8 w-8 text-muted-foreground mb-2" />
+                      <span className="text-sm text-muted-foreground">
+                        اضغط لرفع الصورة الرئيسية
+                      </span>
+                    </div>
+                  )}
+                  <input
+                    ref={mainImageRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={handleMainImageChange}
                   />
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Gallery Images */}
-          <div className="space-y-2">
-            <Label htmlFor="gallery">صور المعرض</Label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="gallery"
-                type="file"
-                multiple
-                accept="image/*"
-                onChange={handleGalleryImagesChange}
-                className="flex-1"
-              />
-              <Upload className="w-5 h-5 text-muted-foreground" />
-            </div>
-            {galleryImages.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-2">
-                {galleryImages.map((file, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-muted rounded-md text-sm"
-                  >
-                    <span className="truncate max-w-[150px]">{file.name}</span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setGalleryImages(
-                          galleryImages.filter((_, i) => i !== index)
-                        )
-                      }
-                      className="text-muted-foreground hover:text-destructive"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
               </div>
-            )}
-          </div>
 
-          {/* Is Open */}
-          <div className="flex items-center gap-2">
-            <Switch
-              id="is_open"
-              checked={formData.is_open}
-              onCheckedChange={(checked) =>
-                setFormData({ ...formData, is_open: checked })
-              }
-            />
-            <Label htmlFor="is_open">مفتوح للتسجيل</Label>
-          </div>
+              {/* Basic Info */}
+              <div className="space-y-2">
+                <Label htmlFor="title_ar">اسم المخيم</Label>
+                <Input
+                  id="title_ar"
+                  value={formData.title_ar}
+                  onChange={(e) =>
+                    setFormData({ ...formData, title_ar: e.target.value })
+                  }
+                  required
+                  dir="rtl"
+                  placeholder="مخيم صيف 2025"
+                />
+              </div>
 
-          <DialogFooter>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => onClose()}
-              disabled={loading}
-            >
-              الغاء
-            </Button>
-            <Button type="submit" disabled={loading}>
-              {loading ? "جار الحفظ..." : camp ? "تحديث" : "اضافة"}
-            </Button>
-          </DialogFooter>
+              <div className="space-y-2">
+                <Label htmlFor="description_ar">الوصف</Label>
+                <Textarea
+                  id="description_ar"
+                  value={formData.description_ar}
+                  onChange={(e) =>
+                    setFormData({ ...formData, description_ar: e.target.value })
+                  }
+                  rows={3}
+                  dir="rtl"
+                  placeholder="مخيم تدريبي صيفي..."
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="about_ar">عن المخيم</Label>
+                <Textarea
+                  id="about_ar"
+                  value={formData.about_ar}
+                  onChange={(e) =>
+                    setFormData({ ...formData, about_ar: e.target.value })
+                  }
+                  rows={3}
+                  dir="rtl"
+                  placeholder="مخيم شامل لتطوير المهارات..."
+                />
+              </div>
+
+              {/* Details Grid */}
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="age_range">الفئة العمرية</Label>
+                  <Input
+                    id="age_range"
+                    value={formData.age_range}
+                    onChange={(e) =>
+                      setFormData({ ...formData, age_range: e.target.value })
+                    }
+                    placeholder="14-17"
+                    dir="ltr"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="start_date">تاريخ البدء</Label>
+                  <Input
+                    id="start_date"
+                    type="date"
+                    value={formData.start_date}
+                    onChange={(e) =>
+                      setFormData({ ...formData, start_date: e.target.value })
+                    }
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="duration">المدة (أيام)</Label>
+                  <Input
+                    id="duration"
+                    type="number"
+                    value={formData.duration}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        duration: Number.parseInt(e.target.value) || 0,
+                      })
+                    }
+                    required
+                    min="1"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="capacity">عدد المشاركين</Label>
+                  <Input
+                    id="capacity"
+                    type="number"
+                    value={formData.capacity}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        capacity: Number.parseInt(e.target.value) || 0,
+                      })
+                    }
+                    required
+                    min="1"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="status">الحالة</Label>
+                  <Select
+                    value={formData.status}
+                    onValueChange={(value: any) =>
+                      setFormData({ ...formData, status: value })
+                    }
+                  >
+                    <SelectTrigger id="status">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="upcoming">قادم</SelectItem>
+                      <SelectItem value="ongoing">جاري</SelectItem>
+                      <SelectItem value="completed">منتهي</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {/* Locations */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label>المواقع</Label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setLocations([...locations, { name_ar: "" }])
+                    }
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    اضافة موقع
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  {locations.map((location, index) => (
+                    <div key={index} className="flex gap-2">
+                      <Input
+                        value={location.name_ar}
+                        onChange={(e) => {
+                          const newLocations = [...locations];
+                          newLocations[index].name_ar = e.target.value;
+                          setLocations(newLocations);
+                        }}
+                        placeholder="القدس"
+                        dir="rtl"
+                      />
+                      {locations.length > 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            setLocations(
+                              locations.filter((_, i) => i !== index)
+                            )
+                          }
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Learnings */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label>ماذا سيتعلم المشاركون</Label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setLearnings([...learnings, { title_ar: "" }])
+                    }
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    اضافة
+                  </Button>
+                </div>
+                <div className="space-y-2">
+                  {learnings.map((learning, index) => (
+                    <div key={index} className="flex gap-2">
+                      <Input
+                        value={learning.title_ar}
+                        onChange={(e) => {
+                          const newLearnings = [...learnings];
+                          newLearnings[index].title_ar = e.target.value;
+                          setLearnings(newLearnings);
+                        }}
+                        placeholder="مهارات القيادة"
+                        dir="rtl"
+                      />
+                      {learnings.length > 1 && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          onClick={() =>
+                            setLearnings(
+                              learnings.filter((_, i) => i !== index)
+                            )
+                          }
+                        >
+                          <X className="w-4 h-4" />
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Activities */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label>الأنشطة</Label>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() =>
+                      setActivities([
+                        ...activities,
+                        { title_ar: "", description_ar: "" },
+                      ])
+                    }
+                  >
+                    <Plus className="w-4 h-4 mr-2" />
+                    اضافة نشاط
+                  </Button>
+                </div>
+                <div className="space-y-3">
+                  {activities.map((activity, index) => (
+                    <div
+                      key={index}
+                      className="p-4 border rounded-lg space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <Label>نشاط {index + 1}</Label>
+                        {activities.length > 1 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() =>
+                              setActivities(
+                                activities.filter((_, i) => i !== index)
+                              )
+                            }
+                          >
+                            <X className="w-4 h-4" />
+                          </Button>
+                        )}
+                      </div>
+                      <Input
+                        value={activity.title_ar}
+                        onChange={(e) => {
+                          const newActivities = [...activities];
+                          newActivities[index].title_ar = e.target.value;
+                          setActivities(newActivities);
+                        }}
+                        placeholder="ورشة القيادة"
+                        dir="rtl"
+                      />
+                      <Textarea
+                        value={activity.description_ar}
+                        onChange={(e) => {
+                          const newActivities = [...activities];
+                          newActivities[index].description_ar = e.target.value;
+                          setActivities(newActivities);
+                        }}
+                        placeholder="ورشة تفاعلية..."
+                        dir="rtl"
+                        rows={2}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Gallery Images */}
+              <div className="space-y-2">
+                <Label htmlFor="gallery">صور المعرض</Label>
+                <div className="flex items-center gap-2">
+                  <Input
+                    id="gallery"
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    onChange={handleGalleryImagesChange}
+                    className="flex-1"
+                  />
+                  <Upload className="w-5 h-5 text-muted-foreground" />
+                </div>
+                {galleryImages.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {galleryImages.map((file, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center gap-2 px-3 py-1.5 bg-muted rounded-md text-sm"
+                      >
+                        <span className="truncate max-w-[150px]">
+                          {file.name}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGalleryImages(
+                              galleryImages.filter((_, i) => i !== index)
+                            )
+                          }
+                          className="text-muted-foreground hover:text-destructive"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Is Open */}
+              <div className="flex items-center gap-2">
+                <Switch
+                  id="is_open"
+                  checked={formData.is_open}
+                  onCheckedChange={(checked) =>
+                    setFormData({ ...formData, is_open: checked })
+                  }
+                  style={{ direction: "ltr" }}
+                />
+                <Label htmlFor="is_open">مفتوح للتسجيل</Label>
+              </div>
+
+              <DialogFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => onClose()}
+                  disabled={loading}
+                >
+                  الغاء
+                </Button>
+                <Button type="submit" disabled={loading}>
+                  {loading ? "جار الحفظ..." : camp ? "تحديث" : "اضافة"}
+                </Button>
+              </DialogFooter>
+            </>
+          )}
         </form>
       </DialogContent>
     </Dialog>

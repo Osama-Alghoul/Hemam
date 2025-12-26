@@ -45,7 +45,7 @@ export interface CampAdmin {
   duration: number; // Duration in days (e.g., 7)
   capacity: number;
   is_open: boolean;
-  status: 'upcoming' | 'completed' | 'in-progress' | string; // Use a union type or just string
+  status: "upcoming" | "completed" | "in-progress" | string; // Use a union type or just string
   order: number;
   locations: CampLocation[];
   learnings: CampLearning[];
@@ -53,4 +53,21 @@ export interface CampAdmin {
   images: CampGalleryImage[];
   created_at: string; // ISO 8601 timestamp string
   updated_at: string; // ISO 8601 timestamp string
+}
+
+interface AllCampAdmin {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  age_range: string;
+  start_date: string;
+  duration: number;
+  capacity: number;
+  locations: string[];
+}
+
+export interface AllCampsAdmin {
+  open: AllCampAdmin[];
+  closed: AllCampAdmin[];
 }

@@ -20,9 +20,11 @@ export async function GET(
     const response = await fetch(`${BASE_URL}/api/admin/camps/${id}`, {
       headers: {
         "Content-Type": "application/json",
+        Accept: "application/json",
         Cookie: token ? `admin_token=${token.value}` : "",
       },
       cache: "no-store",
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -62,9 +64,11 @@ export async function POST(
     const response = await fetch(`${BASE_URL}/api/admin/camps/${id}`, {
       method: "POST",
       headers: {
+        Accept: "application/json",
         Cookie: token ? `admin_token=${token.value}` : "",
       },
       body: formData,
+      credentials: "include",
     });
 
     if (!response.ok) {
@@ -105,8 +109,10 @@ export async function DELETE(
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",
+        Accept: "application/json",
         Cookie: token ? `admin_token=${token.value}` : "",
       },
+      credentials: "include",
     });
 
     if (!response.ok) {
