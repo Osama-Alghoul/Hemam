@@ -3,15 +3,17 @@ export interface AnnualProgramAdmin {
   title: string;
   description: string;
   image: string;
-  isOpen: boolean;
-  applicationDeadline: string;
-  duration: string;
-  capacity: string;
+  is_open?: boolean;
+  isOpen?: boolean;
+  applicationDeadline?: string;
+  duration?: string;
+  capacity?: string;
+  order?: number;
   history: history[] | [];
 }
 
 interface history {
-  year: number;
+  year: number | string;
   image: string;
   achievements: string[];
 }

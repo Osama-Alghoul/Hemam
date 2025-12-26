@@ -9,7 +9,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getAnnualPrograms, deleteAnnualProgram } from "@/lib/admin-api";
+import {
+  getAnnualPrograms,
+  getAnnualProgram,
+  deleteAnnualProgram,
+} from "@/lib/admin-api";
 import { Plus, Edit, Trash2, Calendar } from "lucide-react";
 import {
   Table,
@@ -31,7 +35,6 @@ import {
 } from "@/components/ui/alert-dialog";
 import { AnnualProgramDialog } from "@/components/admin/annual-program-dialog";
 import { Badge } from "@/components/ui/badge";
-import Image from "next/image";
 import { AnnualProgramAdmin } from "@/types/annual-admin";
 
 export default function AnnualProgramsPage() {
@@ -39,7 +42,9 @@ export default function AnnualProgramsPage() {
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [selectedProgram, setSelectedProgram] = useState<any>(null);
+  const [selectedProgram, setSelectedProgram] =
+    useState<AnnualProgramAdmin | null>(null);
+  const [loadingId, setLoadingId] = useState<number | null>(null);
 
   useEffect(() => {
     loadPrograms();
@@ -56,9 +61,17 @@ export default function AnnualProgramsPage() {
     }
   };
 
-  const handleEdit = (program: any) => {
-    setSelectedProgram(program);
-    setDialogOpen(true);
+  const handleEdit = async (program: any) => {
+    setLoadingId(program.id);
+    try {
+      const response = await getAnnualProgram(program.id);
+      setSelectedProgram(response.data);
+      setDialogOpen(true);
+    } catch (error) {
+      console.log("Load program error:", error);
+    } finally {
+      setLoadingId(null);
+    }
   };
 
   const handleDelete = async () => {
@@ -137,18 +150,17 @@ export default function AnnualProgramsPage() {
                         {program.description}
                       </TableCell>
                       <TableCell>
-                        <Image
+                        <img
                           src={program.image}
                           alt={program.title}
-                          width={100}
-                          height={100}
+                          className="w-24"
                         />
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={program.isOpen ? "default" : "secondary"}
+                          variant={program.is_open ? "default" : "secondary"}
                         >
-                          {program.isOpen ? "نشط" : "غير نشط"}
+                          {program.is_open ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
@@ -157,8 +169,13 @@ export default function AnnualProgramsPage() {
                             variant="ghost"
                             size="icon"
                             onClick={() => handleEdit(program)}
+                            disabled={loadingId === program.id}
                           >
-                            <Edit className="w-4 h-4" />
+                            {loadingId === program.id ? (
+                              <div className="h-4 w-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                            ) : (
+                              <Edit className="w-4 h-4" />
+                            )}
                           </Button>
                           <Button
                             variant="ghost"

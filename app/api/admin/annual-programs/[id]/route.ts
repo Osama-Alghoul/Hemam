@@ -22,9 +22,11 @@ export async function GET(
       {
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
           Cookie: token ? `admin_token=${token.value}` : "",
         },
         cache: "no-store",
+        credentials: "include",
       }
     );
 
@@ -67,9 +69,11 @@ export async function POST(
       {
         method: "POST",
         headers: {
+          Accept: "application/json",
           Cookie: token ? `admin_token=${token.value}` : "",
         },
         body: formData,
+        credentials: "include",
       }
     );
 
@@ -113,14 +117,18 @@ export async function DELETE(
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
           Cookie: token ? `admin_token=${token.value}` : "",
         },
+        credentials: "include",
       }
     );
 
     if (!response.ok) {
+      const errorText = await response.text();
+      console.error("Laravel Delete Error:", errorText);
       return NextResponse.json(
-        { message: "Failed to delete annual program" },
+        { message: "Failed to delete annual program", details: errorText },
         { status: response.status }
       );
     }

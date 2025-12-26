@@ -1,12 +1,14 @@
 "use client";
 
-import type React from "react";
+// TODO: fix history year value
+// TODO: fix empty form when adding program
 
-import { useState, useEffect, useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import React, { useEffect, useRef, useState } from "react";
+import { Upload, X, Plus, Trash2 } from "lucide-react";
+import { useForm, useFieldArray } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import {
   Dialog,
   DialogContent,
@@ -15,16 +17,46 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { createAnnualProgram, updateAnnualProgram } from "@/lib/admin-api";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
+
+import {
+  createAnnualProgram,
+  getAnnualProgram,
+  updateAnnualProgram,
+} from "@/lib/admin-api";
 import { AnnualProgramAdmin } from "@/types/annual-admin";
-import { Upload, X } from "lucide-react";
-import Image from "next/image";
+import { useToast } from "@/components/ui/use-toast";
+
+const annualProgramSchema = z.object({
+  title_ar: z.string().min(1, "العنوان مطلوب"),
+  description_ar: z.string().optional(),
+  is_open: z.boolean(),
+  application_deadline: z.string().optional(),
+  duration: z.string().optional(),
+  capacity: z.string().optional(),
+  order: z.number().min(0),
+  history: z
+    .array(
+      z.object({
+        year: z.string().optional(),
+        achievements: z.string().array().optional(),
+        imageFile: z.any().optional(), // ملف الصورة مؤقت
+        image_url: z.string().optional(), // رابط الصورة الموجودة مسبقاً
+      })
+    )
+    .optional(),
+});
+
+type AnnualProgramFormValues = z.infer<typeof annualProgramSchema>;
 
 interface AnnualProgramDialogProps {
   open: boolean;
   onClose: (refresh?: boolean) => void;
-  program?: AnnualProgramAdmin;
+  program?: AnnualProgramAdmin | null;
 }
 
 export function AnnualProgramDialog({
@@ -32,125 +64,205 @@ export function AnnualProgramDialog({
   onClose,
   program,
 }: AnnualProgramDialogProps) {
-  const [formData, setFormData] = useState({
-    title_ar: "",
-    description_ar: "",
-    is_open: true,
-    application_deadline: "",
-    duration: "",
-    capacity: "",
-    order: 0,
-  });
-  const [loading, setLoading] = useState(false);
-  const [imageFile, setImageFile] = useState<File | null>(null);
-  const [imagePreview, setImagePreview] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imageFile, setImageFile] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState("");
+  const { toast } = useToast();
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    watch,
+    control,
+    formState: { errors, isSubmitting },
+  } = useForm<AnnualProgramFormValues>({
+    resolver: zodResolver(annualProgramSchema),
+    defaultValues: {
+      title_ar: program?.title || "",
+      description_ar: program?.description || "",
+      is_open: program?.isOpen ?? true,
+      application_deadline: program?.applicationDeadline || "",
+      duration: program?.duration || "",
+      capacity: program?.capacity || "",
+      order: program?.order || 0,
+      history: program?.history || [],
+    },
+  });
+
+  const {
+    fields: historyFields,
+    append,
+    remove,
+    update,
+  } = useFieldArray({
+    control,
+    name: "history",
+  });
 
   useEffect(() => {
     if (program) {
-      setFormData({
+      reset({
         title_ar: program.title || "",
         description_ar: program.description || "",
         is_open: program.isOpen ?? true,
         application_deadline: program.applicationDeadline
-          ? program.applicationDeadline.split("T")[0].split(" ")[0]
+          ? program.applicationDeadline.split("T")[0]
           : "",
         duration: program.duration || "",
         capacity: program.capacity || "",
-        order: 0, // Not in current type, but needed for API
+        order: program.order || 0,
+        history:
+          program.history?.map((h) => ({
+            year: h.year ? String(h.year) : "",
+            achievements: h.achievements || [],
+            imageFile: null,
+            image_url: h.image || "", // حفظ الرابط القديم
+          })) || [],
       });
       setImagePreview(program.image || "");
     } else {
-      setFormData({
-        title_ar: "",
-        description_ar: "",
-        is_open: true,
-        application_deadline: "",
-        duration: "",
-        capacity: "",
-        order: 0,
-      });
+      reset();
       setImagePreview("");
     }
     setImageFile(null);
-  }, [program, open]);
+  }, [program, open, reset]);
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setImageFile(file);
-      const url = URL.createObjectURL(file);
-      setImagePreview(url);
-    }
+    if (!file) return;
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
   };
 
   const removeImage = () => {
     setImageFile(null);
     setImagePreview("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  const handleHistoryImageChange = (index: number, file: File) => {
+    update(index, { ...historyFields[index], imageFile: file });
+  };
+
+  const addAchievement = (index: number) => {
+    const achievements = historyFields[index].achievements || [];
+    update(index, {
+      ...historyFields[index],
+      achievements: [...achievements, ""],
+    });
+  };
+
+  const updateAchievement = (
+    index: number,
+    achIndex: number,
+    value: string
+  ) => {
+    const achievements = historyFields[index].achievements || [];
+    achievements[achIndex] = value;
+    update(index, { ...historyFields[index], achievements });
+  };
+
+  const removeAchievement = (index: number, achIndex: number) => {
+    const achievements = historyFields[index].achievements || [];
+    achievements.splice(achIndex, 1);
+    update(index, { ...historyFields[index], achievements });
+  };
+
+  const onSubmit = async (values: AnnualProgramFormValues) => {
+    const data = new FormData();
+    data.append("title_ar", values.title_ar);
+    data.append("description_ar", values.description_ar || "");
+    data.append("is_open", values.is_open ? "1" : "0");
+    data.append("application_deadline", values.application_deadline || "");
+    data.append("duration", values.duration || "");
+    data.append("capacity", values.capacity || "");
+    data.append("order", values.order.toString());
+
+    if (imageFile) data.append("image", imageFile);
+
+    // ارسال الـ history
+    if (values.history) {
+      values.history.forEach((h, i) => {
+        data.append(`history[${i}][year]`, h.year || "");
+        h.achievements?.forEach((a, j) => {
+          data.append(`history[${i}][achievements][${j}]`, a);
+        });
+        if (h.imageFile) {
+          data.append(`history[${i}][image]`, h.imageFile);
+        } else if (h.image_url) {
+          data.append(`history[${i}][image_url]`, h.image_url);
+        }
+      });
+    }
 
     try {
-      const data = new FormData();
-      data.append("title_ar", formData.title_ar);
-      data.append("description_ar", formData.description_ar);
-      data.append("is_open", formData.is_open ? "1" : "0");
-      data.append("application_deadline", formData.application_deadline);
-      data.append("duration", formData.duration);
-      data.append("capacity", formData.capacity);
-      data.append("order", formData.order.toString());
-
-      if (imageFile) {
-        data.append("image", imageFile);
-      }
-
+      let response;
       if (program) {
         data.append("_method", "PUT");
-        await updateAnnualProgram(program.id, data);
+        response = await updateAnnualProgram(program.id, data);
       } else {
-        await createAnnualProgram(data);
+        response = await createAnnualProgram(data);
       }
+
+      if (response.errors) {
+        const firstError = Object.values(response.errors)[0] as string[];
+        toast({
+          title: "خطأ في البيانات",
+          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "تم بنجاح",
+        description: program
+          ? "تم تحديث البرنامج بنجاح"
+          : "تم اضافة البرنامج بنجاح",
+      });
       onClose(true);
     } catch (error) {
-      console.log("Save error:", error);
-    } finally {
-      setLoading(false);
+      console.log("Submit error:", error);
+      toast({
+        title: "خطأ",
+        description: "حدث خطأ غير متوقع",
+        variant: "destructive",
+      });
     }
   };
+
+  const isOpen = watch("is_open");
 
   return (
     <Dialog open={open} onOpenChange={() => onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {program ? "تعديل البرنامج" : "اضافة برنامج جديد"}
+            {program ? "تعديل البرنامج" : "إضافة برنامج جديد"}
           </DialogTitle>
           <DialogDescription>
-            {program ? "عدل تفاصيل البرنامج" : "عمل برنامج سنوي جديد"}
+            {program ? "عدل تفاصيل البرنامج" : "إنشاء برنامج سنوي جديد"}
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4">
+
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          {/* Image */}
           <div className="space-y-2">
             <Label>صورة البرنامج</Label>
             <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
               {imagePreview ? (
-                <div className="relative w-full max-w-sm aspect-video">
-                  <Image
+                <div className="relative w-full max-w-sm">
+                  <img
                     src={imagePreview}
                     alt="Preview"
-                    fill
-                    className="object-cover rounded-md"
+                    className="object-contain rounded-md"
                   />
                   <Button
                     type="button"
-                    variant="destructive"
                     size="icon"
+                    variant="destructive"
                     className="absolute top-2 right-2 h-6 w-6"
                     onClick={removeImage}
                   >
@@ -159,10 +271,10 @@ export function AnnualProgramDialog({
                 </div>
               ) : (
                 <div
-                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
+                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md"
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <Upload className="h-8 w-8 text-muted-foreground mb-2" />
+                  <Upload className="h-8 w-8 mb-2 text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">
                     اضغط لرفع صورة
                   </span>
@@ -178,103 +290,152 @@ export function AnnualProgramDialog({
             </div>
           </div>
 
+          {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="title_ar">العنوان</Label>
-            <Input
-              id="title_ar"
-              value={formData.title_ar}
-              onChange={(e) =>
-                setFormData({ ...formData, title_ar: e.target.value })
-              }
-              required
-              dir="rtl"
-              placeholder="برنامج القيادة الصيفي"
-            />
+            <Label>العنوان</Label>
+            <Input {...register("title_ar")} dir="rtl" />
+            {errors.title_ar && (
+              <p className="text-sm text-red-500">{errors.title_ar.message}</p>
+            )}
           </div>
 
+          {/* Description */}
           <div className="space-y-2">
-            <Label htmlFor="description_ar">الوصف</Label>
-            <Textarea
-              id="description_ar"
-              value={formData.description_ar}
-              onChange={(e) =>
-                setFormData({ ...formData, description_ar: e.target.value })
-              }
-              rows={4}
-              dir="rtl"
-              placeholder="برنامج قيادي مكثّف..."
-            />
+            <Label>الوصف</Label>
+            <Textarea {...register("description_ar")} rows={3} dir="rtl" />
           </div>
 
+          {/* Dates & Order */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="application_deadline">آخر موعد للتقديم</Label>
-              <Input
-                id="application_deadline"
-                type="date"
-                value={formData.application_deadline}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    application_deadline: e.target.value,
-                  })
-                }
-              />
+              <Label>آخر موعد للتقديم</Label>
+              <Input type="date" {...register("application_deadline")} />
             </div>
-
             <div className="space-y-2">
-              <Label htmlFor="order">ترتيب العرض</Label>
+              <Label>ترتيب العرض</Label>
               <Input
-                id="order"
                 type="number"
-                value={formData.order}
-                onChange={(e) =>
-                  setFormData({
-                    ...formData,
-                    order: Number.parseInt(e.target.value) || 0,
-                  })
-                }
-                min="0"
+                {...register("order", { valueAsNumber: true })}
               />
             </div>
           </div>
 
+          {/* Duration + Capacity */}
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="duration">المدة</Label>
-              <Input
-                id="duration"
-                value={formData.duration}
-                onChange={(e) =>
-                  setFormData({ ...formData, duration: e.target.value })
-                }
-                placeholder="مثال: 6 أشهر"
-                dir="rtl"
-              />
+              <Label>المدة</Label>
+              <Input {...register("duration")} />
             </div>
-
             <div className="space-y-2">
-              <Label htmlFor="capacity">العدد المتاح</Label>
-              <Input
-                id="capacity"
-                value={formData.capacity}
-                onChange={(e) =>
-                  setFormData({ ...formData, capacity: e.target.value })
-                }
-                placeholder="مثال: 20"
-              />
+              <Label>العدد المتاح</Label>
+              <Input {...register("capacity")} />
             </div>
           </div>
 
+          {/* Switch */}
           <div className="flex items-center gap-2">
             <Switch
-              id="is_open"
-              checked={formData.is_open}
-              onCheckedChange={(checked) =>
-                setFormData({ ...formData, is_open: checked })
-              }
+              checked={isOpen}
+              onCheckedChange={(checked) => setValue("is_open", checked)}
+              style={{ direction: "ltr" }}
             />
-            <Label htmlFor="is_open">نشط (متاح للتسجيل)</Label>
+            <Label>نشط (متاح للتسجيل)</Label>
+          </div>
+
+          {/* History */}
+          <div className="space-y-4">
+            <Label>التاريخ والإنجازات</Label>
+
+            {historyFields.map((field, index) => (
+              <div
+                key={field.id}
+                className="p-4 border rounded-lg space-y-2 relative"
+              >
+                {/* زر حذف السنة */}
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="destructive"
+                  className="absolute top-2 left-2"
+                  onClick={() => remove(index)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+
+                {/* السنة */}
+                <Input
+                  placeholder="السنة"
+                  {...register(`history.${index}.year`)}
+                />
+
+                {/* صورة التاريخ */}
+                <div className="flex items-center gap-2">
+                  {field.imageFile ? (
+                    <img
+                      src={URL.createObjectURL(field.imageFile)}
+                      alt="History"
+                      width={80}
+                      height={60}
+                    />
+                  ) : field.image_url ? (
+                    <img
+                      src={field.image_url}
+                      alt="History Old"
+                      width={80}
+                      height={60}
+                    />
+                  ) : null}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) handleHistoryImageChange(index, file);
+                    }}
+                  />
+                </div>
+
+                {/* الإنجازات */}
+                <div className="space-y-1">
+                  {(field.achievements || []).map((ach, achIndex) => (
+                    <div key={achIndex} className="flex gap-2">
+                      <Input
+                        placeholder="إنجاز"
+                        {...register(
+                          `history.${index}.achievements.${achIndex}`
+                        )}
+                      />
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="destructive"
+                        onClick={() => removeAchievement(index, achIndex)}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))}
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => addAchievement(index)}
+                  >
+                    <Plus className="h-4 w-4 mr-1" /> إضافة إنجاز
+                  </Button>
+                </div>
+              </div>
+            ))}
+
+            {/* زر إضافة سنة جديدة */}
+            <Button
+              type="button"
+              size="sm"
+              onClick={() =>
+                append({ year: "", achievements: [], imageFile: null })
+              }
+            >
+              <Plus className="h-4 w-4 mr-1" /> إضافة سنة جديدة
+            </Button>
           </div>
 
           <DialogFooter>
@@ -282,12 +443,12 @@ export function AnnualProgramDialog({
               type="button"
               variant="outline"
               onClick={() => onClose()}
-              disabled={loading}
+              disabled={isSubmitting}
             >
-              الغاء
+              إلغاء
             </Button>
-            <Button type="submit" disabled={loading}>
-              {loading ? "جار الحفظ..." : program ? "تحديث" : "اضافة"}
+            <Button type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "جار الحفظ..." : program ? "تحديث" : "إضافة"}
             </Button>
           </DialogFooter>
         </form>
