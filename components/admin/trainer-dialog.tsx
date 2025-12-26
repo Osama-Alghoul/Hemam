@@ -19,6 +19,7 @@ import { createTrainer, updateTrainer } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
 import { Upload, X } from "lucide-react";
 import Image from "next/image";
+import { useToast } from "@/components/ui/use-toast";
 
 interface TrainerDialogProps {
   open: boolean;
@@ -36,6 +37,7 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     if (trainer) {
@@ -90,14 +92,37 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
         data.append("image", image);
       }
 
+      let response;
       if (trainer) {
-        await updateTrainer(trainer.id, data);
+        response = await updateTrainer(trainer.id, data);
       } else {
-        await createTrainer(data);
+        response = await createTrainer(data);
       }
+
+      if (response.errors) {
+        const firstError = Object.values(response.errors)[0] as string[];
+        toast({
+          title: "خطأ في البيانات",
+          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      toast({
+        title: "تم بنجاح",
+        description: trainer
+          ? "تم تحديث المدرب بنجاح"
+          : "تم اضافة المدرب بنجاح",
+      });
       onClose(true);
     } catch (error) {
       console.log("Save error:", error);
+      toast({
+        title: "خطأ",
+        description: "حدث خطأ غير متوقع",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
     }
@@ -120,11 +145,10 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
             <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
               {imagePreview ? (
                 <div className="relative w-full max-w-sm aspect-square">
-                  <Image
+                  <img
                     src={imagePreview}
                     alt="Preview"
-                    fill
-                    className="object-cover rounded-md"
+                    className="rounded-md"
                   />
                   <Button
                     type="button"

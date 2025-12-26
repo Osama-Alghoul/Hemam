@@ -100,11 +100,11 @@ export default function TrainersPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>المدرب</TableHead>
-                    <TableHead>تاريخ التسجيل</TableHead>
-                    <TableHead>الحالة</TableHead>
-                    <TableHead>الصورة</TableHead>
-                    <TableHead className="text-right">الإجراءات</TableHead>
+                    <TableHead className="text-center">المدرب</TableHead>
+                    <TableHead className="text-center">تاريخ التسجيل</TableHead>
+                    <TableHead className="text-center">الحالة</TableHead>
+                    <TableHead className="text-center">الصورة</TableHead>
+                    <TableHead className="text-center">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -135,7 +135,7 @@ export default function TrainersPage() {
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Image src={trainer.image} alt="صورة المدرب" width={100} height={100} />
+                        <img src={trainer.image} alt="صورة المدرب" width={100} height={100} />
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
