@@ -16,7 +16,7 @@ interface ProjectDescription {
   en: string; // English description
 }
 
-interface Project {
+export interface Project {
   id: number;
   title: ProjectTitle;
   description: ProjectDescription;
