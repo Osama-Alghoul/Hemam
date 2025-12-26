@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: "منظمة همم لتطوير الشباب والبرامج التعليمية والمخيمات",
 };
 
+import { Toaster } from "@/components/ui/toaster";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,6 +29,7 @@ export default function RootLayout({
       </head>
       <body className={`${cairo.className} font-sans antialiased`}>
         {children}
+        <Toaster />
         <Analytics />
       </body>
     </html>

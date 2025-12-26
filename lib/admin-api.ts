@@ -3,10 +3,8 @@
 const API_BASE = process.env.NEXT_PUBLIC_API;
 
 function getAuthHeaders() {
-  const token = localStorage.getItem("admin_token");
   return {
     "Content-Type": "application/json",
-    ...(token && { Authorization: `Bearer ${token}` }),
   };
 }
 
@@ -20,8 +18,6 @@ export async function adminFetch(endpoint: string, options: RequestInit = {}) {
   });
 
   if (response.status === 401) {
-    localStorage.removeItem("admin_token");
-    window.location.href = "/admin/login";
     throw new Error("Unauthorized");
   }
 
@@ -44,47 +40,43 @@ export async function getAnnualPrograms() {
   const res = await adminFetch("/api/admin/annual-programs", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
 }
 
+export async function getAnnualProgram(id: number) {
+  const res = await adminFetch(`/api/admin/annual-programs/${id}`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+// lib/admin-api
 export async function createAnnualProgram(data: any) {
-  const token = localStorage.getItem("admin_token");
-  const isFormData = data instanceof FormData;
-
-  const headers: HeadersInit = {
-    Authorization: `Bearer ${token}`,
-  };
-
-  if (!isFormData) {
-    headers["Content-Type"] = "application/json";
-  }
-
+  // Do NOT set "Content-Type" header here manually.
+  // The browser automatically sets "multipart/form-data; boundary=----"
   const res = await fetch(`${API_BASE}/api/admin/annual-programs`, {
     method: "POST",
-    headers,
-    body: isFormData ? data : JSON.stringify(data),
+    headers: {
+      Accept: "application/json",
+    },
+    body: data,
   });
   return res.json();
 }
 
 export async function updateAnnualProgram(id: number, data: any) {
-  const token = localStorage.getItem("admin_token");
   const isFormData = data instanceof FormData;
-
-  const headers: HeadersInit = {
-    Authorization: `Bearer ${token}`,
-  };
-
-  if (!isFormData) {
-    headers["Content-Type"] = "application/json";
-  }
 
   const res = await fetch(`${API_BASE}/api/admin/annual-programs/${id}`, {
     method: "POST",
-    headers,
+    headers: {
+      Accept: "application/json",
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
+    },
     body: isFormData ? data : JSON.stringify(data),
   });
   return res.json();
@@ -108,7 +100,6 @@ export async function getProjects() {
 }
 
 export async function createProject(data: FormData) {
-  const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/projects`, {
     method: "POST",
     body: data,
@@ -117,7 +108,7 @@ export async function createProject(data: FormData) {
 }
 
 export async function updateProject(id: number, data: FormData) {
-  const res = await fetch(`/api/admin/projects/${id}`, {
+  const res = await fetch(`${API_BASE}/api/admin/projects/${id}`, {
     method: "POST",
     body: data,
   });
@@ -134,6 +125,15 @@ export async function deleteProject(id: number) {
 // Camps
 export async function getCamps() {
   const res = await adminFetch("/api/admin/camps", {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function getCamp(id: number) {
+  const res = await adminFetch(`/api/admin/camps/${id}`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -175,7 +175,6 @@ export async function getTrainers() {
 }
 
 export async function createTrainer(data: FormData) {
-  const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/trainers`, {
     method: "POST",
     body: data,
@@ -184,7 +183,6 @@ export async function createTrainer(data: FormData) {
 }
 
 export async function updateTrainer(id: number, data: FormData) {
-  const token = localStorage.getItem("admin_token");
   const res = await fetch(`${API_BASE}/api/admin/trainers/${id}`, {
     method: "POST",
     body: data,
@@ -203,7 +201,7 @@ export async function deleteTrainer(id: number) {
 export async function getContacts(status?: string) {
   const url = status
     ? `/api/admin/contacts?status=${status}`
-    : "/api/admin/contacts";
+    : `/api/admin/contacts`;
   const res = await adminFetch(url);
   return res.json();
 }
@@ -227,7 +225,6 @@ export async function getApplications() {
   const res = await adminFetch("/api/admin/trainer-applications", {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("admin_token")}`,
     },
   });
   return res.json();
@@ -252,7 +249,7 @@ export async function deleteApplication(id: number) {
 export async function getConsultations(status?: string) {
   const url = status
     ? `/api/admin/consultations?status=${status}`
-    : "/api/admin/consultations";
+    : `/api/admin/consultations`;
   const res = await adminFetch(url, {
     headers: {
       "Content-Type": "application/json",
@@ -282,7 +279,7 @@ export async function deleteConsultation(id: number) {
 
 // Settings
 export async function getSettings() {
-  const res = await adminFetch("/api/admin/settings", {
+  const res = await adminFetch(`/api/admin/settings`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -291,7 +288,7 @@ export async function getSettings() {
 }
 
 export async function updateSettings(settings: any[]) {
-  const res = await adminFetch("/api/admin/settings", {
+  const res = await adminFetch(`/api/admin/settings`, {
     method: "PUT",
     body: JSON.stringify({ settings }),
   });
@@ -300,7 +297,7 @@ export async function updateSettings(settings: any[]) {
 
 // Statistics
 export async function getStatistics() {
-  const res = await adminFetch("/api/admin/statistics", {
+  const res = await adminFetch(`/api/admin/statistics`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -309,7 +306,7 @@ export async function getStatistics() {
 }
 
 export async function updateStatistics(data: any) {
-  const res = await adminFetch("/api/admin/statistics", {
+  const res = await adminFetch(`/api/admin/statistics`, {
     method: "PUT",
     body: JSON.stringify(data),
   });

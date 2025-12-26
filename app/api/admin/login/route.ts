@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 
     if (tokenValue) {
       const cookiestore = await cookies();
-      cookiestore.set("admin_token", tokenValue, {
+      cookiestore.set("admin_token", decodeURIComponent(tokenValue), {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "strict",
