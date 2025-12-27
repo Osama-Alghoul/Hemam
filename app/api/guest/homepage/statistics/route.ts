@@ -7,7 +7,7 @@ export async function GET(request: Request) {
       headers: {
         "Content-Type": "application/json",
       },
-      cache: "force-cache",
+      next: { revalidate: 60 },
     });
 
     if (!response.ok) {
