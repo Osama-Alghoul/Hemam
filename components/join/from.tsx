@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "../ui/button";
-import { Card, CardContent } from "../ui/card";
-import { type JoinForm } from "@/types/join-form";
 
-export default function Form() {
-  const [formData, setFormData] = useState<JoinForm>({
+export default function TrainerForm() {
+  const [loading, setLoading] = useState(false);
+
+  const [form, setForm] = useState({
     full_name: "",
-    age: 0,
+    age: "",
     phone: "",
     email: "",
     residence: "",
@@ -16,425 +15,365 @@ export default function Form() {
     qualification: "",
     qualification_other: "",
     specialization: "",
-    experience_years: 0,
+    experience_years: "",
     program_name: "",
     social_links: {
       facebook: "",
       instagram: "",
     },
-    has_previous_courses: false,
+    has_previous_courses: null as boolean | null,
     courses_description: "",
     course_outcomes: "",
     about_me: "",
-    training_fields: [],
+    training_fields: [] as string[],
     training_field_other: "",
   });
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
+
+  const update = (key: string, value: any) =>
+    setForm((p) => ({ ...p, [key]: value }));
+
+  const updateSocial = (key: "facebook" | "instagram", value: string) =>
+    setForm((p) => ({
+      ...p,
+      social_links: { ...p.social_links, [key]: value },
+    }));
+
+  const toggleField = (value: string) => {
+    setForm((p) => ({
+      ...p,
+      training_fields: p.training_fields.includes(value)
+        ? p.training_fields.filter((v) => v !== value)
+        : [...p.training_fields, value],
     }));
   };
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { id, checked } = e.target;
 
-    setFormData((prev) => {
-      let updated = [...prev.training_fields];
-
-      if (checked) {
-        updated.push(id);
-      } else {
-        updated = updated.filter((item) => item !== id);
-      }
-
-      return { ...prev, training_fields: updated };
-    });
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log(formData);
+    setLoading(true);
+
+    const payload = {
+      ...form,
+      age: Number(form.age),
+      experience_years: Number(form.experience_years),
+      phone: form.phone.replace(/\s/g, ""),
+    };
+
+    console.log("SUBMIT PAYLOAD", payload);
+
+    // مكان API call
+    setTimeout(() => {
+      setLoading(false);
+      alert("تم الإرسال بنجاح (تجريبي)");
+    }, 1000);
   };
+
   return (
-    <form>
-      <Card className="rounded-3xl">
-        <CardContent className="p-8">
-          <div className="space-y-6">
-            <h2 className="text-2xl font-bold">المعلومات الشخصية</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  الاسم الكامل
-                </label>
-                <input
-                  type="text"
-                  name="full_name"
-                  value={formData.full_name}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="أدخل اسمك الكامل"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">العمر</label>
-                <input
-                  type="number"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="أدخل عمرك"
-                  value={formData.age}
-                  name="age"
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  رقم الجوال مع مقدمة البلد
-                </label>
-                <input
-                  type="tel"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="+972 50 123 4567"
-                  value={formData.phone}
-                  name="phone"
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  البريد الإلكتروني
-                </label>
-                <input
-                  type="email"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="email@example.com"
-                  value={formData.email}
-                  name="email"
-                  onChange={handleInputChange}
-                  required
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                مكان الاقامة
-              </label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                placeholder="اين تقيم حالياً"
-                value={formData.residence}
-                name="residence"
-                onChange={handleInputChange}
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">الجنس</label>
-              <select
-                className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                required
-                value={formData.gender}
-                name="gender"
-                onChange={handleInputChange}
-              >
-                <option value={"male"}>ذكر</option>
-                <option value={"female"}>انثى</option>
-              </select>
-            </div>
+    <form onSubmit={handleSubmit}>
+      <div className="rounded-3xl border border-border shadow-lg bg-background p-8 space-y-8">
+        <h2 className="text-2xl font-bold">المعلومات الشخصية</h2>
 
-            <div className="space-y-6 pt-5">
-              <h2 className="text-2xl font-bold">الخبرة والمهارات</h2>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  المؤهل العلمي
-                </label>
-                <select
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  value={formData.qualification}
-                  name="qualification"
-                  required
-                >
-                  <option>ثانوية عامة</option>
-                  <option>بكالوريوس</option>
-                  <option>ماجستير</option>
-                  <option>غير ذلك</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  في حال اخترت (غير ذلك)
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  value={formData.qualification_other}
-                  name="qualification_other"
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  التخصص العام
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="أدخل تخصصك"
-                  required
-                  value={formData.specialization}
-                  name="specialization"
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  سنوات الخبرة كمدرب؟
-                </label>
-                <input
-                  type="number"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="عدد السنوات"
-                  required
-                  value={formData.experience_years}
-                  name="experience_years"
-                  onChange={handleInputChange}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  إسم البرنامج / الدورة التي ترغب تقديمها مع همم
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="اسم البرنامج / الدورة"
-                  required
-                  value={formData.program_name}
-                  name="program_name"
-                  onChange={handleInputChange}
-                />
-              </div>
-            </div>
+        {/* الاسم + العمر */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <Field label="الاسم الكامل">
+            <input
+              className={inputClass}
+              value={form.full_name}
+              onChange={(e) => update("full_name", e.target.value)}
+              required
+            />
+          </Field>
 
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                هل تمتلك صفحات على مواقع التواصل الاجتماعي
-              </label>
-              <textarea
-                rows={5}
-                className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                placeholder="أخبرنا عنها..."
-                value={formData.social_links}
-                name="social_links"
-                onChange={(e) =>
-                  setFormData((p) => ({
-                    ...p,
-                    [e.target.name]: e.target.value,
-                  }))
-                }
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                هل قدمت دورات تدريبية مسبقًا
-              </label>
-              <div>
-                <input
-                  type="radio"
-                  id="yes"
-                  name="has_previous_courses"
-                  value="true"
-                  onChange={() =>
-                    setFormData((p) => ({ ...p, has_previous_courses: true }))
-                  }
-                />
-                <label htmlFor="yes" className="pl-5">
-                  نعم
-                </label>
+          <Field label="العمر">
+            <input
+              type="number"
+              className={inputClass}
+              value={form.age}
+              onChange={(e) => update("age", e.target.value)}
+              required
+            />
+          </Field>
+        </div>
 
-                <input
-                  type="radio"
-                  id="no"
-                  name="has_previous_courses"
-                  value="false"
-                  onChange={() =>
-                    setFormData((p) => ({ ...p, has_previous_courses: false }))
-                  }
-                />
-                <label htmlFor="no">لا</label>
-              </div>
-            </div>
+        {/* الهاتف + الإيميل */}
+        <div className="grid md:grid-cols-2 gap-6">
+          <Field label="رقم الجوال">
+            <input
+              className={inputClass}
+              value={form.phone}
+              onChange={(e) => update("phone", e.target.value)}
+              required
+            />
+          </Field>
 
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                إذا كان الجواب نعم - أين وما هي؟
-              </label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                placeholder="الدورات التدريبية التي قدمتها"
-                value={formData.courses_description}
-                name="courses_description"
-                onChange={handleInputChange}
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                ما مخرجات الدورة أو البرنامج التدريبي الذي ستقدمه
-              </label>
-              <textarea
-                rows={5}
-                className="..."
-                placeholder="..."
-                value={formData.course_outcomes}
-                name="course_outcomes"
-                onChange={(e) =>
-                  setFormData((p) => ({
-                    ...p,
-                    [e.target.name]: e.target.value,
-                  }))
-                }
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                نبذة مختصرة عنك
-              </label>
-              <textarea
-                rows={5}
-                className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                placeholder="نبذة مختصرة"
-                required
-                value={formData.about_me}
-                name="about_me"
-                onChange={(e) =>
-                  setFormData((p) => ({
-                    ...p,
-                    [e.target.name]: e.target.value,
-                  }))
-                }
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium mb-2">
-                المجال الذي ستدرب فيه
-              </label>
-              <div className="flex justify-between gap-4">
-                <div className="[&_div]:flex [&_div]:gap-2 shrink-0">
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="leadership"
-                      checked={formData.training_fields.includes("leadership")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="leadership">قيادة</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="tarb"
-                      checked={formData.training_fields.includes("tarb")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="tarb">تربية</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="odt"
-                      checked={formData.training_fields.includes("odt")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="odt">فعاليات odt</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="rlgn"
-                      checked={formData.training_fields.includes("rlgn")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="rlgn">علوم شرعية</label>
-                  </div>
-                </div>
-                <div className="[&_div]:flex [&_div]:gap-2">
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="mangement"
-                      checked={formData.training_fields.includes("mangement")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="mangement">ادارة</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="thinking"
-                      checked={formData.training_fields.includes("thinking")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="thinking">
-                      توجيه مجموعات تفكير إبداعي وتحفيزي
-                    </label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="support"
-                      checked={formData.training_fields.includes("support")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="support">دعم نفسي</label>
-                  </div>
-                  <div>
-                    <input
-                      type="checkbox"
-                      id="else"
-                      checked={formData.training_fields.includes("else")}
-                      onChange={handleCheckboxChange}
-                    />
-                    <label htmlFor="else">غير ذلك</label>
-                  </div>
-                </div>
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-2">
-                  في حال اخترت (غير ذلك) - ما المجالات الإضافية التي ترغب
-                  بالتدريب فيها
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                  placeholder="المجالات"
-                  value={formData.training_field_other}
-                  required
-                  name="training_field_other"
-                  onChange={handleInputChange}
-                />
-              </div>
-            </div>
+          <Field label="البريد الإلكتروني">
+            <input
+              type="email"
+              className={inputClass}
+              value={form.email}
+              onChange={(e) => update("email", e.target.value)}
+              required
+            />
+          </Field>
+        </div>
+
+        <Field label="مكان الإقامة">
+          <input
+            className={inputClass}
+            value={form.residence}
+            onChange={(e) => update("residence", e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field label="الجنس">
+          <select
+            className={inputClass}
+            value={form.gender}
+            onChange={(e) => update("gender", e.target.value)}
+          >
+            <option value="male">ذكر</option>
+            <option value="female">أنثى</option>
+          </select>
+        </Field>
+
+        <h2 className="text-2xl font-bold pt-4">الخبرة والمهارات</h2>
+
+        <Field label="المؤهل العلمي">
+          <select
+            className={inputClass}
+            value={form.qualification}
+            onChange={(e) => update("qualification", e.target.value)}
+            required
+          >
+            <option value="">اختر</option>
+            <option value="high_school">ثانوية</option>
+            <option value="bachelor">بكالوريوس</option>
+            <option value="master">ماجستير</option>
+            <option value="other">غير ذلك</option>
+          </select>
+        </Field>
+
+        <Field label="في حال اخترت غير ذلك">
+          <input
+            className={inputClass}
+            value={form.qualification_other}
+            onChange={(e) => update("qualification_other", e.target.value)}
+          />
+        </Field>
+
+        <Field label="التخصص">
+          <input
+            className={inputClass}
+            value={form.specialization}
+            onChange={(e) => update("specialization", e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field label="سنوات الخبرة">
+          <input
+            type="number"
+            className={inputClass}
+            value={form.experience_years}
+            onChange={(e) => update("experience_years", e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field label="اسم البرنامج / الدورة">
+          <input
+            className={inputClass}
+            value={form.program_name}
+            onChange={(e) => update("program_name", e.target.value)}
+            required
+          />
+        </Field>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <Field label="فيسبوك">
+            <input
+              className={inputClass}
+              value={form.social_links.facebook}
+              onChange={(e) => updateSocial("facebook", e.target.value)}
+            />
+          </Field>
+
+          <Field label="إنستغرام">
+            <input
+              className={inputClass}
+              value={form.social_links.instagram}
+              onChange={(e) => updateSocial("instagram", e.target.value)}
+            />
+          </Field>
+        </div>
+
+        <Field label="هل قدمت دورات مسبقًا؟">
+          <div className="flex gap-6">
+            <Radio
+              checked={form.has_previous_courses === true}
+              onChange={() => update("has_previous_courses", true)}
+              label="نعم"
+            />
+            <Radio
+              checked={form.has_previous_courses === false}
+              onChange={() => update("has_previous_courses", false)}
+              label="لا"
+            />
           </div>
-          <div className="flex gap-4 mt-8">
-            <Button
-              size="lg"
-              className="flex-1 rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold"
-              type="submit"
-            >
-              إرسال الطلب
-            </Button>
+        </Field>
+
+        <Field label="الدورات السابقة">
+          <input
+            className={inputClass}
+            value={form.courses_description}
+            onChange={(e) => update("courses_description", e.target.value)}
+          />
+        </Field>
+
+        <Field label="مخرجات الدورة">
+          <textarea
+            rows={4}
+            className={textareaClass}
+            value={form.course_outcomes}
+            onChange={(e) => update("course_outcomes", e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field label="نبذة عنك">
+          <textarea
+            rows={4}
+            className={textareaClass}
+            value={form.about_me}
+            onChange={(e) => update("about_me", e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field label="مجالات التدريب">
+          <div className="flex flex-wrap gap-4">
+            {[
+              ["leadership", "القيادة"],
+              ["management", "الإدارة"],
+              ["education", "التعليم"],
+              ["guidance", "الإرشاد"],
+              ["odt_activities", "أنشطة ODT"],
+              ["psychological_support", "الدعم النفسي"],
+              ["sharia_sciences", "علوم شرعية"],
+              ["other", "غير ذلك"],
+            ].map(([id, label]) => (
+              <Checkbox
+                key={id}
+                checked={form.training_fields.includes(id)}
+                onChange={() => toggleField(id)}
+                label={label}
+              />
+            ))}
           </div>
-        </CardContent>
-      </Card>
+        </Field>
+
+        {form.training_fields.includes("other") && (
+          <Field label="في حال اخترت غير ذلك">
+            <input
+              className={inputClass}
+              value={form.training_field_other}
+              onChange={(e) => update("training_field_other", e.target.value)}
+            />
+          </Field>
+        )}
+
+        <button
+          disabled={loading}
+          className="
+            w-full
+            py-3
+            rounded-full
+            bg-linear-to-r
+            from-secondary
+            to-primary
+            text-white
+            font-bold
+            hover:opacity-90
+            transition
+          "
+        >
+          {loading ? "جاري الإرسال..." : "إرسال الطلب"}
+        </button>
+      </div>
     </form>
   );
 }
+
+/* ====== Helpers ====== */
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="space-y-2">
+      <label className="block text-sm font-medium text-muted-foreground">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function Checkbox({ label, checked, onChange }: any) {
+  return (
+    <label className="flex items-center gap-2 cursor-pointer">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={onChange}
+        className="w-4 h-4 accent-primary"
+      />
+      <span className="text-sm">{label}</span>
+    </label>
+  );
+}
+
+function Radio({ label, checked, onChange }: any) {
+  return (
+    <label className="flex items-center gap-2 cursor-pointer">
+      <input
+        type="radio"
+        checked={checked}
+        onChange={onChange}
+        className="w-4 h-4 accent-primary"
+      />
+      <span className="text-sm">{label}</span>
+    </label>
+  );
+}
+
+const inputClass = `
+  w-full
+  px-4 py-3
+  rounded-xl
+  border border-input
+  bg-background
+  focus:outline-none
+  focus:ring-2
+  focus:ring-primary/30
+  focus:border-primary
+  transition
+`;
+
+const textareaClass = `
+  w-full
+  px-4 py-3
+  rounded-xl
+  border border-input
+  bg-background
+  resize-none
+  focus:outline-none
+  focus:ring-2
+  focus:ring-primary/30
+  focus:border-primary
+  transition
+`;
