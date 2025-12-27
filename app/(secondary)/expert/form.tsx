@@ -1,5 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { ExpertFrom } from "@/types/expert-form";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -30,7 +32,7 @@ export default function Form() {
     try {
       setLoading(true);
       console.log(formData);
-      const response = await fetch("http://127.0.0.1:8000/api/v1/consultations", {
+      const response = await fetch(`/api/guest/expert`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -65,7 +67,7 @@ export default function Form() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium mb-2">الاسم</label>
-            <input
+            <Input
               type="text"
               name="name"
               className="w-full px-4 py-3 rounded-xl border border-input bg-background"
@@ -79,7 +81,7 @@ export default function Form() {
             <label className="block text-sm font-medium mb-2">
               رقم الواتساب (مع مقدمة الدولة){" "}
             </label>
-            <input
+            <Input
               type="text"
               className="w-full px-4 py-3 rounded-xl border border-input bg-background"
               placeholder="+972 50 123 4567"
@@ -96,7 +98,7 @@ export default function Form() {
             نوع الاستشارة
           </label>
           <select
-            className="w-full px-4 py-3 rounded-xl border border-input bg-background"
+            className="w-full px-4 py-3 rounded-xl border border-input bg-background focus:outline-none focus:ring-2 focus:ring-primary/30"
             name="consultation_type"
             value={formData.consultation_type}
             onChange={handleInputChange}
@@ -113,7 +115,7 @@ export default function Form() {
           <label className="block text-sm font-medium mb-2">
             اكتب الاستشاره
           </label>
-          <textarea
+          <Textarea
             rows={5}
             name="consultation_details"
             className="w-full px-4 py-3 rounded-xl border border-input bg-background"
@@ -130,7 +132,7 @@ export default function Form() {
         </div>
         <div>
           <label className="block text-sm font-medium mb-2">أي ملاحظات</label>
-          <input
+          <Input
             type="text"
             className="w-full px-4 py-3 rounded-xl border border-input bg-background"
             placeholder="اكتب ملاحظك"
