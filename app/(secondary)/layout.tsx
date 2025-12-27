@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import { Cairo } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-
-const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
 export const metadata: Metadata = {
   title: "مركز همم - Himam Center",
@@ -16,20 +13,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" dir="rtl">
-      <head>
-        <link
-          rel="preload"
-          href="/HeroImage.jpg"
-          as="image"
-          fetchPriority="high"
-        />
-      </head>
-      <body className={`${cairo.className} font-sans antialiased`}>
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
+    <>
+      <Navbar />
+      {children}
+      <Footer />
+    </>
   );
 }
