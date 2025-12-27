@@ -94,7 +94,7 @@ export default function AnnualCard({
               onClick={() => setIsModalOpen(false)}
             >
               <X className="h-4 w-4" />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">اغلاق</span>
             </Button>
 
             <div className="relative aspect-video bg-muted">
@@ -114,7 +114,7 @@ export default function AnnualCard({
                     onClick={handlePreviousImage}
                   >
                     <ChevronLeft className="h-4 w-4" />
-                    <span className="sr-only">Previous image</span>
+                    <span className="sr-only">الصورة السابقة</span>
                   </Button>
 
                   <Button
@@ -124,7 +124,7 @@ export default function AnnualCard({
                     onClick={handleNextImage}
                   >
                     <ChevronRight className="h-4 w-4" />
-                    <span className="sr-only">Next image</span>
+                    <span className="sr-only">الصورة التالية</span>
                   </Button>
 
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-background/80 px-3 py-1 text-sm backdrop-blur-sm">
