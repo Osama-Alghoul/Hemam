@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent } from "../ui/card";
 import { Facebook, Youtube, Instagram } from "lucide-react";
 import { useState } from "react";
-import toast, { Toaster } from 'react-hot-toast';
+import toast from "react-hot-toast";
 
 export default function ContactFrom() {
   const [formData, setFormData] = useState<ContactFrom>({
@@ -52,7 +52,6 @@ export default function ContactFrom() {
   };
   return (
     <>
-      <Toaster />
       <Card className="rounded-3xl">
         <CardContent className="p-8">
           <h2 className="text-2xl font-bold mb-6">أرسل لنا رسالة</h2>

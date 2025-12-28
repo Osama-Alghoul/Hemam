@@ -1,6 +1,7 @@
 import { Heart } from "lucide-react";
 import { Button } from "../ui/button";
 import { Card, CardContent } from "../ui/card";
+import toast from "react-hot-toast";
 
 export default function DonationForm() {
   return (
@@ -13,7 +14,6 @@ export default function DonationForm() {
                 نموذج التبرع
               </h2>
               <form className="space-y-6">
-                
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label className="block text-sm font-medium mb-2">
@@ -72,9 +72,7 @@ export default function DonationForm() {
                     <label className="block text-sm font-medium mb-2">
                       العملة
                     </label>
-                    <select
-                      className="w-full px-4 py-3 rounded-xl border border-input bg-background"
-                    >
+                    <select className="w-full px-4 py-3 rounded-xl border border-input bg-background">
                       <option value="ISR">شيكل اسرائيلي</option>
                       <option value="USD">دولار امريكي</option>
                       <option value="EUR">يورو اوروبي</option>

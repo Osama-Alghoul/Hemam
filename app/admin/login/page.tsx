@@ -15,18 +15,17 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { ShieldCheck } from "lucide-react";
+import toast from "react-hot-toast";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError("");
 
     try {
       const res = await fetch("/api/admin/login", {
@@ -38,10 +37,10 @@ export default function AdminLoginPage() {
       if (res.ok) {
         router.push("/admin/dashboard");
       } else {
-        setError(data.message || "Login failed");
+        toast.error(data.message || "حدث خطأ أثناء تسجيل الدخول");
       }
     } catch (err) {
-      setError("An error occurred. Please try again.");
+      toast.error("حدث خطأ أثناء تسجيل الدخول");
     } finally {
       setLoading(false);
     }
@@ -84,11 +83,6 @@ export default function AdminLoginPage() {
                 required
               />
             </div>
-            {error && (
-              <div className="p-3 rounded-lg bg-destructive/10 text-destructive text-sm">
-                {error}
-              </div>
-            )}
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "جار تسجيل الدخول..." : "تسجيل الدخول"}
             </Button>

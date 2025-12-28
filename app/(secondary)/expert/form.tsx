@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ExpertFrom } from "@/types/expert-form";
 import { useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 
 export default function Form() {
   const [loading, setLoading] = useState(false);
@@ -62,7 +62,6 @@ export default function Form() {
   };
   return (
     <>
-      <Toaster />
       <form className="space-y-6" onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>

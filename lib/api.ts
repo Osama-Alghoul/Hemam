@@ -12,3 +12,14 @@ export async function submitTrainerApplication(data: any) {
 
   return response;
 }
+
+export async function searchGlobal(query: string) {
+  const response = await fetch(`${API_BASE}/api/v1/search?q=${query}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}

@@ -4,26 +4,19 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getSettings, updateSettings } from "@/lib/admin-api";
 import { SettingsIcon, Save } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-
-import { useToast } from "@/components/ui/use-toast";
 import { SiteSetting } from "@/types/settings-admin";
+import toast from "react-hot-toast";
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState<SiteSetting[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     loadSettings();
@@ -39,11 +32,7 @@ export default function SettingsPage() {
       setSettings(settingsData);
     } catch (error) {
       console.log("Load settings error:", error);
-      toast({
-        title: "خطأ",
-        description: "فشل في تحميل الإعدادات",
-        variant: "destructive",
-      });
+      toast.error("فشل في تحميل الإعدادات");
     } finally {
       setLoading(false);
     }
@@ -63,25 +52,14 @@ export default function SettingsPage() {
       const response = await updateSettings(payload);
 
       if (response.errors) {
-        toast({
-          title: "خطأ في البيانات",
-          description: "يرجى التأكد من صحة البيانات المدخلة",
-          variant: "destructive",
-        });
+        toast.error("يرجى التأكد من صحة البيانات المدخلة");
         return;
       }
 
-      toast({
-        title: "تم بنجاح",
-        description: "تم تحديث الإعدادات بنجاح",
-      });
+      toast.success("تم تحديث الإعدادات بنجاح");
     } catch (error) {
       console.log("Update error:", error);
-      toast({
-        title: "خطأ",
-        description: "حدث خطأ غير متوقع",
-        variant: "destructive",
-      });
+      toast.error("حدث خطأ غير متوقع");
     } finally {
       setSaving(false);
     }

@@ -15,10 +15,27 @@ export default async function CampDetailPage({
   console.log(id);
 
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  
-  const res = await fetch(`${NEXT_URL}/api/guest/activites/camps/open/${id}`);
-  const camp: CampDetailsProps = await res.json();
 
+  const res = await fetch(`${NEXT_URL}/api/v1/camps/${id}`, {
+    cache: "no-store",
+  });
+
+  if (!res.ok) {
+    if (res.status === 404) {
+      return (
+        <div className="container mx-auto py-20 text-center">
+          <h1 className="text-2xl font-bold">المخيم غير موجود</h1>
+        </div>
+      );
+    }
+    return (
+      <div className="container mx-auto py-20 text-center">
+        <h1 className="text-2xl font-bold">حدث خطأ أثناء جلب البيانات</h1>
+      </div>
+    );
+  }
+
+  const camp: CampDetailsProps = await res.json();
 
   return (
     <>
@@ -27,7 +44,7 @@ export default async function CampDetailPage({
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "الأنشطة", path: "/programs" },
           { label: "المخيمات", path: "/camps" },
-          { label: "الملهمون الطامحون", path: `/camps/${id}` },
+          { label: `${camp.data.title}`, path: `/camps/${id}` },
         ]}
       />
       {/* Hero Image */}
@@ -36,7 +53,7 @@ export default async function CampDetailPage({
           <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
             <Image
               src={camp.data.main_image}
-              alt="الملهمون الطامحون 2"
+              alt={camp.data.title}
               className="w-full h-full object-cover"
               width={400}
               height={300}
@@ -84,7 +101,9 @@ export default async function CampDetailPage({
                           <p className="text-sm text-muted-foreground">
                             التاريخ
                           </p>
-                          <p className="font-bold text-lg">{camp.data.info.start_date}</p>
+                          <p className="font-bold text-lg">
+                            {camp.data.info.start_date}
+                          </p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -95,7 +114,9 @@ export default async function CampDetailPage({
                           <p className="text-sm text-muted-foreground">
                             الموقع
                           </p>
-                          <p className="font-bold text-lg">{camp.data.info.locations.join(", ")}</p>
+                          <p className="font-bold text-lg">
+                            {camp.data.info.locations.join(", ")}
+                          </p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -104,7 +125,9 @@ export default async function CampDetailPage({
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">السعة</p>
-                          <p className="font-bold text-lg">{camp.data.info.capacity} مشارك</p>
+                          <p className="font-bold text-lg">
+                            {camp.data.info.capacity} مشارك
+                          </p>
                         </div>
                       </div>
                       <div className="flex items-start gap-4">
@@ -113,7 +136,9 @@ export default async function CampDetailPage({
                         </div>
                         <div>
                           <p className="text-sm text-muted-foreground">المدة</p>
-                          <p className="font-bold text-lg">{camp.data.info.duration} أيام</p>
+                          <p className="font-bold text-lg">
+                            {camp.data.info.duration} أيام
+                          </p>
                         </div>
                       </div>
                     </div>

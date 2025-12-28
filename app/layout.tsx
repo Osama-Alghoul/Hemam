@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import ToasterProvider from "@/components/ToasterProvider";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 
@@ -9,8 +10,6 @@ export const metadata: Metadata = {
   title: "مركز همم - Himam Center",
   description: "منظمة همم لتطوير الشباب والبرامج التعليمية والمخيمات",
 };
-
-import { Toaster } from "@/components/ui/toaster";
 
 export default function RootLayout({
   children,
@@ -28,8 +27,8 @@ export default function RootLayout({
         />
       </head>
       <body className={`${cairo.className} font-sans antialiased`}>
+        <ToasterProvider />
         {children}
-        <Toaster />
         <Analytics />
       </body>
     </html>

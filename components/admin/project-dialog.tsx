@@ -19,7 +19,7 @@ import { createProject, updateProject } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
 import { X, Upload } from "lucide-react";
 import { Project } from "@/types/projects-admin";
-import { useToast } from "@/components/ui/use-toast";
+import toast from "react-hot-toast";
 
 interface ProjectDialogProps {
   open: boolean;
@@ -36,7 +36,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
   });
   const [files, setFiles] = useState<File[]>([]);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     if (project) {
@@ -90,28 +89,17 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
 
       if (response.errors) {
         const firstError = Object.values(response.errors)[0] as string[];
-        toast({
-          title: "خطأ في البيانات",
-          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
-          variant: "destructive",
-        });
+        toast.error(firstError[0] || "يرجى التأكد من البيانات المدخلة");
         return;
       }
 
-      toast({
-        title: "تم بنجاح",
-        description: project
-          ? "تم تحديث المشروع بنجاح"
-          : "تم اضافة المشروع بنجاح",
-      });
+      toast.success(
+        project ? "تم تحديث المشروع بنجاح" : "تم اضافة المشروع بنجاح"
+      );
       onClose(true);
     } catch (error) {
       console.log("Save error:", error);
-      toast({
-        title: "خطأ",
-        description: "حدث خطأ غير متوقع",
-        variant: "destructive",
-      });
+      toast.error("حدث خطأ غير متوقع");
     } finally {
       setLoading(false);
     }

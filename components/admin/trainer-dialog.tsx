@@ -19,7 +19,7 @@ import { createTrainer, updateTrainer } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
 import { Upload, X } from "lucide-react";
 import Image from "next/image";
-import { useToast } from "@/components/ui/use-toast";
+import toast from "react-hot-toast";
 
 interface TrainerDialogProps {
   open: boolean;
@@ -37,7 +37,6 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>("");
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     if (trainer) {
@@ -101,28 +100,17 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
 
       if (response.errors) {
         const firstError = Object.values(response.errors)[0] as string[];
-        toast({
-          title: "خطأ في البيانات",
-          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
-          variant: "destructive",
-        });
+        toast.error(firstError[0] || "يرجى التأكد من البيانات المدخلة");
         return;
       }
 
-      toast({
-        title: "تم بنجاح",
-        description: trainer
-          ? "تم تحديث المدرب بنجاح"
-          : "تم اضافة المدرب بنجاح",
-      });
+      toast.success(
+        trainer ? "تم تحديث المدرب بنجاح" : "تم اضافة المدرب بنجاح"
+      );
       onClose(true);
     } catch (error) {
       console.log("Save error:", error);
-      toast({
-        title: "خطأ",
-        description: "حدث خطأ غير متوقع",
-        variant: "destructive",
-      });
+      toast.error("حدث خطأ غير متوقع");
     } finally {
       setLoading(false);
     }

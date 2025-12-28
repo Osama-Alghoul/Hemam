@@ -30,6 +30,7 @@ interface ImageCardProps {
   id?: number;
   ShowModal?: boolean;
   linkto?: string;
+  href?: string;
 }
 
 export function ImageCardWithModal({
@@ -45,6 +46,7 @@ export function ImageCardWithModal({
   id,
   ShowModal = true,
   linkto,
+  href,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -77,17 +79,31 @@ export function ImageCardWithModal({
         transition={{ duration: 0.5 }}
       >
         <Card className={cn("overflow-hidden pt-0 h-full", className)}>
-          <div
-            className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
-            onClick={() => setIsModalOpen(true)}
-          >
-            <Image
-              src={images[0] || image}
-              alt={title}
-              fill
-              className="object-cover transition-transform hover:scale-105"
-            />
-          </div>
+          {href ? (
+            <Link
+              href={href}
+              className="block relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
+            >
+              <Image
+                src={images[0] || image}
+                alt={title}
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </Link>
+          ) : (
+            <div
+              className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
+              onClick={() => setIsModalOpen(true)}
+            >
+              <Image
+                src={images[0] || image}
+                alt={title}
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            </div>
+          )}
           <CardHeader>
             <CardTitle className="md:text-xl md:font-bold text-base">
               {title}

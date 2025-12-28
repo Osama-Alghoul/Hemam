@@ -25,8 +25,7 @@ import {
 import { createCamp, updateCamp, getCamp } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
 import { X, Upload, Plus, AlertCircle } from "lucide-react";
-import Image from "next/image";
-import { useToast } from "@/components/ui/use-toast";
+import toast from "react-hot-toast";
 
 interface CampDialogProps {
   open: boolean;
@@ -59,7 +58,6 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
     Array<{ title_ar: string; description_ar: string }>
   >([{ title_ar: "", description_ar: "" }]);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
   const mainImageRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -106,11 +104,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
           );
         } catch (error) {
           console.error("Error fetching camp details:", error);
-          toast({
-            title: "خطأ",
-            description: "فشل في جلب تفاصيل المخيم",
-            variant: "destructive",
-          });
+          toast.error("فشل في جلب تفاصيل المخيم");
         } finally {
           setLoading(false);
         }
@@ -170,32 +164,20 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
 
     // Basic validation
     if (!camp && !mainImage) {
-      toast({
-        title: "خطأ",
-        description: "يرجى اختيار صورة رئيسية للمخيم",
-        variant: "destructive",
-      });
+      toast.error("يرجى اختيار صورة رئيسية للمخيم");
       return;
     }
 
     // File size validation (2MB limit as per backend)
     const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB
     if (mainImage && mainImage.size > MAX_FILE_SIZE) {
-      toast({
-        title: "خطأ في حجم الملف",
-        description: "حجم الصورة الرئيسية يجب أن لا يتجاوز 2 ميجابايت",
-        variant: "destructive",
-      });
+      toast.error("حجم الصورة الرئيسية يجب أن لا يتجاوز 2 ميجابايت");
       return;
     }
 
     for (const file of galleryImages) {
       if (file.size > MAX_FILE_SIZE) {
-        toast({
-          title: "خطأ في حجم الملف",
-          description: `حجم الصورة "${file.name}" يتجاوز 2 ميجابايت`,
-          variant: "destructive",
-        });
+        toast.error(`حجم الصورة "${file.name}" يتجاوز 2 ميجابايت`);
         return;
       }
     }
@@ -262,28 +244,17 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
       if (response.errors) {
         // Handle Laravel validation errors
         const firstError = Object.values(response.errors)[0] as string[];
-        toast({
-          title: "خطأ في البيانات",
-          description: firstError[0] || "يرجى التأكد من البيانات المدخلة",
-          variant: "destructive",
-        });
+        toast.error(firstError[0] || "يرجى التأكد من البيانات المدخلة");
         return;
       }
 
-      toast({
-        title: "تم بنجاح",
-        description: camp
-          ? "تم تحديث بيانات المخيم بنجاح"
-          : "تم اضافة المخيم بنجاح",
-      });
+      toast.success(
+        camp ? "تم تحديث بيانات المخيم بنجاح" : "تم اضافة المخيم بنجاح"
+      );
       onClose(true);
     } catch (error) {
       console.log("Save error:", error);
-      toast({
-        title: "خطأ",
-        description: "حدث خطأ غير متوقع أثناء الحفظ",
-        variant: "destructive",
-      });
+      toast.error("حدث خطأ غير متوقع أثناء الحفظ");
     } finally {
       setLoading(false);
     }

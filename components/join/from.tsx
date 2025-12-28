@@ -1,13 +1,15 @@
 "use client";
 
+import { JoinForm } from "@/types/join-form";
 import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function TrainerForm() {
   const [loading, setLoading] = useState(false);
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<JoinForm>({
     full_name: "",
-    age: "",
+    age: 0,
     phone: "",
     email: "",
     residence: "",
@@ -15,17 +17,17 @@ export default function TrainerForm() {
     qualification: "",
     qualification_other: "",
     specialization: "",
-    experience_years: "",
+    experience_years: 0,
     program_name: "",
     social_links: {
       facebook: "",
       instagram: "",
     },
-    has_previous_courses: null as boolean | null,
+    has_previous_courses: false,
     courses_description: "",
     course_outcomes: "",
     about_me: "",
-    training_fields: [] as string[],
+    training_fields: [],
     training_field_other: "",
   });
 
@@ -55,16 +57,41 @@ export default function TrainerForm() {
       ...form,
       age: Number(form.age),
       experience_years: Number(form.experience_years),
-      phone: form.phone.replace(/\s/g, ""),
+      has_previous_courses: form.has_previous_courses ? true : false,
+      social_links: form.social_links, // Send as object, backend expects array/object
+      phone: form.phone.replace(/\s/g, ""), // User must include + or we force it? Regex says ^\+\d...
+      training_fields: form.training_fields,
     };
 
-    console.log("SUBMIT PAYLOAD", payload);
-
-    // مكان API call
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/guest/join", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) {
+        const errorData = await res.json();
+        console.log("Validation Errors:", errorData);
+        if (res.status === 422) {
+          const firstError = Object.values(
+            errorData.errors || {}
+          )[0] as string[];
+          throw new Error(
+            firstError?.[0] || errorData.message || "بيانات غير صالحة"
+          );
+        }
+        throw new Error(errorData.message || "Failed to join");
+      }
+      toast.success("تم التسجيل بنجاح");
+      // Optional: Reset form
+    } catch (error: any) {
+      console.error("Join Error:", error);
+      toast.error(error.message || "حدث خطأ أثناء التسجيل");
+    } finally {
       setLoading(false);
-      alert("تم الإرسال بنجاح (تجريبي)");
-    }, 1000);
+    }
   };
 
   return (
@@ -96,7 +123,7 @@ export default function TrainerForm() {
 
         {/* الهاتف + الإيميل */}
         <div className="grid md:grid-cols-2 gap-6">
-          <Field label="رقم الجوال">
+          <Field label="رقم الجوال مع مقدمة الدولة">
             <input
               className={inputClass}
               value={form.phone}
@@ -170,7 +197,7 @@ export default function TrainerForm() {
           />
         </Field>
 
-        <Field label="سنوات الخبرة">
+        <Field label="سنوات الخبرة كمدرب">
           <input
             type="number"
             className={inputClass}
@@ -180,7 +207,7 @@ export default function TrainerForm() {
           />
         </Field>
 
-        <Field label="اسم البرنامج / الدورة">
+        <Field label="اسم البرنامج / الدورة التي ستقدمها">
           <input
             className={inputClass}
             value={form.program_name}
@@ -222,7 +249,7 @@ export default function TrainerForm() {
           </div>
         </Field>
 
-        <Field label="الدورات السابقة">
+        <Field label="في حال اخترت نعم ما هي الدورات التي قدمتها">
           <input
             className={inputClass}
             value={form.courses_description}
@@ -230,7 +257,7 @@ export default function TrainerForm() {
           />
         </Field>
 
-        <Field label="مخرجات الدورة">
+        <Field label="ما خرجات الدورة التي قدمتها؟">
           <textarea
             rows={4}
             className={textareaClass}
