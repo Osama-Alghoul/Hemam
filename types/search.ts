@@ -1,11 +1,16 @@
+export type LocalizedString = {
+  ar: string;
+  en: string;
+};
+
 export interface Search {
   query: string;
   total_results: number;
   annual_programs: [
     {
       id: number;
-      title: string;
-      description: string;
+      title: LocalizedString | string;
+      description: LocalizedString | string;
       image: string;
       isOpen: boolean;
       applicationDeadline: string;
@@ -23,16 +28,16 @@ export interface Search {
   projects: [
     {
       id: number;
-      title: string;
-      description: string;
+      title: LocalizedString | string;
+      description: LocalizedString | string;
       images: string[];
     }
   ];
   camps: [
     {
       id: number;
-      title: string;
-      description: string;
+      title: LocalizedString | string;
+      description: LocalizedString | string;
       image: string;
       age_range: string;
       start_date: string;

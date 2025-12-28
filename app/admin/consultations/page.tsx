@@ -1,12 +1,22 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getConsultations, updateConsultationStatus, deleteConsultation } from "@/lib/admin-api"
-import { MessageSquare, Trash2, Eye } from "lucide-react"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  getConsultations,
+  updateConsultationStatus,
+  deleteConsultation,
+} from "@/lib/admin-api";
+import { MessageSquare, Trash2, Eye } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,8 +26,8 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Badge } from "@/components/ui/badge"
+} from "@/components/ui/alert-dialog";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -25,74 +35,95 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@/components/ui/dialog"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Consultation } from "@/types/consulations-admin";
 
 export default function ConsultationsPage() {
-  const [consultations, setConsultations] = useState<any[]>([])
-  const [loading, setLoading] = useState(true)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [detailDialogOpen, setDetailDialogOpen] = useState(false)
-  const [statusDialogOpen, setStatusDialogOpen] = useState(false)
-  const [selectedConsultation, setSelectedConsultation] = useState<any>(null)
-  const [filter, setFilter] = useState<"all" | "pending" | "in_progress" | "completed">("all")
-  const [adminNotes, setAdminNotes] = useState("")
+  const [consultations, setConsultations] = useState<Consultation[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [detailDialogOpen, setDetailDialogOpen] = useState(false);
+  const [statusDialogOpen, setStatusDialogOpen] = useState(false);
+  const [selectedConsultation, setSelectedConsultation] =
+    useState<Consultation | null>(null);
+  const [filter, setFilter] = useState<
+    "all" | "pending" | "in_progress" | "completed"
+  >("all");
+  const [adminNotes, setAdminNotes] = useState("");
 
   useEffect(() => {
-    loadConsultations()
-  }, [filter])
+    loadConsultations();
+  }, [filter]);
 
   const loadConsultations = async () => {
     try {
-      const data = await getConsultations(filter === "all" ? undefined : filter)
-      setConsultations(data.data || data)
+      const data = await getConsultations(
+        filter === "all" ? undefined : filter
+      );
+      setConsultations(data.data || data);
     } catch (error) {
-      console.log("[v0] Load consultations error:", error)
+      console.log("[v0] Load consultations error:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
-  const handleStatusUpdate = async (id: number, status: string, notes?: string) => {
+  const handleStatusUpdate = async (
+    id: number,
+    status: string,
+    notes?: string
+  ) => {
     try {
-      await updateConsultationStatus(id, status, notes)
-      await loadConsultations()
-      setStatusDialogOpen(false)
-      setAdminNotes("")
+      await updateConsultationStatus(id, status, notes);
+      await loadConsultations();
+      setStatusDialogOpen(false);
+      setAdminNotes("");
     } catch (error) {
-      console.log("[v0] Update status error:", error)
+      console.log("[v0] Update status error:", error);
     }
-  }
+  };
 
   const handleDelete = async () => {
-    if (!selectedConsultation) return
+    if (!selectedConsultation) return;
     try {
-      await deleteConsultation(selectedConsultation.id)
-      await loadConsultations()
-      setDeleteDialogOpen(false)
-      setSelectedConsultation(null)
+      await deleteConsultation(selectedConsultation.id);
+      await loadConsultations();
+      setDeleteDialogOpen(false);
+      setSelectedConsultation(null);
     } catch (error) {
-      console.log("[v0] Delete error:", error)
+      console.log("[v0] Delete error:", error);
     }
-  }
+  };
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (
+    status: string
+  ): "default" | "secondary" | "destructive" | "outline" => {
     switch (status) {
       case "pending":
-        return "secondary"
+        return "secondary";
       case "in_progress":
-        return "default"
+        return "default";
       case "completed":
-        return "outline"
+        return "outline";
       default:
-        return "outline"
+        return "outline";
     }
-  }
+  };
 
-  const filteredConsultations = filter === "all" ? consultations : consultations.filter((c) => c.status === filter)
+  const filteredConsultations =
+    filter === "all"
+      ? consultations
+      : consultations.filter((c) => c.status === filter);
 
   return (
     <div className="p-6 space-y-6">
@@ -102,7 +133,11 @@ export default function ConsultationsPage() {
         </div>
       </div>
 
-      <Tabs value={filter} onValueChange={(v) => setFilter(v as any)} className="space-y-4">
+      <Tabs
+        value={filter}
+        onValueChange={(v) => setFilter(v as any)}
+        className="space-y-4"
+      >
         <TabsList>
           <TabsTrigger value="all">الكل</TabsTrigger>
           <TabsTrigger value="pending">المعلقة</TabsTrigger>
@@ -114,7 +149,9 @@ export default function ConsultationsPage() {
           {loading ? (
             <Card>
               <CardContent className="pt-6">
-                <div className="text-center py-8 text-muted-foreground">جار التحميل...</div>
+                <div className="text-center py-8 text-muted-foreground">
+                  جار التحميل...
+                </div>
               </CardContent>
             </Card>
           ) : filteredConsultations.length === 0 ? (
@@ -122,25 +159,39 @@ export default function ConsultationsPage() {
               <CardContent className="pt-6">
                 <div className="text-center py-12">
                   <MessageSquare className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
-                  <p className="text-muted-foreground">لا {filter !== "all" ? filter : ""} يوجد استشارات</p>
+                  <p className="text-muted-foreground">
+                    لا يوجد استشارات في هذا القسم
+                  </p>
                 </div>
               </CardContent>
             </Card>
           ) : (
             <div className="grid gap-4">
               {filteredConsultations.map((consultation) => (
-                <Card key={consultation.id} className="hover:border-primary/50 transition-colors">
+                <Card
+                  key={consultation.id}
+                  className="hover:border-primary/50 transition-colors"
+                >
                   <CardHeader>
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <CardTitle className="text-lg">{consultation.name}</CardTitle>
-                          <Badge variant={getStatusColor(consultation.status)}>{consultation.status}</Badge>
+                          <CardTitle className="text-lg">
+                            {consultation.name}
+                          </CardTitle>
+                          <Badge variant={getStatusColor(consultation.status)}>
+                            {consultation.status === "pending"
+                              ? "معلقة"
+                              : consultation.status === "in_progress"
+                              ? "جار العمل عليها"
+                              : "انجزت"}
+                          </Badge>
                         </div>
                         <CardDescription className="mt-1">
                           <div className="grid grid-cols-2 gap-2 text-sm">
-                            <span>{consultation.email}</span>
-                            {consultation.phone && <span>{consultation.phone}</span>}
+                            {consultation.whatsapp && (
+                              <span>{consultation.whatsapp}</span>
+                            )}
                           </div>
                         </CardDescription>
                       </div>
@@ -149,8 +200,8 @@ export default function ConsultationsPage() {
                           variant="outline"
                           size="sm"
                           onClick={() => {
-                            setSelectedConsultation(consultation)
-                            setDetailDialogOpen(true)
+                            setSelectedConsultation(consultation);
+                            setDetailDialogOpen(true);
                           }}
                         >
                           <Eye className="w-4 h-4 mr-2" />
@@ -160,8 +211,8 @@ export default function ConsultationsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => {
-                            setSelectedConsultation(consultation)
-                            setDeleteDialogOpen(true)
+                            setSelectedConsultation(consultation);
+                            setDeleteDialogOpen(true);
                           }}
                         >
                           <Trash2 className="w-4 h-4 text-destructive" />
@@ -171,27 +222,36 @@ export default function ConsultationsPage() {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-2">
-                      {consultation.topic && (
+                      {consultation.consultation_type && (
                         <div className="text-sm">
-                          <span className="text-muted-foreground">الموضوع:</span>{" "}
-                          <span className="font-medium">{consultation.topic}</span>
+                          <span className="text-muted-foreground">
+                            الموضوع:
+                          </span>{" "}
+                          <span className="font-medium">
+                            {consultation.consultation_type}
+                          </span>
                         </div>
                       )}
-                      <p className="text-sm text-muted-foreground line-clamp-2">{consultation.message}</p>
+                      <p className="text-sm text-muted-foreground line-clamp-2">
+                        {consultation.consultation_details}
+                      </p>
                       <div className="flex items-center justify-between pt-2">
                         <p className="text-xs text-muted-foreground">
-                          {new Date(consultation.created_at).toLocaleDateString("en-US", {
-                            month: "short",
-                            day: "numeric",
-                            year: "numeric",
-                          })}
+                          {new Date(consultation.created_at).toLocaleDateString(
+                            "en-US",
+                            {
+                              month: "short",
+                              day: "numeric",
+                              year: "numeric",
+                            }
+                          )}
                         </p>
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={() => {
-                            setSelectedConsultation(consultation)
-                            setStatusDialogOpen(true)
+                            setSelectedConsultation(consultation);
+                            setStatusDialogOpen(true);
                           }}
                         >
                           حدث الحالة
@@ -211,7 +271,9 @@ export default function ConsultationsPage() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>تفاصيل الاستشارة</DialogTitle>
-            <DialogDescription>طلب استشارة من {selectedConsultation?.name}</DialogDescription>
+            <DialogDescription>
+              طلب استشارة من {selectedConsultation?.name}
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
@@ -219,34 +281,36 @@ export default function ConsultationsPage() {
                 <InfoLabel>الاسم</InfoLabel>
                 <p className="text-sm mt-1">{selectedConsultation?.name}</p>
               </div>
-              <div>
-                <InfoLabel>الايميل</InfoLabel>
-                <p className="text-sm mt-1">{selectedConsultation?.email}</p>
-              </div>
             </div>
-            {selectedConsultation?.phone && (
+            {selectedConsultation?.whatsapp && (
               <div>
                 <InfoLabel>الجوال</InfoLabel>
-                <p className="text-sm mt-1">{selectedConsultation?.phone}</p>
+                <p className="text-sm mt-1">{selectedConsultation?.whatsapp}</p>
               </div>
             )}
-            {selectedConsultation?.topic && (
+            {selectedConsultation?.consultation_type && (
               <div>
                 <InfoLabel>الموضوع</InfoLabel>
-                <p className="text-sm mt-1">{selectedConsultation?.topic}</p>
+                <p className="text-sm mt-1">
+                  {selectedConsultation?.consultation_type}
+                </p>
               </div>
             )}
             <div>
-              <InfoLabel>الرسالة</InfoLabel>
+              <InfoLabel>التفاصيل</InfoLabel>
               <div className="mt-2 p-4 bg-muted rounded-lg">
-                <p className="text-sm whitespace-pre-wrap">{selectedConsultation?.message}</p>
+                <p className="text-sm whitespace-pre-wrap">
+                  {selectedConsultation?.consultation_details}
+                </p>
               </div>
             </div>
             {selectedConsultation?.admin_notes && (
               <div>
                 <InfoLabel>ملاحظات الأدمن</InfoLabel>
                 <div className="mt-2 p-4 bg-primary/5 border border-primary/20 rounded-lg">
-                  <p className="text-sm whitespace-pre-wrap">{selectedConsultation.admin_notes}</p>
+                  <p className="text-sm whitespace-pre-wrap">
+                    {selectedConsultation.admin_notes}
+                  </p>
                 </div>
               </div>
             )}
@@ -254,14 +318,20 @@ export default function ConsultationsPage() {
               <div>
                 <InfoLabel>الحالة</InfoLabel>
                 <p className="text-sm mt-1">
-                  <Badge variant={getStatusColor(selectedConsultation?.status)}>{selectedConsultation?.status}</Badge>
+                  <Badge
+                    variant={getStatusColor(selectedConsultation?.status || "")}
+                  >
+                    {selectedConsultation?.status}
+                  </Badge>
                 </p>
               </div>
               <div>
                 <InfoLabel>التاريخ</InfoLabel>
                 <p className="text-sm mt-1">
                   {selectedConsultation?.created_at &&
-                    new Date(selectedConsultation.created_at).toLocaleDateString("en-US", {
+                    new Date(
+                      selectedConsultation.created_at
+                    ).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "long",
                       day: "numeric",
@@ -278,14 +348,23 @@ export default function ConsultationsPage() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>حدث حالة الاستشارة</DialogTitle>
-            <DialogDescription>حدث حالة الاستشارة واضف ملاحظاتك</DialogDescription>
+            <DialogDescription>
+              حدث حالة الاستشارة واضف ملاحظاتك
+            </DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
               <Label>الحالة</Label>
               <Select
-                value={selectedConsultation?.status}
-                onValueChange={(value) => setSelectedConsultation({ ...selectedConsultation, status: value })}
+                value={selectedConsultation?.status || ""}
+                onValueChange={(value) => {
+                  if (selectedConsultation) {
+                    setSelectedConsultation({
+                      ...selectedConsultation,
+                      status: value,
+                    });
+                  }
+                }}
               >
                 <SelectTrigger>
                   <SelectValue />
@@ -302,17 +381,28 @@ export default function ConsultationsPage() {
               <Textarea
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
-                placeholder="Add notes about this consultation..."
+                placeholder="..."
                 rows={4}
               />
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setStatusDialogOpen(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setStatusDialogOpen(false)}
+            >
               الغاء
             </Button>
             <Button
-              onClick={() => handleStatusUpdate(selectedConsultation.id, selectedConsultation.status, adminNotes)}
+              onClick={() => {
+                if (selectedConsultation) {
+                  handleStatusUpdate(
+                    selectedConsultation.id,
+                    selectedConsultation.status,
+                    adminNotes
+                  );
+                }
+              }}
             >
               تحديث
             </Button>
@@ -331,16 +421,23 @@ export default function ConsultationsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>الغاء</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground">
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }
 
 function InfoLabel({ children }: { children: React.ReactNode }) {
-  return <label className="text-sm font-medium text-muted-foreground">{children}</label>
+  return (
+    <label className="text-sm font-medium text-muted-foreground">
+      {children}
+    </label>
+  );
 }

@@ -10,8 +10,10 @@ import {
 } from "../ui/carousel";
 
 export default async function Trainers() {
-  const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  const res = await fetch(`${NEXT_URL}/api/guest/homepage/trainers`);
+  const BASE_URL = process.env.BASE_API_URL;
+  const res = await fetch(`${BASE_URL}/api/v1/trainers`, {
+    cache: "no-store",
+  });
   const data: { data: trainers[] } = await res.json();
 
   return (

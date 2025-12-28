@@ -9,7 +9,7 @@ export default async function CampDetailPage() {
     headers: {
       "Content-Type": "application/json",
     },
-    cache: "force-cache",
+    cache: "no-store",
   });
   const camps: { data: Camp[] } = await data.json();
 
@@ -31,7 +31,11 @@ export default async function CampDetailPage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {camps.data.map((project) => (
               <div key={project.id}>
-                <ImageCardWithModal {...project} ShowModal={false} linkto={`/camps/open/${project.id}`}/>
+                <ImageCardWithModal
+                  {...project}
+                  ShowModal={false}
+                  linkto={`/camps/open/${project.id}`}
+                />
               </div>
             ))}
           </div>

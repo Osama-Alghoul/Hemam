@@ -5,15 +5,16 @@ import { type AnnualProgramsProps } from "@/types/annual";
 import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { getLocalizedContent } from "@/lib/utils";
 
 export default async function AnuualProgramsPage() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
   const data = await fetch(`${NEXT_URL}/api/guest/activites/annual`, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-      cache: "force-cache",
-    });
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
   const programs: AnnualProgramsProps = await data.json();
   return (
     <>
@@ -38,7 +39,7 @@ export default async function AnuualProgramsPage() {
                     <div className="w-full md:w-48">
                       <Image
                         src={program.image || "/placeholder.svg"}
-                        alt={program.title}
+                        alt={getLocalizedContent(program.title)}
                         className="object-fill w-full group-hover:scale-110 transition-transform duration-300 rounded-sm"
                         width={200}
                         height={200}
@@ -47,10 +48,10 @@ export default async function AnuualProgramsPage() {
                     <div className="flex flex-col justify-between flex-1 p-4 md:p-0">
                       <div>
                         <h2 className="text-2xl font-bold mb-3">
-                          {program.title}
+                          {getLocalizedContent(program.title)}
                         </h2>
                         <p className="text-muted-foreground mb-4 leading-relaxed">
-                          {program.description}
+                          {getLocalizedContent(program.description)}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">

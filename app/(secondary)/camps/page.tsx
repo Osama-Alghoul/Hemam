@@ -10,7 +10,7 @@ export default async function CampsPage() {
     headers: {
       "Content-Type": "application/json",
     },
-    cache: "force-cache",
+    cache: "no-store",
   });
   const camps: CampsApiResponse = await data.json();
   return (

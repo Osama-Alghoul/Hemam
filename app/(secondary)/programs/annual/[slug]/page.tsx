@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, Users, Clock } from "lucide-react";
 import AnnualCard from "./AnnualCard";
 import { AnnualProgramsID } from "@/types/annual";
+import { getLocalizedContent } from "@/lib/utils";
 
 export default async function ProgramPage({
   params,
@@ -10,9 +11,10 @@ export default async function ProgramPage({
   params: Promise<{ slug: string }>;
 }) {
   const GetAnnualProgram = async (slug: string) => {
-    const response = await fetch(
-      `${process.env.BASE_API_URL}/api/v1/annual-programs/${slug}`
-    );
+    const NEXT_URL = process.env.NEXT_PUBLIC_API;
+    const response = await fetch(`${NEXT_URL}/api/v1/annual-programs/${slug}`, {
+      cache: "no-store",
+    });
     const data = await response.json();
     return data;
   };
@@ -32,10 +34,10 @@ export default async function ProgramPage({
               برنامج سنوي
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-balance">
-              {program.data.title}
+              {getLocalizedContent(program.data.title)}
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/90 max-w-3xl mx-auto text-pretty leading-relaxed">
-              {program.data.description}
+              {getLocalizedContent(program.data.description)}
             </p>
 
             {/* Program Details */}
@@ -43,19 +45,19 @@ export default async function ProgramPage({
               <div className="flex items-center gap-2 text-primary-foreground/90">
                 <Clock className="h-5 w-5" />
                 <span className="text-sm font-medium">
-                  {program.data.duration}
+                  {getLocalizedContent(program.data.duration)}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-primary-foreground/90">
                 <Users className="h-5 w-5" />
                 <span className="text-sm font-medium">
-                  {program.data.capacity}
+                  {getLocalizedContent(program.data.capacity)}
                 </span>
               </div>
               <div className="flex items-center gap-2 text-primary-foreground/90">
                 <Calendar className="h-5 w-5" />
                 <span className="text-sm font-medium">
-                  {program.data.applicationDeadline}
+                  {getLocalizedContent(program.data.applicationDeadline)}
                 </span>
               </div>
             </div>

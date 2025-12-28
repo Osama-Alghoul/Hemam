@@ -4,8 +4,10 @@ import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { type ProjectsProps } from "@/types/projects";
 
 export default async function ProjectsPage() {
-  const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  const projects = await fetch(`${NEXT_URL}/api/guest/activites/projects`);
+  const BASE_URL = process.env.BASE_API_URL;
+  const projects = await fetch(`${BASE_URL}/api/v1/projects`, {
+    cache: "no-store",
+  });
   const projectsData: ProjectsProps = await projects.json();
 
   return (

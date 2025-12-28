@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { motion } from "framer-motion";
 import { Card } from "@/components/ui/card";
@@ -9,11 +9,13 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Award, ChevronLeft, ChevronRight, X } from "lucide-react";
 
+import { getLocalizedContent } from "@/lib/utils";
+
 interface ImageCardProps {
   image: string[];
   className?: string;
   campDate?: Date;
-  achievements: string[];
+  achievements: any[];
 }
 
 export default function AnnualCard({
@@ -50,7 +52,7 @@ export default function AnnualCard({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        style={{flex: 0.5}}
+        style={{ flex: 0.5 }}
       >
         <Card className={cn("overflow-hidden pt-0 h-full ", className)}>
           <div
@@ -76,7 +78,9 @@ export default function AnnualCard({
                   className="flex items-start gap-3 text-muted-foreground"
                 >
                   <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
-                  <span className="text-sm leading-relaxed">{achievement}</span>
+                  <span className="text-sm leading-relaxed">
+                    {getLocalizedContent(achievement)}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -170,7 +174,7 @@ export default function AnnualCard({
                   >
                     <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
                     <span className="text-sm leading-relaxed">
-                      {achievement}
+                      {getLocalizedContent(achievement)}
                     </span>
                   </li>
                 ))}

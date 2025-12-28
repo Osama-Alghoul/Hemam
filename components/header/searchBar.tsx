@@ -7,6 +7,7 @@ import { Search, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { Input } from "../ui/input";
+import { getLocalizedContent } from "@/lib/utils";
 
 export default function SearchBar() {
   const [query, setQuery] = useState("");
@@ -101,7 +102,7 @@ export default function SearchBar() {
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
-                  {program.title}
+                  {getLocalizedContent(program.title)}
                 </Link>
               ))}
             </div>
@@ -119,7 +120,7 @@ export default function SearchBar() {
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
-                  {project.title}
+                  {getLocalizedContent(project.title)}
                 </Link>
               ))}
             </div>
@@ -137,7 +138,7 @@ export default function SearchBar() {
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
-                  {camp.title}
+                  {getLocalizedContent(camp.title)}
                 </Link>
               ))}
             </div>

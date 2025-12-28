@@ -3,9 +3,9 @@ import AnimatedAchievementCard from "./achivmentCard";
 import { Statistics } from "@/types/statistics";
 
 export default async function Achievements() {
-  const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  const res = await fetch(`${NEXT_URL}/api/guest/homepage/statistics`, {
-    cache: "force-cache",
+  const BASE_URL = process.env.BASE_API_URL;
+  const res = await fetch(`${BASE_URL}/api/v1/statistics`, {
+    cache: "no-store",
   });
 
   const statistics: Statistics = await res.json();
