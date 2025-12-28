@@ -31,6 +31,7 @@ interface ImageCardProps {
   ShowModal?: boolean;
   linkto?: string;
   href?: string;
+  showHeader?: boolean;
 }
 
 export function ImageCardWithModal({
@@ -47,6 +48,7 @@ export function ImageCardWithModal({
   ShowModal = true,
   linkto,
   href,
+  showHeader = true,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -104,21 +106,23 @@ export function ImageCardWithModal({
               />
             </div>
           )}
-          <CardHeader>
-            <CardTitle className="md:text-xl md:font-bold text-base">
-              {title}
-            </CardTitle>
-            <CardDescription className="">
-              <p>{description}</p>
-              <ModalCardDetails
-                target={target}
-                gender={gender}
-                location={location}
-                formattedDate={formattedDate}
-                id={id}
-              />
-            </CardDescription>
-          </CardHeader>
+          <Activity mode={showHeader ? "visible" : "hidden"}>
+            <CardHeader>
+              <CardTitle className="md:text-xl md:font-bold text-base">
+                {title}
+              </CardTitle>
+              <CardDescription>
+                <p>{description}</p>
+                <ModalCardDetails
+                  target={target}
+                  gender={gender}
+                  location={location}
+                  formattedDate={formattedDate}
+                  id={id}
+                />
+              </CardDescription>
+            </CardHeader>
+          </Activity>
           <Activity mode={linkto ? "visible" : "hidden"}>
             <CardFooter>
               <Link href={`${linkto}`}>

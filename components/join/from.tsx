@@ -73,7 +73,7 @@ export default function TrainerForm() {
       });
       if (!res.ok) {
         const errorData = await res.json();
-        console.log("Validation Errors:", errorData);
+        toast.error(errorData.message || "حدث خطأ أثناء التسجيل");
         if (res.status === 422) {
           const firstError = Object.values(
             errorData.errors || {}
@@ -82,12 +82,10 @@ export default function TrainerForm() {
             firstError?.[0] || errorData.message || "بيانات غير صالحة"
           );
         }
-        throw new Error(errorData.message || "Failed to join");
+        throw new Error(errorData.message || "حدث خطأ أثناء التسجيل");
       }
       toast.success("تم التسجيل بنجاح");
-      // Optional: Reset form
     } catch (error: any) {
-      console.error("Join Error:", error);
       toast.error(error.message || "حدث خطأ أثناء التسجيل");
     } finally {
       setLoading(false);
@@ -257,7 +255,7 @@ export default function TrainerForm() {
           />
         </Field>
 
-        <Field label="ما خرجات الدورة التي قدمتها؟">
+        <Field label="ما خرجات الدورة التي ستقدمتها؟">
           <textarea
             rows={4}
             className={textareaClass}
