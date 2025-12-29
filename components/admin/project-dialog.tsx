@@ -35,9 +35,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
     is_active: true,
   });
   const [files, setFiles] = useState<File[]>([]);
-  const [existingImages, setExistingImages] = useState<
-    Array<{ id: number; image: string }>
-  >([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -48,7 +45,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
         order: project.order || 0,
         is_active: project.is_active ?? true,
       });
-      setExistingImages(project.images || []);
     } else {
       setFormData({
         title_ar: "",
@@ -57,7 +53,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
         is_active: true,
       });
       setFiles([]);
-      setExistingImages([]);
     }
   }, [project, open]);
 
@@ -65,10 +60,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
     if (e.target.files) {
       setFiles(Array.from(e.target.files));
     }
-  };
-
-  const removeExistingImage = (id: number) => {
-    setExistingImages(existingImages.filter((img) => img.id !== id));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -85,17 +76,9 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
         data.append("_method", "PUT");
       }
 
-      // Send new images
       files.forEach((file, index) => {
         data.append(`images[${index}]`, file);
       });
-
-      // Send existing image IDs to keep (when editing)
-      if (project && existingImages.length > 0) {
-        existingImages.forEach((img, index) => {
-          data.append(`existing_images[${index}]`, img.id.toString());
-        });
-      }
 
       let response;
       if (project) {
@@ -177,13 +160,13 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
           </div>
 
           <div className="space-y-4">
-            {existingImages.length > 0 && (
+            {project && project.images && project.images.length > 0 && (
               <div className="space-y-2">
-                <Label>الصور الحالية ({existingImages.length})</Label>
+                <Label>الصور الحالية ( سيتم حذفها عند رفع صور جديدة )</Label>
                 <div className="grid grid-cols-4 gap-4">
-                  {existingImages.map((img) => (
+                  {project.images.map((img, index) => (
                     <div
-                      key={img.id}
+                      key={img.id || index}
                       className="relative aspect-square rounded-md overflow-hidden border border-border group"
                     >
                       <img
@@ -191,15 +174,6 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
                         alt="Project"
                         className="w-full h-full object-cover"
                       />
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        className="absolute -top-1 -right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
-                        onClick={() => removeExistingImage(img.id)}
-                      >
-                        <X className="h-3 w-3" />
-                      </Button>
                     </div>
                   ))}
                 </div>
@@ -207,7 +181,7 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
             )}
 
             <div className="space-y-2">
-              <Label htmlFor="images">إضافة صور جديدة</Label>
+              <Label htmlFor="images">صور المشروع الجديدة</Label>
               <div className="flex items-center gap-2">
                 <Input
                   id="images"
