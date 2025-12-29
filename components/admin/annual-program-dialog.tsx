@@ -374,40 +374,82 @@ export function AnnualProgramDialog({
                 />
 
                 {/* صورة التاريخ */}
-                <div className="flex items-center gap-2">
-                  {field.imageFile ? (
-                    <img
-                      src={URL.createObjectURL(field.imageFile)}
-                      alt="History"
-                      width={80}
-                      height={60}
+                <div className="space-y-2">
+                  <Label className="text-sm">صورة السنة</Label>
+
+                  {/* عرض الصورة الموجودة */}
+                  {field.image_url && !field.imageFile && (
+                    <div className="relative inline-block">
+                      <img
+                        src={field.image_url}
+                        alt="History"
+                        className="w-32 h-24 object-cover rounded-md border"
+                      />
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        size="icon"
+                        className="absolute -top-2 -right-2 h-6 w-6"
+                        onClick={() => {
+                          const currentValues = getValues(`history.${index}`);
+                          update(index, { ...currentValues, image_url: "" });
+                        }}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* عرض الصورة الجديدة */}
+                  {field.imageFile && (
+                    <div className="relative inline-block">
+                      <img
+                        src={URL.createObjectURL(field.imageFile)}
+                        alt="New History"
+                        className="w-32 h-24 object-cover rounded-md border"
+                      />
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        size="icon"
+                        className="absolute -top-2 -right-2 h-6 w-6"
+                        onClick={() => {
+                          const currentValues = getValues(`history.${index}`);
+                          update(index, { ...currentValues, imageFile: null });
+                        }}
+                      >
+                        <X className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  )}
+
+                  {/* زر رفع صورة */}
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleHistoryImageChange(index, file);
+                      }}
+                      className="hidden"
+                      id={`history-image-${index}`}
                     />
-                  ) : field.image_url ? (
-                    <img
-                      src={field.image_url}
-                      alt="History Old"
-                      width={80}
-                      height={60}
-                    />
-                  ) : null}
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleHistoryImageChange(index, file);
-                    }}
-                    ref={fileInputRef}
-                    className="hidden"
-                  />
-                  <div
-                    className="flex items-center gap-2 cursor-pointer"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <Upload className="h-6 w-6 mb-2 text-muted-foreground" />
-                    <span className="text-sm text-muted-foreground">
-                      اضغط لرفع صورة
-                    </span>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        document
+                          .getElementById(`history-image-${index}`)
+                          ?.click();
+                      }}
+                    >
+                      <Upload className="h-4 w-4 mr-2" />
+                      {field.imageFile || field.image_url
+                        ? "تغيير الصورة"
+                        : "رفع صورة"}
+                    </Button>
                   </div>
                 </div>
 

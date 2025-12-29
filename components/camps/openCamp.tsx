@@ -13,6 +13,7 @@ export default function OpenCamp({
   start_date,
   locations,
   capacity,
+  id,
 }: Camp) {
   const paddedDateString = start_date.replace(
     /-(\d)(?=-|T)/g,
@@ -57,7 +58,7 @@ export default function OpenCamp({
           </div>
         </div>
         <div className="flex gap-3">
-          <Link href={`/camps/open`} className="flex-1">
+          <Link href={`/camps/open/${id}`} className="flex-1">
             <Button className="w-full rounded-full bg-linear-to-r from-secondary to-primary text-white font-bold">
               عرض التفاصيل
             </Button>

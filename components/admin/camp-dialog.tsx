@@ -633,7 +633,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                 {existingImages.length > 0 && (
                   <div className="space-y-2">
                     <Label className="text-sm text-muted-foreground">
-                      الصور الحالية (سيتم استبدالها بالصور الجديدة)
+                      الصور الحالية ({existingImages.length})
                     </Label>
                     <div className="grid grid-cols-4 gap-4">
                       {existingImages.map((img) => (
@@ -646,6 +646,15 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                             alt="Gallery"
                             className="w-full h-full object-cover"
                           />
+                          <Button
+                            type="button"
+                            variant="destructive"
+                            size="icon"
+                            className="absolute -top-1 -right-1 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={() => removeExistingImage(img.id)}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
                         </div>
                       ))}
                     </div>
