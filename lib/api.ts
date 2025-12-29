@@ -23,3 +23,14 @@ export async function searchGlobal(query: string) {
   });
   return response.json();
 }
+
+export async function getSettings() {
+  const response = await fetch(`${API_BASE}/api/v1/settings`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}

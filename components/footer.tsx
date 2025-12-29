@@ -8,8 +8,11 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
+import { getSettings } from "@/lib/api";
+import { Settings } from "@/types/settings";
 
-export function Footer() {
+export async function Footer() {
+  const settings: Settings = await getSettings();
   return (
     <footer className="bg-card border-t border-border mt-20">
       <div className="container mx-auto px-4 py-12">
@@ -24,8 +27,7 @@ export function Footer() {
               className="h-16 w-auto mb-4"
             />
             <p className="text-muted-foreground leading-relaxed">
-              منظمة همم لتطوير الشباب وبناء جيل واعٍ من خلال البرامج التعليمية
-              والمخيمات والمشاريع المتنوعة
+              {settings.about_us}
             </p>
           </div>
 
@@ -74,11 +76,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                <span>+972524809090</span>
+                <span>{settings.contact_phone}</span>
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span>rowadhimam@gmail.com</span>
+                <span>{settings.contact_email}</span>
               </li>
               <li className="flex items-start gap-2 text-muted-foreground">
                 <MapPin className="h-4 w-4 mt-1" />
@@ -91,11 +93,11 @@ export function Footer() {
         {/* Social Media */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2025 همم - جميع الحقوق محفوظة
+            © 2025 {settings.site_name} - جميع الحقوق محفوظة
           </p>
           <div className="flex items-center gap-4">
             <a
-              href="https://www.facebook.com/rowwad.himam"
+              href={settings.facebook_url}
               target="_blank"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="Facebook"
@@ -104,7 +106,7 @@ export function Footer() {
               <Facebook className="h-5 w-5" />
             </a>
             <a
-              href="https://www.instagram.com/rowwad.himam/"
+              href={settings.instagram_url}
               target="_blank"
               className="text-muted-foreground hover:text-primary transition-colors"
               aria-label="Instagram"

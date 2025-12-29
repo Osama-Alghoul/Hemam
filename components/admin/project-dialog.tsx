@@ -162,7 +162,7 @@ export function ProjectDialog({ open, onClose, project }: ProjectDialogProps) {
           <div className="space-y-4">
             {project && project.images && project.images.length > 0 && (
               <div className="space-y-2">
-                <Label>الصور الحالية</Label>
+                <Label>الصور الحالية ( سيتم حذفها عند رفع صور جديدة )</Label>
                 <div className="grid grid-cols-4 gap-4">
                   {project.images.map((img, index) => (
                     <div

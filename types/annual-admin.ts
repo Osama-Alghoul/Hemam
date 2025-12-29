@@ -1,9 +1,15 @@
 export interface AnnualProgramAdmin {
+  // Api response as { data {AnnualProgramAdmin}}
   id: number;
-  title: string;
-  description: string;
+  title: {
+    ar: string;
+    en: string;
+  };
+  description: {
+    ar: string;
+    en: string;
+  };
   image: string;
-  is_open?: boolean;
   isOpen?: boolean;
   applicationDeadline?: string;
   duration?: string;
@@ -16,4 +22,13 @@ interface history {
   year: number | string;
   image: string;
   achievements: string[];
+}
+
+export interface AnnualProgramAdminAll {
+  // Api response as { data [AnnualProgramAdminAll]}
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  is_open: boolean;
 }

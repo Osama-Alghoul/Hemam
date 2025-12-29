@@ -35,10 +35,13 @@ import {
 } from "@/components/ui/alert-dialog";
 import { AnnualProgramDialog } from "@/components/admin/annual-program-dialog";
 import { Badge } from "@/components/ui/badge";
-import { AnnualProgramAdmin } from "@/types/annual-admin";
+import {
+  AnnualProgramAdmin,
+  AnnualProgramAdminAll,
+} from "@/types/annual-admin";
 
 export default function AnnualProgramsPage() {
-  const [programs, setPrograms] = useState<AnnualProgramAdmin[]>([]);
+  const [programs, setPrograms] = useState<AnnualProgramAdminAll[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);

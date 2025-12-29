@@ -45,7 +45,7 @@ export interface CampAdmin {
   duration: number; // Duration in days (e.g., 7)
   capacity: number;
   is_open: boolean;
-  status: "upcoming" | "completed" | "in-progress" | string; // Use a union type or just string
+  status: string; // Use a union type or just string
   order: number;
   locations: CampLocation[];
   learnings: CampLearning[];

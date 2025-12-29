@@ -28,7 +28,10 @@ import {
   getAnnualProgram,
   updateAnnualProgram,
 } from "@/lib/admin-api";
-import { AnnualProgramAdmin } from "@/types/annual-admin";
+import {
+  AnnualProgramAdmin,
+  AnnualProgramAdminAll,
+} from "@/types/annual-admin";
 import toast from "react-hot-toast";
 
 const annualProgramSchema = z.object({
@@ -75,18 +78,19 @@ export function AnnualProgramDialog({
     setValue,
     watch,
     control,
+    getValues,
     formState: { errors, isSubmitting },
   } = useForm<AnnualProgramFormValues>({
     resolver: zodResolver(annualProgramSchema),
     defaultValues: {
-      title_ar: program?.title || "",
-      description_ar: program?.description || "",
-      is_open: program?.isOpen ?? true,
-      application_deadline: program?.applicationDeadline || "",
-      duration: program?.duration || "",
-      capacity: program?.capacity || "",
-      order: program?.order || 0,
-      history: program?.history || [],
+      title_ar: "",
+      description_ar: "",
+      is_open: true,
+      application_deadline: "",
+      duration: "",
+      capacity: "",
+      order: 0,
+      history: [],
     },
   });
 
@@ -103,8 +107,8 @@ export function AnnualProgramDialog({
   useEffect(() => {
     if (program) {
       reset({
-        title_ar: program.title || "",
-        description_ar: program.description || "",
+        title_ar: program.title.ar || "",
+        description_ar: program.description.ar || "",
         is_open: program.isOpen ?? true,
         application_deadline: program.applicationDeadline
           ? program.applicationDeadline.split("T")[0]
@@ -122,7 +126,16 @@ export function AnnualProgramDialog({
       });
       setImagePreview(program.image || "");
     } else {
-      reset();
+      reset({
+        title_ar: "",
+        description_ar: "",
+        is_open: true,
+        application_deadline: "",
+        duration: "",
+        capacity: "",
+        order: 0,
+        history: [],
+      });
       setImagePreview("");
     }
     setImageFile(null);
@@ -142,13 +155,15 @@ export function AnnualProgramDialog({
   };
 
   const handleHistoryImageChange = (index: number, file: File) => {
-    update(index, { ...historyFields[index], imageFile: file });
+    const currentValues = getValues(`history.${index}`);
+    update(index, { ...currentValues, imageFile: file });
   };
 
   const addAchievement = (index: number) => {
-    const achievements = historyFields[index].achievements || [];
+    const currentValues = getValues(`history.${index}`);
+    const achievements = currentValues.achievements || [];
     update(index, {
-      ...historyFields[index],
+      ...currentValues,
       achievements: [...achievements, ""],
     });
   };
@@ -158,15 +173,17 @@ export function AnnualProgramDialog({
     achIndex: number,
     value: string
   ) => {
-    const achievements = historyFields[index].achievements || [];
+    const currentValues = getValues(`history.${index}`);
+    const achievements = currentValues.achievements || [];
     achievements[achIndex] = value;
-    update(index, { ...historyFields[index], achievements });
+    update(index, { ...currentValues, achievements });
   };
 
   const removeAchievement = (index: number, achIndex: number) => {
-    const achievements = historyFields[index].achievements || [];
+    const currentValues = getValues(`history.${index}`);
+    const achievements = currentValues.achievements || [];
     achievements.splice(achIndex, 1);
-    update(index, { ...historyFields[index], achievements });
+    update(index, { ...currentValues, achievements });
   };
 
   const onSubmit = async (values: AnnualProgramFormValues) => {
@@ -380,7 +397,18 @@ export function AnnualProgramDialog({
                       const file = e.target.files?.[0];
                       if (file) handleHistoryImageChange(index, file);
                     }}
+                    ref={fileInputRef}
+                    className="hidden"
                   />
+                  <div
+                    className="flex items-center gap-2 cursor-pointer"
+                    onClick={() => fileInputRef.current?.click()}
+                  >
+                    <Upload className="h-6 w-6 mb-2 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">
+                      اضغط لرفع صورة
+                    </span>
+                  </div>
                 </div>
 
                 {/* الإنجازات */}

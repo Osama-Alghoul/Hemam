@@ -26,11 +26,12 @@ import { createCamp, updateCamp, getCamp } from "@/lib/admin-api";
 import { Switch } from "@/components/ui/switch";
 import { X, Upload, Plus, AlertCircle } from "lucide-react";
 import toast from "react-hot-toast";
+import { CampAdmin } from "@/types/camps-admin";
 
 interface CampDialogProps {
   open: boolean;
   onClose: (refresh?: boolean) => void;
-  camp?: any;
+  camp?: CampAdmin;
 }
 
 export function CampDialog({ open, onClose, camp }: CampDialogProps) {
@@ -48,6 +49,9 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
   const [mainImage, setMainImage] = useState<File | null>(null);
   const [mainImagePreview, setMainImagePreview] = useState<string>("");
   const [galleryImages, setGalleryImages] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<
+    Array<{ id: number; url: string; order: number }>
+  >([]);
   const [locations, setLocations] = useState<Array<{ name_ar: string }>>([
     { name_ar: "" },
   ]);
@@ -102,6 +106,8 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                 }))
               : [{ title_ar: "", description_ar: "" }]
           );
+          // Load existing gallery images
+          setExistingImages(data.images || []);
         } catch (error) {
           console.error("Error fetching camp details:", error);
           toast.error("فشل في جلب تفاصيل المخيم");
@@ -128,6 +134,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
       setMainImagePreview("");
       setMainImage(null);
       setGalleryImages([]);
+      setExistingImages([]);
       setLocations([{ name_ar: "" }]);
       setLearnings([{ title_ar: "" }]);
       setActivities([{ title_ar: "", description_ar: "" }]);
@@ -157,6 +164,10 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
     if (e.target.files) {
       setGalleryImages(Array.from(e.target.files));
     }
+  };
+
+  const removeExistingImage = (id: number) => {
+    setExistingImages(existingImages.filter((img) => img.id !== id));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -228,11 +239,18 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
         }
       });
 
-      // Gallery images
+      // Gallery images - send new images
       galleryImages.forEach((file, index) => {
         // Correctly append images so Laravel sees them as an array of files
         data.append(`images[${index}]`, file);
       });
+
+      // Send existing image IDs to keep (when editing)
+      if (camp && existingImages.length > 0) {
+        existingImages.forEach((img, index) => {
+          data.append(`existing_images[${index}]`, img.id.toString());
+        });
+      }
 
       let response;
       if (camp) {
@@ -608,8 +626,33 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
               </div>
 
               {/* Gallery Images */}
-              <div className="space-y-2">
+              <div className="space-y-4">
                 <Label htmlFor="gallery">صور المعرض</Label>
+
+                {/* Existing Images */}
+                {existingImages.length > 0 && (
+                  <div className="space-y-2">
+                    <Label className="text-sm text-muted-foreground">
+                      الصور الحالية (سيتم استبدالها بالصور الجديدة)
+                    </Label>
+                    <div className="grid grid-cols-4 gap-4">
+                      {existingImages.map((img) => (
+                        <div
+                          key={img.id}
+                          className="relative group aspect-square rounded-lg overflow-hidden border"
+                        >
+                          <img
+                            src={img.url}
+                            alt="Gallery"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* New Images Upload */}
                 <div className="flex items-center gap-2">
                   <Input
                     id="gallery"
