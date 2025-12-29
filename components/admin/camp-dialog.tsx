@@ -300,7 +300,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                 <Label>الصورة الرئيسية</Label>
                 <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
                   {mainImagePreview ? (
-                    <div className="relative w-full max-w-sm aspect-video">
+                    <div className="relative w-full max-w-sm aspect-3/2 overflow-hidden">
                       <img
                         src={mainImagePreview}
                         alt="Preview"
@@ -318,7 +318,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                     </div>
                   ) : (
                     <div
-                      className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
+                      className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors overflow-hidden"
                       onClick={() => mainImageRef.current?.click()}
                     >
                       <Upload className="h-8 w-8 text-muted-foreground mb-2" />
