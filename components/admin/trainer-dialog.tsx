@@ -130,9 +130,9 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
             <Label>صورة المدرب</Label>
-            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
+            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg aspect-square overflow-hidden">
               {imagePreview ? (
-                <div className="relative w-full max-w-sm aspect-square">
+                <div className="relative w-full aspect-square overflow-hidden">
                   <img
                     src={imagePreview}
                     alt="Preview"
@@ -150,7 +150,7 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
                 </div>
               ) : (
                 <div
-                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
+                  className="flex flex-col items-center justify-center w-full h-full cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md transition-colors"
                   onClick={() =>
                     document.getElementById("trainer-image")?.click()
                   }
@@ -222,6 +222,7 @@ export function TrainerDialog({ open, onClose, trainer }: TrainerDialogProps) {
               onCheckedChange={(checked) =>
                 setFormData({ ...formData, is_active: checked })
               }
+              style={{ direction: "ltr" }}
             />
             <Label htmlFor="is_active">نشط</Label>
           </div>
