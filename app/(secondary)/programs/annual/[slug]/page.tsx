@@ -117,9 +117,7 @@ export default async function ProgramPage({
                     {/* Content Card */}
 
                     <AnnualCard
-                      image={
-                        Array.isArray(entry.image) ? entry.image : [entry.image]
-                      }
+                      images={entry.images}
                       achievements={entry.achievements}
                     />
                   </div>

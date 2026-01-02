@@ -12,14 +12,14 @@ import { Award, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getLocalizedContent } from "@/lib/utils";
 
 interface ImageCardProps {
-  image: string[];
+  images: { id: number; image: string }[];
   className?: string;
   campDate?: Date;
   achievements: any[];
 }
 
 export default function AnnualCard({
-  image,
+  images = [],
   className,
   campDate,
   achievements,
@@ -32,14 +32,14 @@ export default function AnnualCard({
     day: "numeric",
   });
 
-  const hasMultipleImages = image.length > 1;
+  const hasMultipleImages = images.length > 1;
 
   const handlePreviousImage = () => {
-    setCurrentImageIndex((prev) => (prev === 0 ? image.length - 1 : prev - 1));
+    setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
   };
 
   const handleNextImage = () => {
-    setCurrentImageIndex((prev) => (prev === image.length - 1 ? 0 : prev + 1));
+    setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
   const handleThumbnailClick = (index: number) => {
@@ -59,14 +59,30 @@ export default function AnnualCard({
             className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
             onClick={() => setIsModalOpen(true)}
           >
-            <Image
-              src={image[0] || "/placeholder.svg"}
-              alt={"شهادة الانجازات"}
-              fill
-              className="object-cover transition-transform hover:scale-105"
-            />
+            {images.length > 0 ? (
+              <Image
+                src={images[0].image || "/placeholder.svg"}
+                alt={"شهادة الانجازات"}
+                fill
+                className="object-cover transition-transform hover:scale-105"
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center bg-muted">
+                <Image
+                  src="/placeholder.svg"
+                  alt="placeholder"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            )}
+            {hasMultipleImages && (
+              <div className="absolute bottom-2 right-2 bg-black/60 text-white px-2 py-1 rounded text-xs font-medium backdrop-blur-sm">
+                +{images.length - 1} صور إضافية
+              </div>
+            )}
           </div>
-          <div className="px-6 md:px-8">
+          <div className="px-6 md:px-8 py-6">
             <div className="flex items-center gap-2 mb-4">
               <Award className="h-5 w-5 text-primary" />
               <h3 className="text-xl font-semibold">الانجازات</h3>
@@ -102,12 +118,14 @@ export default function AnnualCard({
             </Button>
 
             <div className="relative aspect-video bg-muted">
-              <Image
-                src={image[currentImageIndex] || "/placeholder.svg"}
-                alt={`Annual Image ${currentImageIndex + 1}`}
-                fill
-                className="object-contain"
-              />
+              {images.length > 0 && (
+                <Image
+                  src={images[currentImageIndex].image || "/placeholder.svg"}
+                  alt={`Annual Image ${currentImageIndex + 1}`}
+                  fill
+                  className="object-contain"
+                />
+              )}
 
               {hasMultipleImages && (
                 <>
@@ -132,7 +150,7 @@ export default function AnnualCard({
                   </Button>
 
                   <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-background/80 px-3 py-1 text-sm backdrop-blur-sm">
-                    {currentImageIndex + 1} / {image.length}
+                    {currentImageIndex + 1} / {images.length}
                   </div>
                 </>
               )}
@@ -140,7 +158,7 @@ export default function AnnualCard({
 
             {hasMultipleImages && (
               <div className="flex gap-2 p-4 w-fit flex-wrap justify-start mx-auto">
-                {image.map((image, index) => (
+                {images.map((img, index) => (
                   <button
                     key={index}
                     onClick={() => handleThumbnailClick(index)}
@@ -152,7 +170,7 @@ export default function AnnualCard({
                     )}
                   >
                     <Image
-                      src={image || "/placeholder.svg"}
+                      src={img.image || "/placeholder.svg"}
                       alt={`thumbnail ${index + 1}`}
                       fill
                       className="object-cover"

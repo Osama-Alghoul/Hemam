@@ -26,9 +26,9 @@ export default async function ProjectsPage() {
       <section className="min-h-screen bg-background p-8">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projectsData.data.map((project) => (
+            {projectsData.data.map((project, index) => (
               <ImageCardWithModal
-                key={project.title}
+                key={index}
                 {...project}
                 href={`/programs/projects/${project.id}`}
                 ShowModal={false}

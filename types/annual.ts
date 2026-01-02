@@ -25,9 +25,13 @@ export interface AnnualProgramsID {
     duration: string;
     capacity: string;
     history: {
+      id: number;
       year: number;
-      image: string;
       achievements: string[];
+      images: {
+        id: number;
+        image: string;
+      }[];
     }[];
   };
 }
