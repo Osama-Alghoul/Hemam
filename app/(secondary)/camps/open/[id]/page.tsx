@@ -47,21 +47,6 @@ export default async function CampDetailPage({
           { label: `${camp.data.title}`, path: `/camps/${id}` },
         ]}
       />
-      {/* Hero Image */}
-      <section className="py-0">
-        <div className="container mx-auto px-4">
-          <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden">
-            <Image
-              src={camp.data.main_image}
-              alt={camp.data.title}
-              className="w-full h-full object-cover"
-              width={400}
-              height={300}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* Camp Details Tabs */}
       <section className="py-12">
         <div className="container mx-auto px-4">
@@ -72,6 +57,15 @@ export default async function CampDetailPage({
             <Button className="bg-primary text-white hover:bg-primary/90">
               سجل الان
             </Button>
+            <div className="aspect-21/9 bg-linear-to-br from-accent/20 to-primary/20 rounded-3xl overflow-hidden mt-5">
+              <Image
+                src={camp.data.main_image}
+                alt={camp.data.title}
+                className="w-full h-full object-cover"
+                width={400}
+                height={300}
+              />
+            </div>
             <Tabs defaultValue="details" className="w-full mt-5">
               <TabsList className="w-full justify-start mb-8 bg-muted rounded-full p-2">
                 <TabsTrigger value="details" className="rounded-full px-6 py-3">

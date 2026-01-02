@@ -162,7 +162,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     if (e.target.files) {
-      setGalleryImages(Array.from(e.target.files));
+      setGalleryImages((prev) => [...prev, ...Array.from(e.target.files!)]);
     }
   };
 
@@ -207,7 +207,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
       data.append("status", formData.status);
 
       if (camp) {
-        data.append("_method", "PATCH");
+        data.append("_method", "PUT");
       }
 
       if (mainImage) {
@@ -633,7 +633,7 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                 {existingImages.length > 0 && (
                   <div className="space-y-2">
                     <Label className="text-sm text-muted-foreground">
-                      الصور الحالية (سيتم استبدالها بالصور الجديدة)
+                      الصور الحالية
                     </Label>
                     <div className="grid grid-cols-4 gap-4">
                       {existingImages.map((img) => (
@@ -646,6 +646,13 @@ export function CampDialog({ open, onClose, camp }: CampDialogProps) {
                             alt="Gallery"
                             className="w-full h-full object-cover"
                           />
+                          <button
+                            type="button"
+                            onClick={() => removeExistingImage(img.id)}
+                            className="absolute top-1 right-1 bg-destructive text-destructive-foreground rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity"
+                          >
+                            <X className="w-3 h-3" />
+                          </button>
                         </div>
                       ))}
                     </div>

@@ -45,10 +45,18 @@ const annualProgramSchema = z.object({
   history: z
     .array(
       z.object({
+        id: z.number().optional(),
         year: z.string().optional(),
         achievements: z.string().array().optional(),
-        imageFile: z.any().optional(), // ملف الصورة مؤقت
-        image_url: z.string().optional(), // رابط الصورة الموجودة مسبقاً
+        imageFiles: z.array(z.any()).optional(), // ملفات الصور الجديدة
+        existingImages: z
+          .array(
+            z.object({
+              id: z.number(),
+              image: z.string(),
+            })
+          )
+          .optional(), // الصور الموجودة مسبقاً
       })
     )
     .optional(),
@@ -106,9 +114,10 @@ export function AnnualProgramDialog({
 
   useEffect(() => {
     if (program) {
+      console.log("Editing program:", program);
       reset({
-        title_ar: program.title.ar || "",
-        description_ar: program.description.ar || "",
+        title_ar: program.title?.ar || "",
+        description_ar: program.description?.ar || "",
         is_open: program.isOpen ?? true,
         application_deadline: program.applicationDeadline
           ? program.applicationDeadline.split("T")[0]
@@ -118,10 +127,11 @@ export function AnnualProgramDialog({
         order: program.order || 0,
         history:
           program.history?.map((h) => ({
+            id: h.id,
             year: h.year ? String(h.year) : "",
             achievements: h.achievements || [],
-            imageFile: null,
-            image_url: h.image || "", // حفظ الرابط القديم
+            imageFiles: [],
+            existingImages: h.images || [],
           })) || [],
       });
       setImagePreview(program.image || "");
@@ -154,9 +164,29 @@ export function AnnualProgramDialog({
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  const handleHistoryImageChange = (index: number, file: File) => {
+  const handleHistoryImagesChange = (index: number, files: FileList) => {
     const currentValues = getValues(`history.${index}`);
-    update(index, { ...currentValues, imageFile: file });
+    const currentFiles = currentValues.imageFiles || [];
+    update(index, {
+      ...currentValues,
+      imageFiles: [...currentFiles, ...Array.from(files)],
+    });
+  };
+
+  const removeHistoryFile = (index: number, fileIndex: number) => {
+    const currentValues = getValues(`history.${index}`);
+    const currentFiles = currentValues.imageFiles || [];
+    const newFiles = [...currentFiles];
+    newFiles.splice(fileIndex, 1);
+    update(index, { ...currentValues, imageFiles: newFiles });
+  };
+
+  const removeHistoryExistingImage = (index: number, imgIndex: number) => {
+    const currentValues = getValues(`history.${index}`);
+    const existingImages = currentValues.existingImages || [];
+    const newExisting = [...existingImages];
+    newExisting.splice(imgIndex, 1);
+    update(index, { ...currentValues, existingImages: newExisting });
   };
 
   const addAchievement = (index: number) => {
@@ -201,14 +231,25 @@ export function AnnualProgramDialog({
     // ارسال الـ history
     if (values.history) {
       values.history.forEach((h, i) => {
+        if (h.id) {
+          data.append(`history[${i}][id]`, h.id.toString());
+        }
         data.append(`history[${i}][year]`, h.year || "");
         h.achievements?.forEach((a, j) => {
           data.append(`history[${i}][achievements][${j}]`, a);
         });
-        if (h.imageFile) {
-          data.append(`history[${i}][image]`, h.imageFile);
-        } else if (h.image_url) {
-          data.append(`history[${i}][image_url]`, h.image_url);
+        if (h.imageFiles && h.imageFiles.length > 0) {
+          h.imageFiles.forEach((file: File, j: number) => {
+            data.append(`history[${i}][images][${j}]`, file);
+          });
+        }
+        if (h.existingImages && h.existingImages.length > 0) {
+          h.existingImages.forEach((img: any, j: number) => {
+            data.append(
+              `history[${i}][existing_images][${j}]`,
+              img.id.toString()
+            );
+          });
         }
       });
     }
@@ -291,6 +332,7 @@ export function AnnualProgramDialog({
                 accept="image/*"
                 className="hidden"
                 onChange={handleImageChange}
+                required
               />
             </div>
           </div>
@@ -373,83 +415,82 @@ export function AnnualProgramDialog({
                   {...register(`history.${index}.year`)}
                 />
 
-                {/* صورة التاريخ */}
-                <div className="space-y-2">
-                  <Label className="text-sm">صورة السنة</Label>
+                {/* صور التاريخ بالتصميم الجديد (متعددة) */}
+                <div className="space-y-4">
+                  <Label className="text-sm">صور السنة</Label>
 
-                  {/* عرض الصورة الموجودة */}
-                  {field.image_url && !field.imageFile && (
-                    <div className="relative inline-block">
-                      <img
-                        src={field.image_url}
-                        alt="History"
-                        className="w-32 h-24 object-cover rounded-md border"
-                      />
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        className="absolute -top-2 -right-2 h-6 w-6"
-                        onClick={() => {
-                          const currentValues = getValues(`history.${index}`);
-                          update(index, { ...currentValues, image_url: "" });
-                        }}
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                    {/* عرض الصور الموجودة */}
+                    {field.existingImages?.map((img, imgIndex) => (
+                      <div
+                        key={`existing-${imgIndex}`}
+                        className="relative aspect-square"
                       >
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  )}
+                        <img
+                          src={img.image}
+                          alt="History"
+                          className="w-full h-full object-cover rounded-md border"
+                        />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full"
+                          onClick={() =>
+                            removeHistoryExistingImage(index, imgIndex)
+                          }
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
 
-                  {/* عرض الصورة الجديدة */}
-                  {field.imageFile && (
-                    <div className="relative inline-block">
-                      <img
-                        src={URL.createObjectURL(field.imageFile)}
-                        alt="New History"
-                        className="w-32 h-24 object-cover rounded-md border"
-                      />
-                      <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        className="absolute -top-2 -right-2 h-6 w-6"
-                        onClick={() => {
-                          const currentValues = getValues(`history.${index}`);
-                          update(index, { ...currentValues, imageFile: null });
-                        }}
+                    {/* عرض الصور الجديدة */}
+                    {field.imageFiles?.map((file: File, fileIndex: number) => (
+                      <div
+                        key={`new-${fileIndex}`}
+                        className="relative aspect-square"
                       >
-                        <X className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  )}
+                        <img
+                          src={URL.createObjectURL(file)}
+                          alt="New History"
+                          className="w-full h-full object-cover rounded-md border"
+                        />
+                        <Button
+                          type="button"
+                          variant="destructive"
+                          size="icon"
+                          className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full"
+                          onClick={() => removeHistoryFile(index, fileIndex)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      </div>
+                    ))}
 
-                  {/* زر رفع صورة */}
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleHistoryImageChange(index, file);
-                      }}
-                      className="hidden"
-                      id={`history-image-${index}`}
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
+                    {/* زر إضافة صور */}
+                    <div
+                      className="aspect-square flex flex-col items-center justify-center border-2 border-dashed rounded-md cursor-pointer hover:bg-muted/50 text-muted-foreground"
+                      onClick={() =>
                         document
-                          .getElementById(`history-image-${index}`)
-                          ?.click();
-                      }}
+                          .getElementById(`history-images-${index}`)
+                          ?.click()
+                      }
                     >
-                      <Upload className="h-4 w-4 mr-2" />
-                      {field.imageFile || field.image_url
-                        ? "تغيير الصورة"
-                        : "رفع صورة"}
-                    </Button>
+                      <Plus className="h-6 w-6" />
+                      <span className="text-[10px] mt-1">إضافة صور</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        onChange={(e) => {
+                          if (e.target.files)
+                            handleHistoryImagesChange(index, e.target.files);
+                        }}
+                        className="hidden"
+                        id={`history-images-${index}`}
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -489,7 +530,12 @@ export function AnnualProgramDialog({
               type="button"
               size="sm"
               onClick={() =>
-                append({ year: "", achievements: [], imageFile: null })
+                append({
+                  year: "",
+                  achievements: [],
+                  imageFiles: [],
+                  existingImages: [],
+                })
               }
             >
               <Plus className="h-4 w-4 mr-1" /> إضافة سنة جديدة

@@ -19,8 +19,9 @@ export interface AnnualProgramAdmin {
 }
 
 interface history {
+  id: number;
   year: number | string;
-  image: string;
+  images: { id: number; image: string }[];
   achievements: string[];
 }
 
