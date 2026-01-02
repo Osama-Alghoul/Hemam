@@ -332,7 +332,6 @@ export function AnnualProgramDialog({
                 accept="image/*"
                 className="hidden"
                 onChange={handleImageChange}
-                required
               />
             </div>
           </div>
