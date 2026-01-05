@@ -4,6 +4,7 @@ import { Calendar, Users, Clock } from "lucide-react";
 import AnnualCard from "./AnnualCard";
 import { AnnualProgramsID } from "@/types/annual";
 import { getLocalizedContent } from "@/lib/utils";
+import History from "./History";
 
 export default async function ProgramPage({
   params,
@@ -99,30 +100,7 @@ export default async function ProgramPage({
               {/* Vertical line */}
               <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2 hidden md:block" />
 
-              <div className="space-y-16">
-                {program.data.history.map((entry, index) => (
-                  <div
-                    key={entry.year}
-                    className={`relative flex flex-col md:flex-row gap-8 ${
-                      index % 2 === 0 ? "md:flex-row-reverse" : ""
-                    }`}
-                  >
-                    {/* Year Badge */}
-                    <div className="shrink-0 md:absolute md:left-1/2 md:-translate-x-1/2 z-10">
-                      <div className="flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-foreground font-bold text-lg shadow-lg">
-                        {entry.year}
-                      </div>
-                    </div>
-
-                    {/* Content Card */}
-
-                    <AnnualCard
-                      images={entry.images}
-                      achievements={entry.achievements}
-                    />
-                  </div>
-                ))}
-              </div>
+              <History history={program.data.history} />
             </div>
           </div>
         </div>
