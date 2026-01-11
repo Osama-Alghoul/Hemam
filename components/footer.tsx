@@ -45,14 +45,6 @@ export async function Footer() {
               </li>
               <li>
                 <Link
-                  href="/camps"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  المخيمات
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/join"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >

@@ -32,6 +32,7 @@ interface ImageCardProps {
   linkto?: string;
   href?: string;
   showHeader?: boolean;
+  rounded?: boolean;
 }
 
 export function ImageCardWithModal({
@@ -49,6 +50,7 @@ export function ImageCardWithModal({
   linkto,
   href,
   showHeader = true,
+  rounded = false,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -80,7 +82,13 @@ export function ImageCardWithModal({
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
       >
-        <Card className={cn("overflow-hidden pt-0 h-full", className)}>
+        <Card
+          className={cn(
+            "overflow-hidden pt-0 h-full",
+            rounded ? "rounded-full" : "",
+            className
+          )}
+        >
           {href ? (
             <Link
               href={href}
@@ -90,7 +98,7 @@ export function ImageCardWithModal({
                 src={images[0] || image}
                 alt={title}
                 fill
-                className="object-cover transition-transform hover:scale-105"
+                className={"object-cover transition-transform hover:scale-105"}
               />
             </Link>
           ) : (
@@ -102,7 +110,7 @@ export function ImageCardWithModal({
                 src={images[0] || image}
                 alt={title}
                 fill
-                className="object-cover transition-transform hover:scale-105"
+                className={"object-cover transition-transform hover:scale-105"}
               />
             </div>
           )}

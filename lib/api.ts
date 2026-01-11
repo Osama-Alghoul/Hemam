@@ -1,3 +1,5 @@
+import { Settings } from "@/types/settings";
+
 const API_BASE = process.env.NEXT_PUBLIC_API;
 
 export async function submitTrainerApplication(data: any) {
@@ -24,13 +26,32 @@ export async function searchGlobal(query: string) {
   return response.json();
 }
 
-export async function getSettings() {
-  const response = await fetch(`${API_BASE}/api/v1/settings`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+export async function getSettings(): Promise<Settings> {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/settings`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch settings: ${response.statusText}`);
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching settings:", error);
+    // Return fallback settings to prevent build/runtime crashes
+    return {
+      site_name: "مركز همم",
+      about_us: "منظمة همم لتطوير الشباب والبرامج التعليمية والمخيمات",
+      contact_email: "info@hemam.ps",
+      contact_phone: "+970",
+      facebook_url: "#",
+      instagram_url: "#",
+    };
+  }
 }

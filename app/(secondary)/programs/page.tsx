@@ -1,85 +1,63 @@
+import Breadcrumb from "@/components/ui/breadcrumb";
 import { Card, CardContent } from "@/components/ui/card";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import HeroBanner from "@/components/ui/heroBanner";
-import Breadcrumbs from "@/components/ui/breadcrumb";
+import { type AnnualProgramsProps } from "@/types/annual";
+import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { getLocalizedContent } from "@/lib/utils";
 
-export default function ProgramsPage() {
-  const programs = [
-    {
-      title: "البرامج السنوية",
-      description: "برامج متنوعة على مدار العام لتطوير مهارات الشباب",
-      items: ["روافد المجد", "نماء", "أكاديمية صفوة", "مسابقة قبس"],
-      image: "/projects/YearlyProgrames.jpg",
-      href: "/programs/annual",
+export default async function AnuualProgramsPage() {
+  const NEXT_URL = process.env.NEXT_PUBLIC_API;
+  const data = await fetch(`${NEXT_URL}/api/guest/activites/annual`, {
+    headers: {
+      "Content-Type": "application/json",
     },
-    {
-      title: "المشاريع",
-      description: "مشاريع نوعية تستهدف شرائح مختلفة من المجتمع",
-      items: ["مشاريع تعليمية", "مشاريع تطويرية", "مشاريع مجتمعية"],
-      image: "/projects/OurProjects.jpeg",
-      href: "/programs/projects",
-    },
-    {
-      title: "المخيمات",
-      description: "مخيمات تدريبية وترفيهية للشباب",
-      items: ["مخيمات صيفية", "مخيمات شتوية", "مخيمات تخصصية"],
-      image: "/images/himam-logo.png",
-      href: "/camps",
-    },
-  ];
-
+    cache: "no-store",
+  });
+  const programs: AnnualProgramsProps = await data.json();
   return (
     <>
       <HeroBanner
-        title="برامجنا"
-        subtitle="برامج متنوعة ومتكاملة لبناء وتطوير الشباب"
+        title="برامجنا السنوية"
+        subtitle="برامج متنوعة على مدار العام لتطوير مهارات الشباب"
       />
-      <Breadcrumbs
+      <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "الأنشطة", path: "/programs" },
+          { label: "برامجنا السنوية", path: "/programs/anuual" },
         ]}
       />
-
-      {/* Programs Grid */}
-      <section className="py-20">
+      <section>
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {programs.map((program, index) => (
-              <Link key={index} href={program.href}>
-                <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group pt-0">
-                  <div className="aspect-4/3 bg-linear-to-br from-accent/20 to-primary/20 overflow-hidden">
-                    <Image
-                      src={program.image || "/placeholder.svg"}
-                      alt={program.title}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                      width={500}
-                      height={500}
-                    />
-                  </div>
-                  <CardContent className="p-8">
-                    <h2 className="md:text-2xl text-xl font-bold mb-3">
-                      {program.title}
-                    </h2>
-                    <p className="text-muted-foreground mb-4 leading-relaxed">
-                      {program.description}
-                    </p>
-                    <ul className="space-y-2 mb-6">
-                      {program.items.map((item, idx) => (
-                        <li
-                          key={idx}
-                          className="text-sm text-muted-foreground flex items-center gap-2"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
-                      <span>عرض التفاصيل</span>
-                      <ArrowLeft className="h-4 w-4" />
+          <div className="grid grid-cols-1 gap-8">
+            {programs.data.map((program, index) => (
+              <Link key={index} href={`/programs/annual/${program.id}`}>
+                <Card className="h-full hover:shadow-xl transition-shadow rounded-3xl overflow-hidden group p-0">
+                  <CardContent className="flex flex-col md:flex-row items-center flex-wrap px-0 gap-8">
+                    <div className="w-full md:w-48">
+                      <Image
+                        src={program.image || "/placeholder.svg"}
+                        alt={getLocalizedContent(program.title)}
+                        className="object-fill w-full group-hover:scale-110 transition-transform duration-300 rounded-sm"
+                        width={200}
+                        height={200}
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between flex-1 p-4 md:p-0">
+                      <div>
+                        <h2 className="text-2xl font-bold mb-3">
+                          {getLocalizedContent(program.title)}
+                        </h2>
+                        <p className="text-muted-foreground mb-4 leading-relaxed">
+                          {getLocalizedContent(program.description)}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 text-primary font-medium group-hover:gap-3 transition-all">
+                        <span>عرض التفاصيل</span>
+                        <ArrowLeft className="h-4 w-4" />
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

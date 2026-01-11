@@ -32,7 +32,7 @@ export default function Partners() {
                       alt="صورة مدرب"
                       fill
                       objectFit="cover"
-                      className="group-hover:scale-110 transition-transform duration-300"
+                      className="group-hover:scale-110 transition-transform duration-300 rounded-full"
                     />
                   </div>
                 </CarouselItem>

@@ -93,12 +93,12 @@ export default function SearchBar() {
           {results?.annual_programs && results.annual_programs.length > 0 && (
             <div className="p-2">
               <h3 className="text-xs font-semibold text-gray-500 mb-2 px-2">
-                البرامج السنوية
+                البرامج
               </h3>
               {results.annual_programs.map((program) => (
                 <Link
                   key={program.id}
-                  href={`/programs/annual/${program.id}`}
+                  href={`/programs/${program.id}`}
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
@@ -116,29 +116,11 @@ export default function SearchBar() {
               {results.projects.map((project) => (
                 <Link
                   key={project.id}
-                  href={`/programs/projects/${project.id}`}
+                  href={`/projects/${project.id}`}
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
                   {getLocalizedContent(project.title)}
-                </Link>
-              ))}
-            </div>
-          )}
-
-          {results?.camps && results.camps.length > 0 && (
-            <div className="p-2 border-t border-gray-100">
-              <h3 className="text-xs font-semibold text-gray-500 mb-2 px-2">
-                المخيمات
-              </h3>
-              {results.camps.map((camp) => (
-                <Link
-                  key={camp.id}
-                  href={`/camps/open/${camp.id}`}
-                  className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
-                  onClick={() => setShowResults(false)}
-                >
-                  {getLocalizedContent(camp.title)}
                 </Link>
               ))}
             </div>

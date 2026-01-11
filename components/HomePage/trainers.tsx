@@ -40,6 +40,7 @@ export default async function Trainers() {
                     description={trainer.bio}
                     showHeader={false}
                     className="p-0"
+                    rounded
                   />
                 </CarouselItem>
               ))}
