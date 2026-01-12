@@ -12,7 +12,6 @@ Compiled source
 *.a
 *.lib
 .next
-TODO
 .env
 
 Packages
