@@ -5,7 +5,7 @@ import ProgramsList from "@/components/ProgramsList";
 
 export default async function AnuualProgramsPage() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  const data = await fetch(`${NEXT_URL}/api/guest/activites/annual`, {
+  const data = await fetch(`${NEXT_URL}/api/guest/activites/programs`, {
     headers: {
       "Content-Type": "application/json",
     },

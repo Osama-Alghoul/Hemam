@@ -9,7 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-export async function Footer() {
+export default function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-20">
       <div className="container mx-auto px-4 py-12">

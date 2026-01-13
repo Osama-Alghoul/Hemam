@@ -5,22 +5,36 @@ import AnnualCard from "./AnnualCard";
 import { AnnualProgramsID } from "@/types/annual";
 import { getLocalizedContent } from "@/lib/utils";
 import History from "./History";
+import Link from "next/link";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 
 export default async function ProgramPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ id: string }>;
 }) {
-  const GetAnnualProgram = async (slug: string) => {
-    const NEXT_URL = process.env.NEXT_PUBLIC_API;
-    const response = await fetch(`${NEXT_URL}/api/v1/annual-programs/${slug}`, {
+  const GetAnnualProgram = async (id: string) => {
+    const BASE_URL = process.env.BASE_API_URL;
+    const response = await fetch(`${BASE_URL}/api/v1/activities/${id}`, {
       cache: "no-store",
     });
+    if (!response.ok) {
+      const text = await response.text();
+      console.error("Fetch failed:", text);
+      throw new Error(`Failed to fetch program: ${response.status}`);
+    }
     const data = await response.json();
     return data;
   };
-  const { slug } = await params;
-  const program: AnnualProgramsID = await GetAnnualProgram(slug);
+  const { id } = await params;
+  const program: AnnualProgramsID = await GetAnnualProgram(id);
 
   return (
     <div className="min-h-screen">
@@ -65,20 +79,69 @@ export default async function ProgramPage({
 
             {/* CTA Button */}
             <div className="pt-8">
-              <Button
-                size="lg"
-                disabled={!program.data.isOpen}
-                className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 disabled:opacity-50 disabled:cursor-not-allowed text-base px-8 h-12 font-semibold"
-              >
-                {program.data.isOpen ? "سجل الان" : "الانضمام مغلق"}
-              </Button>
-              {!program.data.isOpen && (
-                <p className="text-sm text-primary-foreground/70 mt-3">
-                  التسجيل مغلق حاليا
-                </p>
+              {program.data.isOpen ? (
+                <Link href={`/programs/${program.data.id}/apply`}>
+                  <Button
+                    size="lg"
+                    className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 text-base px-8 h-12 font-semibold"
+                  >
+                    سجل الان
+                  </Button>
+                </Link>
+              ) : (
+                <div className="space-y-3">
+                  <Button
+                    size="lg"
+                    disabled
+                    className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 disabled:opacity-50 disabled:cursor-not-allowed text-base px-8 h-12 font-semibold"
+                  >
+                    الانضمام مغلق
+                  </Button>
+                  <p className="text-sm text-primary-foreground/70">
+                    التسجيل مغلق حاليا
+                  </p>
+                </div>
               )}
             </div>
           </div>
+        </div>
+      </section>
+      <section className="py-12 bg-muted/30">
+        <div className="container mx-auto px-4">
+          <Carousel
+            opts={{
+              align: "start",
+              direction: "rtl",
+            }}
+            className="relative w-full max-w-full px-12"
+          >
+            <CarouselContent>
+              {Array.from({ length: 7 }).map((_, index) => (
+                <CarouselItem
+                  key={index}
+                  className="md:basis-1/4 lg:basis-1/5 basis-1/2 "
+                >
+                  <ImageCardWithModal
+                    title={""}
+                    images={[
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                      "/anuual/anuual11.jpg",
+                    ]}
+                    description={""}
+                    showHeader={false}
+                    className="p-0"
+                  />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2" />
+            <CarouselNext className="right-2" />
+          </Carousel>
         </div>
       </section>
 
@@ -114,13 +177,17 @@ export default async function ProgramPage({
               مستعد للانضمام للموسم التالي؟
             </h3>
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Button
-                size="lg"
-                disabled={!program.data.isOpen}
-                className="font-semibold"
-              >
-                {program.data.isOpen ? "سجل الان" : "Join Waitlist"}
-              </Button>
+              {program.data.isOpen ? (
+                <Link href={`/programs/${program.data.id}/apply`}>
+                  <Button size="lg" className="font-semibold">
+                    سجل الان
+                  </Button>
+                </Link>
+              ) : (
+                <Button size="lg" disabled className="font-semibold">
+                  الانضمام مغلق
+                </Button>
+              )}
             </div>
           </div>
         </div>

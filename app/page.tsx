@@ -8,7 +8,7 @@ import Contact from "@/components/HomePage/contact";
 import Donation from "@/components/HomePage/dontations";
 import Map from "@/components/HomePage/map";
 import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import Footer from "@/components/footer";
 import WhatsAppBtn from "@/components/WAbtn";
 
 export default function HomePage() {

@@ -3,7 +3,7 @@ const BASE_URL = process.env.BASE_API_URL;
 
 export async function GET(request: Request) {
   try {
-    const response = await fetch(`${BASE_URL}/api/v1/camps/open`, {
+    const response = await fetch(`${BASE_URL}/api/v1/activities`, {
       headers: {
         "Content-Type": "application/json",
       },

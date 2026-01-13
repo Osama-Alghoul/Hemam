@@ -11,7 +11,7 @@ export async function GET(
     return NextResponse.json({ error: "ID not provided" }, { status: 400 });
   }
 
-  const apiRes = await fetch(`${BASE_URL}/api/v1/annual-programs/${id}`);
+  const apiRes = await fetch(`${BASE_URL}/api/v1/activities/${id}`);
 
   if (!apiRes.ok) {
     return NextResponse.json(
