@@ -81,7 +81,7 @@ export default function AdminDashboardPage() {
 
   const resourceStats = [
     {
-      name: "البرامج السنوية",
+      name: "البرامج",
       value: stats?.annual_programs || 0,
       icon: Calendar,
       color: "text-blue-600",
@@ -91,12 +91,6 @@ export default function AdminDashboardPage() {
       value: stats?.projects || 0,
       icon: FolderKanban,
       color: "text-purple-600",
-    },
-    {
-      name: "المخيمات",
-      value: stats?.camps || 0,
-      icon: Tent,
-      color: "text-green-600",
     },
     {
       name: "المدربون",
@@ -162,7 +156,7 @@ export default function AdminDashboardPage() {
       {/* Resource Stats */}
       <div>
         <h2 className="text-lg font-semibold mb-4">المحتوى</h2>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {resourceStats.map((stat) => (
             <Card key={stat.name}>
               <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
@@ -237,7 +231,7 @@ export default function AdminDashboardPage() {
       </Link>
 
       {/* Recent Activity */}
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-2 mt-10">
         <Link href="/admin/contacts">
           <Card>
             <CardHeader>

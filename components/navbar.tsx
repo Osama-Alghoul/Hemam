@@ -15,6 +15,7 @@ export function Navbar() {
     { href: "/", label: "الرئيسية" },
     { href: "/programs", label: "الأنشطة" },
     { href: "/projects", label: "أرشيف المشاريع" },
+    { href: "/khawater", label: "نسيميات وخواطر" },
     { href: "/reviews", label: "التقييمات" },
     { href: "/join", label: "انضم لنا" },
     { href: "/donate", label: "التبرع" },
