@@ -10,6 +10,7 @@ import Map from "@/components/HomePage/map";
 import { Navbar } from "@/components/navbar";
 import Footer from "@/components/footer";
 import WhatsAppBtn from "@/components/WAbtn";
+import News from "@/components/HomePage/news";
 
 export default function HomePage() {
   return (
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <VideoIntro />
+      <News />
       <Goals />
       <Achievements />
       <Map />
