@@ -1,8 +1,5 @@
 "use client";
 
-// TODO: fix history year value
-// TODO: fix empty form when adding program
-
 import React, { useEffect, useRef, useState } from "react";
 import { Upload, X, Plus, Trash2 } from "lucide-react";
 import { useForm, useFieldArray } from "react-hook-form";
@@ -23,18 +20,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 
-import {
-  createAnnualProgram,
-  getAnnualProgram,
-  updateAnnualProgram,
-} from "@/lib/admin-api";
-import {
-  AnnualProgramAdmin,
-  AnnualProgramAdminAll,
-} from "@/types/annual-admin";
+import { createProgram, getProgram, updateProgram } from "@/lib/admin-api";
+import { ProgramAdmin, ProgramAdminAll } from "@/types/programs-admin";
 import toast from "react-hot-toast";
 
-const annualProgramSchema = z.object({
+const programSchema = z.object({
   title_ar: z.string().min(1, "العنوان مطلوب"),
   description_ar: z.string().optional(),
   is_open: z.boolean(),
@@ -62,19 +52,15 @@ const annualProgramSchema = z.object({
     .optional(),
 });
 
-type AnnualProgramFormValues = z.infer<typeof annualProgramSchema>;
+type ProgramFormValues = z.infer<typeof programSchema>;
 
-interface AnnualProgramDialogProps {
+interface ProgramDialogProps {
   open: boolean;
   onClose: (refresh?: boolean) => void;
-  program?: AnnualProgramAdmin | null;
+  program?: ProgramAdmin | null;
 }
 
-export function AnnualProgramDialog({
-  open,
-  onClose,
-  program,
-}: AnnualProgramDialogProps) {
+export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState("");
@@ -88,8 +74,8 @@ export function AnnualProgramDialog({
     control,
     getValues,
     formState: { errors, isSubmitting },
-  } = useForm<AnnualProgramFormValues>({
-    resolver: zodResolver(annualProgramSchema),
+  } = useForm<ProgramFormValues>({
+    resolver: zodResolver(programSchema),
     defaultValues: {
       title_ar: "",
       description_ar: "",
@@ -216,7 +202,7 @@ export function AnnualProgramDialog({
     update(index, { ...currentValues, achievements });
   };
 
-  const onSubmit = async (values: AnnualProgramFormValues) => {
+  const onSubmit = async (values: ProgramFormValues) => {
     const data = new FormData();
     data.append("title_ar", values.title_ar);
     data.append("description_ar", values.description_ar || "");
@@ -258,9 +244,9 @@ export function AnnualProgramDialog({
       let response;
       if (program) {
         data.append("_method", "PUT");
-        response = await updateAnnualProgram(program.id, data);
+        response = await updateProgram(program.id, data);
       } else {
-        response = await createAnnualProgram(data);
+        response = await createProgram(data);
       }
 
       if (response.errors) {

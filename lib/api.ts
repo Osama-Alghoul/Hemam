@@ -15,6 +15,19 @@ export async function submitTrainerApplication(data: any) {
   return response;
 }
 
+export async function submitDonation(data: any) {
+  const response = await fetch(`${API_BASE}/api/v1/donations`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  return response;
+}
+
 export async function searchGlobal(query: string) {
   const response = await fetch(`${API_BASE}/api/v1/search?q=${query}`, {
     method: "GET",
@@ -24,6 +37,48 @@ export async function searchGlobal(query: string) {
     },
   });
   return response.json();
+}
+
+export async function getReviews() {
+  const response = await fetch(`${API_BASE}/api/v1/reviews`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+export async function getActivityReviews(activityId: string | number) {
+  const response = await fetch(
+    `${API_BASE}/api/v1/activities/${activityId}/reviews`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    }
+  );
+  return response.json();
+}
+
+export async function submitReview(data: {
+  person_name: string;
+  activity_id: number | string;
+  rating: number;
+  comment?: string;
+}) {
+  const response = await fetch(`${API_BASE}/api/v1/reviews`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  return response;
 }
 
 export async function getSettings(): Promise<Settings> {

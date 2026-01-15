@@ -19,7 +19,7 @@ export interface AnnualProgramsID {
     id: number;
     title: LocalizedString | string;
     description: LocalizedString | string;
-    image: string;
+    carousel: string[];
     isOpen: boolean;
     applicationDeadline: string;
     duration: string;

@@ -9,11 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  getAnnualPrograms,
-  getAnnualProgram,
-  deleteAnnualProgram,
-} from "@/lib/admin-api";
+import { getPrograms, getProgram, deleteProgram } from "@/lib/admin-api";
 import { Plus, Edit, Trash2, Calendar } from "lucide-react";
 import {
   Table,
@@ -33,20 +29,18 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { AnnualProgramDialog } from "@/components/admin/annual-program-dialog";
+import { ProgramDialog } from "@/components/admin/program-dialog";
 import { Badge } from "@/components/ui/badge";
-import {
-  AnnualProgramAdmin,
-  AnnualProgramAdminAll,
-} from "@/types/annual-admin";
+import { ProgramAdmin, ProgramAdminAll } from "@/types/programs-admin";
 
 export default function AnnualProgramsPage() {
-  const [programs, setPrograms] = useState<AnnualProgramAdminAll[]>([]);
+  const [programs, setPrograms] = useState<ProgramAdminAll[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [selectedProgram, setSelectedProgram] =
-    useState<AnnualProgramAdmin | null>(null);
+  const [selectedProgram, setSelectedProgram] = useState<ProgramAdmin | null>(
+    null
+  );
   const [loadingId, setLoadingId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -55,7 +49,7 @@ export default function AnnualProgramsPage() {
 
   const loadPrograms = async () => {
     try {
-      const data = await getAnnualPrograms();
+      const data = await getPrograms();
       setPrograms(data.data);
     } catch (error) {
       console.log("Load programs error:", error);
@@ -67,7 +61,7 @@ export default function AnnualProgramsPage() {
   const handleEdit = async (program: any) => {
     setLoadingId(program.id);
     try {
-      const response = await getAnnualProgram(program.id);
+      const response = await getProgram(program.id);
       setSelectedProgram(response.data);
       setDialogOpen(true);
     } catch (error) {
@@ -80,7 +74,7 @@ export default function AnnualProgramsPage() {
   const handleDelete = async () => {
     if (!selectedProgram) return;
     try {
-      await deleteAnnualProgram(selectedProgram.id);
+      await deleteProgram(selectedProgram.id);
       await loadPrograms();
       setDeleteDialogOpen(false);
       setSelectedProgram(null);
@@ -138,6 +132,7 @@ export default function AnnualProgramsPage() {
                   <TableRow>
                     <TableHead className="text-center">العنوان</TableHead>
                     <TableHead className="text-center">الوصف</TableHead>
+                    <TableHead className="text-center">الموسم</TableHead>
                     <TableHead className="text-center">الصورة</TableHead>
                     <TableHead className="text-center">الحالة</TableHead>
                     <TableHead className="text-center">الإجراءات</TableHead>
@@ -147,15 +142,26 @@ export default function AnnualProgramsPage() {
                   {programs.map((program) => (
                     <TableRow key={program.id}>
                       <TableCell className="font-medium">
-                        {program.title}
+                        {program.title.ar}
                       </TableCell>
                       <TableCell className="max-w-md truncate">
-                        {program.description}
+                        {program.description.ar}
+                      </TableCell>
+                      <TableCell className="max-w-md truncate">
+                        <Badge
+                          variant={
+                            program.season === "summer"
+                              ? "default"
+                              : "secondary"
+                          }
+                        >
+                          {program.season === "summer" ? "صيف" : "شتاء"}
+                        </Badge>
                       </TableCell>
                       <TableCell>
                         <img
                           src={program.image}
-                          alt={program.title}
+                          alt={program.title.ar}
                           className="w-24"
                         />
                       </TableCell>
@@ -201,7 +207,7 @@ export default function AnnualProgramsPage() {
         </CardContent>
       </Card>
 
-      <AnnualProgramDialog
+      <ProgramDialog
         open={dialogOpen}
         onClose={handleDialogClose}
         program={selectedProgram}

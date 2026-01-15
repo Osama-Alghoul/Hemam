@@ -36,8 +36,8 @@ export async function getDashboard() {
 }
 
 // Annual Programs
-export async function getAnnualPrograms() {
-  const res = await adminFetch("/api/admin/annual-programs", {
+export async function getPrograms() {
+  const res = await adminFetch("/api/admin/activities", {
     headers: {
       "Content-Type": "application/json",
     },
@@ -45,8 +45,8 @@ export async function getAnnualPrograms() {
   return res.json();
 }
 
-export async function getAnnualProgram(id: number) {
-  const res = await adminFetch(`/api/admin/annual-programs/${id}`, {
+export async function getProgram(id: number) {
+  const res = await adminFetch(`/api/admin/activities/${id}`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -55,10 +55,10 @@ export async function getAnnualProgram(id: number) {
 }
 
 // lib/admin-api
-export async function createAnnualProgram(data: any) {
+export async function createProgram(data: any) {
   // Do NOT set "Content-Type" header here manually.
   // The browser automatically sets "multipart/form-data; boundary=----"
-  const res = await fetch(`${API_BASE}/api/admin/annual-programs`, {
+  const res = await fetch(`${API_BASE}/api/admin/activities`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -68,10 +68,10 @@ export async function createAnnualProgram(data: any) {
   return res.json();
 }
 
-export async function updateAnnualProgram(id: number, data: any) {
+export async function updateProgram(id: number, data: any) {
   const isFormData = data instanceof FormData;
 
-  const res = await fetch(`${API_BASE}/api/admin/annual-programs/${id}`, {
+  const res = await fetch(`${API_BASE}/api/admin/activities/${id}`, {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -82,8 +82,8 @@ export async function updateAnnualProgram(id: number, data: any) {
   return res.json();
 }
 
-export async function deleteAnnualProgram(id: number) {
-  const res = await adminFetch(`/api/admin/annual-programs/${id}`, {
+export async function deleteProgram(id: number) {
+  const res = await adminFetch(`/api/admin/activities/${id}`, {
     method: "DELETE",
   });
   return res.json();

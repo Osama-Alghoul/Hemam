@@ -1,5 +1,5 @@
-export interface AnnualProgramAdmin {
-  // Api response as { data {AnnualProgramAdmin}}
+export interface ProgramAdmin {
+  // Api response as { data {ProgramAdmin}}
   id: number;
   title: {
     ar: string;
@@ -16,6 +16,7 @@ export interface AnnualProgramAdmin {
   capacity?: string;
   order?: number;
   history: history[] | [];
+  season: string;
 }
 
 interface history {
@@ -25,11 +26,18 @@ interface history {
   achievements: string[];
 }
 
-export interface AnnualProgramAdminAll {
-  // Api response as { data [AnnualProgramAdminAll]}
+export interface ProgramAdminAll {
+  // Api response as { data [ProgramAdminAll]}
   id: number;
-  title: string;
-  description: string;
+  title: {
+    ar: string;
+    en: string;
+  };
+  description: {
+    ar: string;
+    en: string;
+  };
   image: string;
   is_open: boolean;
+  season: string;
 }

@@ -142,7 +142,7 @@ export function ImageCardWithModal({
       </motion.div>
       <Activity mode={ShowModal ? "visible" : "hidden"}>
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="max-w-4xl p-0 overflow-hidden">
+          <DialogContent className="md:w-[70vw] max-w-4xl p-0 overflow-hidden">
             <DialogTitle className="sr-only">{title}</DialogTitle>
             <div className="relative">
               <Button

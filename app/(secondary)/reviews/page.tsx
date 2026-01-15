@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import ReviewsGrid from "@/components/reviews/reviewsGrid";
+import { Loader2 } from "lucide-react";
 
 export default function ReviewsPage() {
   return (
@@ -15,7 +17,15 @@ export default function ReviewsPage() {
           { label: "آراء المشاركين", path: "/reviews" },
         ]}
       />
-      <ReviewsGrid />
+      <Suspense
+        fallback={
+          <div className="flex justify-center items-center py-20">
+            <Loader2 className="h-10 w-10 animate-spin text-primary" />
+          </div>
+        }
+      >
+        <ReviewsGrid />
+      </Suspense>
     </>
   );
 }

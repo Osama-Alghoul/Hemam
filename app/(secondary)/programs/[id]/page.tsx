@@ -14,6 +14,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
+import { Activity } from "react";
+import ProgramReviewsDialog from "@/components/reviews/programReviewsDialog";
 
 export default async function ProgramPage({
   params,
@@ -78,7 +80,7 @@ export default async function ProgramPage({
             </div>
 
             {/* CTA Button */}
-            <div className="pt-8">
+            <div className="pt-8 flex items-center justify-center gap-4">
               {program.data.isOpen ? (
                 <Link href={`/programs/${program.data.id}/apply`}>
                   <Button
@@ -102,49 +104,46 @@ export default async function ProgramPage({
                   </p>
                 </div>
               )}
+              <ProgramReviewsDialog
+                activityId={program.data.id}
+                activityTitle={getLocalizedContent(program.data.title)}
+              />
             </div>
           </div>
         </div>
       </section>
-      <section className="py-12 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <Carousel
-            opts={{
-              align: "start",
-              direction: "rtl",
-            }}
-            className="relative w-full max-w-full px-12"
-          >
-            <CarouselContent>
-              {Array.from({ length: 7 }).map((_, index) => (
-                <CarouselItem
-                  key={index}
-                  className="md:basis-1/4 lg:basis-1/5 basis-1/2 "
-                >
-                  <ImageCardWithModal
-                    title={""}
-                    images={[
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                      "/anuual/anuual11.jpg",
-                    ]}
-                    description={""}
-                    showHeader={false}
-                    className="p-0"
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="left-2" />
-            <CarouselNext className="right-2" />
-          </Carousel>
-        </div>
-      </section>
-
+      <Activity mode={program.data.carousel.length > 1 ? "visible" : "hidden"}>
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4">
+            <Carousel
+              opts={{
+                align: "start",
+                direction: "rtl",
+              }}
+              className="relative w-full max-w-full px-12"
+            >
+              <CarouselContent>
+                {program.data.carousel.map((_, index) => (
+                  <CarouselItem
+                    key={index}
+                    className="md:basis-1/4 lg:basis-1/5 basis-1/2 "
+                  >
+                    <ImageCardWithModal
+                      title={""}
+                      images={program.data.carousel}
+                      description={""}
+                      showHeader={false}
+                      className="p-0"
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious className="left-2" />
+              <CarouselNext className="right-2" />
+            </Carousel>
+          </div>
+        </section>
+      </Activity>
       {/* History Section */}
       <section className="py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6">
