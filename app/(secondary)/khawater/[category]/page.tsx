@@ -93,13 +93,7 @@ export default async function CategoryPage({
               key={article.id}
               className="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full rounded-2xl border-none shadow-md"
             >
-              <div className="h-48 bg-muted relative">
-                {/* Placeholder for article thumbnail if needed */}
-                <div className="w-full h-full bg-linear-to-br from-primary/10 to-primary/5 flex items-center justify-center text-primary/20">
-                  <span className="text-4xl font-bold opacity-20">HEMAM</span>
-                </div>
-              </div>
-              <CardContent className="p-6 flex-1">
+              <CardContent className="px-6 flex-1">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
                   <Calendar className="w-4 h-4" />
                   <span>{article.date}</span>

@@ -80,34 +80,18 @@ export default async function ArticlePage({
                     key={index}
                     className="md:basis-1/2 lg:basis-1/3 p-2"
                   >
-                    <div className="h-full">
-                      <ImageCardWithModal
-                        title={`صورة ${index + 1}`}
-                        images={[image]}
-                        description=""
-                        showHeader={false}
-                        className="p-0 h-full w-full aspect-[4/5]"
-                        rounded
-                      />
-                    </div>
+                    <ImageCardWithModal
+                      title={``}
+                      showHeader={false}
+                      images={article.images}
+                      className="p-0"
+                    />
                   </CarouselItem>
                 ))}
               </CarouselContent>
               <CarouselPrevious />
               <CarouselNext />
             </Carousel>
-          </div>
-
-          <div className="mt-16 max-w-3xl mx-auto prose prose-lg dark:prose-invert text-justify leading-relaxed">
-            <p>
-              هنا يمكنك إضافة النص الكامل للمقال. في الوقت الحالي، يتم عرض معرض
-              الصور في الأعلى كما هو مطلوب. يمكن أن يحتوي المقال على نصوص
-              تفصيلية تشرح الصور أو تقدم محتوى إضافي للقارئ.
-            </p>
-            <p>
-              استخدام الصور والمعارض يساهم في إيصال الفكرة بشكل أفضل ويجعل
-              المحتوى أكثر جاذبية للمستخدمين.
-            </p>
           </div>
         </div>
       </section>

@@ -37,7 +37,6 @@ export default function KhawaterPage() {
       <HeroBanner
         title="نسيميات وخواطر"
         subtitle="مساحة للفكر والمعرفة والتطوير الذاتي"
-        backgroundImage="/hero-khawater.jpg"
       />
 
       <Breadcrumb
@@ -51,7 +50,7 @@ export default function KhawaterPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {categories.map((category) => (
             <Link key={category.title} href={category.href}>
-              <Card className="h-full hover:shadow-xl transition-all duration-300 border-none shadow-md group cursor-pointer overflow-hidden">
+              <Card className="h-full hover:shadow-xl transition-all duration-300 border-none shadow-md group cursor-pointer overflow-hidden pt-0">
                 <CardHeader
                   className={`${category.bgColor} p-8 text-center transition-colors group-hover:opacity-90`}
                 >
