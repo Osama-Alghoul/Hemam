@@ -312,3 +312,31 @@ export async function updateStatistics(data: any) {
   });
   return res.json();
 }
+
+// Activity Carousel
+export async function getActivityImages(activityId: number) {
+  const res = await adminFetch(`/api/admin/activities/${activityId}/images`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function addActivityImage(activityId: number, data: FormData) {
+  const res = await fetch(
+    `${API_BASE}/api/admin/activities/${activityId}/images`,
+    {
+      method: "POST",
+      body: data,
+    }
+  );
+  return res.json();
+}
+
+export async function deleteActivityImage(imageId: number) {
+  const res = await adminFetch(`/api/admin/activities/images/${imageId}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}

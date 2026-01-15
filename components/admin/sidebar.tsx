@@ -8,13 +8,12 @@ import {
   LayoutDashboard,
   Calendar,
   FolderKanban,
-  Tent,
   Users,
   Mail,
   FileText,
   MessageSquare,
   BarChart3,
-  Settings,
+  Star,
   LogOut,
 } from "lucide-react";
 
@@ -26,6 +25,7 @@ const navigation = [
   { name: "التواصلات", href: "/admin/contacts", icon: Mail },
   { name: "طلبات الانضمام", href: "/admin/applications", icon: FileText },
   { name: "الاستشارات", href: "/admin/consultations", icon: MessageSquare },
+  { name: "التقييمات", href: "/admin/reviews", icon: Star },
   { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
 ];
 

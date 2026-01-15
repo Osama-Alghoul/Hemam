@@ -123,14 +123,14 @@ export default async function ProgramPage({
               className="relative w-full max-w-full px-12"
             >
               <CarouselContent>
-                {program.data.carousel.map((_, index) => (
+                {program.data.carousel.map((image, index) => (
                   <CarouselItem
                     key={index}
                     className="md:basis-1/4 lg:basis-1/5 basis-1/2 "
                   >
                     <ImageCardWithModal
                       title={""}
-                      images={program.data.carousel}
+                      images={[image]}
                       description={""}
                       showHeader={false}
                       className="p-0"

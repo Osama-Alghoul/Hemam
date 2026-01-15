@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { getPrograms, getProgram, deleteProgram } from "@/lib/admin-api";
-import { Plus, Edit, Trash2, Calendar } from "lucide-react";
+import { Plus, Edit, Trash2, Calendar, Image as ImageIcon } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -30,6 +30,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { ProgramDialog } from "@/components/admin/program-dialog";
+import { ActivityCarouselDialog } from "@/components/admin/activity-carousel-dialog";
 import { Badge } from "@/components/ui/badge";
 import { ProgramAdmin, ProgramAdminAll } from "@/types/programs-admin";
 
@@ -42,6 +43,11 @@ export default function AnnualProgramsPage() {
     null
   );
   const [loadingId, setLoadingId] = useState<number | null>(null);
+  const [carouselOpen, setCarouselOpen] = useState(false);
+  const [carouselActivity, setCarouselActivity] = useState<{
+    id: number;
+    title: string;
+  } | null>(null);
 
   useEffect(() => {
     loadPrograms();
@@ -147,16 +153,22 @@ export default function AnnualProgramsPage() {
                       <TableCell className="max-w-md truncate">
                         {program.description.ar}
                       </TableCell>
-                      <TableCell className="max-w-md truncate">
-                        <Badge
-                          variant={
-                            program.season === "summer"
-                              ? "default"
-                              : "secondary"
-                          }
-                        >
-                          {program.season === "summer" ? "صيف" : "شتاء"}
-                        </Badge>
+                      <TableCell className="text-center">
+                        {program.season ? (
+                          <Badge
+                            variant={
+                              program.season === "summer"
+                                ? "default"
+                                : "secondary"
+                            }
+                          >
+                            {program.season === "summer" ? "صيف" : "شتاء"}
+                          </Badge>
+                        ) : (
+                          <span className="text-muted-foreground text-sm">
+                            غير محدد
+                          </span>
+                        )}
                       </TableCell>
                       <TableCell>
                         <img
@@ -174,6 +186,20 @@ export default function AnnualProgramsPage() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => {
+                              setCarouselActivity({
+                                id: program.id,
+                                title: program.title.ar,
+                              });
+                              setCarouselOpen(true);
+                            }}
+                            title="إدارة الكاروسيل"
+                          >
+                            <ImageIcon className="w-4 h-4 text-blue-500" />
+                          </Button>
                           <Button
                             variant="ghost"
                             size="icon"
@@ -211,6 +237,13 @@ export default function AnnualProgramsPage() {
         open={dialogOpen}
         onClose={handleDialogClose}
         program={selectedProgram}
+      />
+
+      <ActivityCarouselDialog
+        open={carouselOpen}
+        onClose={() => setCarouselOpen(false)}
+        activityId={carouselActivity?.id || null}
+        activityTitle={carouselActivity?.title || ""}
       />
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

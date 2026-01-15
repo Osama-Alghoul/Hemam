@@ -19,10 +19,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-
 import { createProgram, getProgram, updateProgram } from "@/lib/admin-api";
 import { ProgramAdmin, ProgramAdminAll } from "@/types/programs-admin";
 import toast from "react-hot-toast";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const programSchema = z.object({
   title_ar: z.string().min(1, "العنوان مطلوب"),
@@ -32,6 +38,7 @@ const programSchema = z.object({
   duration: z.string().optional(),
   capacity: z.string().optional(),
   order: z.number().min(0),
+  season: z.string().optional(),
   history: z
     .array(
       z.object({
@@ -84,6 +91,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
       duration: "",
       capacity: "",
       order: 0,
+      season: "",
       history: [],
     },
   });
@@ -111,6 +119,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
         duration: program.duration || "",
         capacity: program.capacity || "",
         order: program.order || 0,
+        season: program.season || "",
         history:
           program.history?.map((h) => ({
             id: h.id,
@@ -130,6 +139,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
         duration: "",
         capacity: "",
         order: 0,
+        season: "",
         history: [],
       });
       setImagePreview("");
@@ -211,6 +221,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
     data.append("duration", values.duration || "");
     data.append("capacity", values.capacity || "");
     data.append("order", values.order.toString());
+    data.append("season", values.season || "");
 
     if (imageFile) data.append("image", imageFile);
 
@@ -344,11 +355,19 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
               <Input type="date" {...register("application_deadline")} />
             </div>
             <div className="space-y-2">
-              <Label>ترتيب العرض</Label>
-              <Input
-                type="number"
-                {...register("order", { valueAsNumber: true })}
-              />
+              <Label>الموسم</Label>
+              <Select
+                value={watch("season")}
+                onValueChange={(value) => setValue("season", value)}
+              >
+                <SelectTrigger dir="rtl">
+                  <SelectValue placeholder="اختر الموسم" />
+                </SelectTrigger>
+                <SelectContent dir="rtl">
+                  <SelectItem value="summer">صيف</SelectItem>
+                  <SelectItem value="winter">شتاء</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
           </div>
 
@@ -364,14 +383,24 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
             </div>
           </div>
 
-          {/* Switch */}
-          <div className="flex items-center gap-2">
-            <Switch
-              checked={isOpen}
-              onCheckedChange={(checked) => setValue("is_open", checked)}
-              style={{ direction: "ltr" }}
-            />
-            <Label>نشط (متاح للتسجيل)</Label>
+          {/* Order & Active Switch */}
+          <div className="flex items-center justify-between gap-4 p-4 border rounded-lg bg-muted/30">
+            <div className="flex items-center gap-2">
+              <Switch
+                checked={isOpen}
+                onCheckedChange={(checked) => setValue("is_open", checked)}
+                style={{ direction: "ltr" }}
+              />
+              <Label>نشط (متاح للتسجيل)</Label>
+            </div>
+            <div className="flex items-center gap-2">
+              <Label className="whitespace-nowrap">الترتيب</Label>
+              <Input
+                type="number"
+                {...register("order", { valueAsNumber: true })}
+                className="w-20"
+              />
+            </div>
           </div>
 
           {/* History */}
