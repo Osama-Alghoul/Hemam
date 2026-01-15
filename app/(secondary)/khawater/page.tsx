@@ -3,6 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import HeroBanner from "@/components/ui/heroBanner";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import { BookOpen, User, TrendingUp } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "خواطر ونسيمات - مركز همم",
+  description: "قراءات ومقالات متنوعة من مركز همم",
+};
 
 export default function KhawaterPage() {
   const categories = [

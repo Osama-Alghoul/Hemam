@@ -2,6 +2,12 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import Info from "@/components/contact/info";
 import ContactFrom from "@/components/contact/contactFrom";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "اتصل بنا - مركز همم",
+  description: "تواصل مع فريق مركز همم",
+};
 
 export default function ContactPage() {
   return (

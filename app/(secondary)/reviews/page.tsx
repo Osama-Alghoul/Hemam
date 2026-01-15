@@ -3,6 +3,12 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import ReviewsGrid from "@/components/reviews/reviewsGrid";
 import { Loader2 } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "التقييمات - مركز همم",
+  description: "آراء المشاركين والمستفيدين من برامجنا",
+};
 
 export default function ReviewsPage() {
   return (

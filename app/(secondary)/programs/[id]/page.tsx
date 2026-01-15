@@ -17,26 +17,47 @@ import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { Activity } from "react";
 import ProgramReviewsDialog from "@/components/reviews/programReviewsDialog";
 
+import { Metadata } from "next";
+
+async function getAnnualProgram(id: string) {
+  const BASE_URL = process.env.BASE_API_URL;
+  const response = await fetch(`${BASE_URL}/api/v1/activities/${id}`, {
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    console.error("Fetch failed");
+    throw new Error(`Failed to fetch program: ${response.status}`);
+  }
+  return response.json();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const program = await getAnnualProgram(id);
+    return {
+      title: `${program.data.title.ar} - مركز همم`,
+      description: program.data.description.ar,
+    };
+  } catch (error) {
+    return {
+      title: "البرنامج - مركز همم",
+      description: "برنامج من مركز همم",
+    };
+  }
+}
+
 export default async function ProgramPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const GetAnnualProgram = async (id: string) => {
-    const BASE_URL = process.env.BASE_API_URL;
-    const response = await fetch(`${BASE_URL}/api/v1/activities/${id}`, {
-      cache: "no-store",
-    });
-    if (!response.ok) {
-      const text = await response.text();
-      console.error("Fetch failed:", text);
-      throw new Error(`Failed to fetch program: ${response.status}`);
-    }
-    const data = await response.json();
-    return data;
-  };
   const { id } = await params;
-  const program: AnnualProgramsID = await GetAnnualProgram(id);
+  const program: AnnualProgramsID = await getAnnualProgram(id);
 
   return (
     <div className="min-h-screen">

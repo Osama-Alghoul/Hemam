@@ -1,6 +1,12 @@
 import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import JoinForm from "@/components/join/joinForm";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "انضم إلينا - مركز همم",
+  description: "انضم لفريق عمل مركز همم أو كمتطوع",
+};
 
 export default function JoinPage() {
   return (

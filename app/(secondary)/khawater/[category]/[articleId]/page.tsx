@@ -28,10 +28,25 @@ const articleData = {
   ], // Using existing placeholder images
 };
 
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string; articleId: string }>;
+}): Promise<Metadata> {
+  const { articleId } = await params;
+
+  // In real app, fetch article by id
+  return {
+    title: `${articleData.title} - مركز همم`,
+  };
+}
+
 export default async function ArticlePage({
   params,
 }: {
-  params: { category: string; articleId: string };
+  params: Promise<{ category: string; articleId: string }>;
 }) {
   const { category, articleId } = await params;
   const categoryInfo = categories[category];

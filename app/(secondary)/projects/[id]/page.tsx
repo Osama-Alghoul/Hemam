@@ -1,6 +1,41 @@
 import ProjectDetails from "@/components/project/ProjectDetails";
 import Breadcrumb from "@/components/ui/breadcrumb";
 
+import { Metadata } from "next";
+
+async function getProject(id: string) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API}/api/v1/projects/${id}`,
+    { cache: "no-store" }
+  );
+
+  if (!res.ok) {
+    return null;
+  }
+  return res.json();
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  try {
+    const json = await getProject(id);
+    const project = json?.data;
+    if (project) {
+      return {
+        title: `${project.title} - مركز همم`,
+        description: project.description,
+      };
+    }
+  } catch (error) {}
+  return {
+    title: "المشروع - مركز همم",
+  };
+}
+
 export default async function ProjectPage({
   params,
 }: {
@@ -9,16 +44,10 @@ export default async function ProjectPage({
   const { id } = await params;
 
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API}/api/v1/projects/${id}`,
-      { cache: "no-store" } // or force-cache if static
-    );
+    const json = await getProject(id);
 
-    if (!res.ok) {
-      if (res.status === 404) return <div>لا يوجد مشروع بهذا الرقم</div>;
-    }
+    if (!json) return <div>لا يوجد مشروع بهذا الرقم</div>;
 
-    const json = await res.json();
     const project = json.data;
 
     if (!project) return <div>لا يوجد مشروع بهذا الرقم</div>;

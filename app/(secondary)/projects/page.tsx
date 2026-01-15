@@ -2,6 +2,12 @@ import Breadcrumbs from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { type ProjectsProps } from "@/types/projects";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "المشاريع - مركز همم",
+  description: "تعرف على مشاريع مركز همم",
+};
 
 export default async function ProjectsPage() {
   const BASE_URL = process.env.BASE_API_URL;
@@ -19,8 +25,7 @@ export default async function ProjectsPage() {
       <Breadcrumbs
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
-          { label: "الأنشطة", path: "/programs" },
-          { label: "المشاريع", path: "/programs/projects" },
+          { label: "المشاريع", path: "/projects" },
         ]}
       />
       <section className="min-h-screen bg-background p-8">
@@ -30,7 +35,7 @@ export default async function ProjectsPage() {
               <ImageCardWithModal
                 key={index}
                 {...project}
-                href={`/programs/projects/${project.id}`}
+                href={`/projects/${project.id}`}
                 ShowModal={false}
               />
             ))}

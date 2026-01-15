@@ -1,4 +1,4 @@
-import { Footer } from "@/components/footer";
+import Footer from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";

@@ -1,10 +1,16 @@
 import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import Footer from "@/components/footer";
 import { Card, CardContent } from "@/components/ui/card";
 import Link from "next/link";
 import { Target, Eye, Heart } from "lucide-react";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "من نحن - مركز همم",
+  description: "تعرف على مركز همم ورؤيته ورسالته",
+};
 
 export default function AboutPage() {
   return (

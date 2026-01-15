@@ -2,6 +2,12 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import { type AnnualProgramsProps } from "@/types/annual";
 import ProgramsList from "@/components/ProgramsList";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "البرامج - مركز همم",
+  description: "تصفح البرامج والمخيمات المتاحة في مركز همم",
+};
 
 export default async function AnuualProgramsPage() {
   const NEXT_URL = process.env.NEXT_PUBLIC_API;

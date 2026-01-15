@@ -2,6 +2,12 @@ import { Card, CardContent } from "@/components/ui/card";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import HeroBanner from "@/components/ui/heroBanner";
 import Form from "./form";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "استشارة خبير - مركز همم",
+  description: "احجز جلسة استشارية مع خبراء مركز همم",
+};
 
 export default function ExpertPage() {
   return (

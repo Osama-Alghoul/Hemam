@@ -59,10 +59,32 @@ const dummyArticles = [
   },
 ];
 
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  const categoryInfo = categories[category];
+
+  if (!categoryInfo) {
+    return {
+      title: "القسم غير موجود - مركز همم",
+    };
+  }
+
+  return {
+    title: `${categoryInfo.title} - مركز همم`,
+    description: categoryInfo.description,
+  };
+}
+
 export default async function CategoryPage({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }) {
   const { category } = await params;
   const categoryInfo = categories[category];

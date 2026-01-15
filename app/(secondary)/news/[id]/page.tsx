@@ -1,5 +1,17 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  return {
+    title: `الخبر رقم ${id} - مركز همم`,
+  };
+}
 
 export default async function News({
   params,
