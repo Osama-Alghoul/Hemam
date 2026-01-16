@@ -14,6 +14,7 @@ import {
   MessageSquare,
   BarChart3,
   Star,
+  BookOpen,
   LogOut,
 } from "lucide-react";
 
@@ -26,6 +27,7 @@ const navigation = [
   { name: "طلبات الانضمام", href: "/admin/applications", icon: FileText },
   { name: "الاستشارات", href: "/admin/consultations", icon: MessageSquare },
   { name: "التقييمات", href: "/admin/reviews", icon: Star },
+  { name: "الخواطر", href: "/admin/khawatier", icon: BookOpen },
   { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
 ];
 

@@ -9,25 +9,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
-
-const categories: Record<string, { title: string }> = {
-  educational: { title: "تربويات" },
-  leader: { title: "قائد النهضة" },
-  success: { title: "على درب النجاح" },
-};
-
-// Dummy data for the specific article
-const articleData = {
-  title: "كيف تبني عادة جديدة",
-  images: [
-    "/anuual/anuual11.jpg",
-    "/anuual/anuual11.jpg",
-    "/anuual/anuual11.jpg",
-    "/anuual/anuual11.jpg",
-    "/anuual/anuual11.jpg",
-  ], // Using existing placeholder images
-};
-
+import { getKhaterPost, getKhawatirCategories } from "@/lib/api";
+import { KhaterCategory, KhaterPost } from "@/types/khawatir";
 import { Metadata } from "next";
 
 export async function generateMetadata({
@@ -36,10 +19,17 @@ export async function generateMetadata({
   params: Promise<{ category: string; articleId: string }>;
 }): Promise<Metadata> {
   const { articleId } = await params;
+  const postRes = await getKhaterPost(articleId);
+  const post: KhaterPost = postRes.data;
 
-  // In real app, fetch article by id
+  if (!post) {
+    return {
+      title: "المقال غير موجود - مركز همم",
+    };
+  }
+
   return {
-    title: `${articleData.title} - مركز همم`,
+    title: `${post.title.ar} - مركز همم`,
   };
 }
 
@@ -48,66 +38,94 @@ export default async function ArticlePage({
 }: {
   params: Promise<{ category: string; articleId: string }>;
 }) {
-  const { category, articleId } = await params;
-  const categoryInfo = categories[category];
+  const { category: categoryId, articleId } = await params;
 
-  if (!categoryInfo) {
+  // Fetch Category Info for Breadcrumbs
+  const categoriesRes = await getKhawatirCategories();
+  const category = (categoriesRes.data || []).find(
+    (c: KhaterCategory) => c.id.toString() === categoryId
+  );
+
+  if (!category) {
     notFound();
   }
 
-  // In a real app, you would fetch the article by articleId here
-  const article = {
-    ...articleData,
-    id: articleId,
-  };
+  // Fetch Post Details
+  const postRes = await getKhaterPost(articleId);
+  const post: KhaterPost = postRes.data;
+
+  if (!post) {
+    notFound();
+  }
+
+  const articleImages = post.images.map((img) => img.url);
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroBanner title={article.title} subtitle={categoryInfo.title} />
+      <HeroBanner title={post.title.ar} subtitle={category.name.ar} />
 
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "نسيميات وخواطر", path: "/khawater" },
-          { label: categoryInfo.title, path: `/khawater/${category}` },
-          { label: article.title, path: `/khawater/${category}/${articleId}` },
+          { label: category.name.ar, path: `/khawater/${categoryId}` },
+          {
+            label: post.title.ar,
+            path: `/khawater/${categoryId}/${articleId}`,
+          },
         ]}
       />
 
       <section className="container mx-auto px-4 py-16">
         <div className="max-w-5xl mx-auto">
+          {post.excerpt && (
+            <div className="mb-16 bg-muted/20 p-8 rounded-3xl border border-border">
+              <p className="text-xl leading-relaxed text-muted-foreground italic text-center">
+                "{post.excerpt.ar}"
+              </p>
+            </div>
+          )}
+
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">معرض الصور</h2>
             <p className="text-muted-foreground">استعرض محتوى المقال المصور</p>
           </div>
 
-          <div className="relative px-8 md:px-12">
-            <Carousel
-              opts={{
-                align: "start",
-                direction: "rtl",
-              }}
-              className="w-full"
-            >
-              <CarouselContent>
-                {article.images.map((image, index) => (
-                  <CarouselItem
-                    key={index}
-                    className="md:basis-1/2 lg:basis-1/3 p-2"
-                  >
-                    <ImageCardWithModal
-                      title={``}
-                      showHeader={false}
-                      images={article.images}
-                      className="p-0"
-                    />
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
-            </Carousel>
-          </div>
+          {articleImages.length > 0 ? (
+            <div className="relative px-8 md:px-12">
+              <Carousel
+                opts={{
+                  align: "start",
+                  direction: "rtl",
+                }}
+                className="w-full"
+              >
+                <CarouselContent>
+                  {articleImages.map((image, index) => (
+                    <CarouselItem
+                      key={index}
+                      className="md:basis-1/2 lg:basis-1/3 p-2"
+                    >
+                      <ImageCardWithModal
+                        title={``}
+                        showHeader={false}
+                        images={articleImages}
+                        className="p-0"
+                      />
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="-right-12" />
+                <CarouselNext className="-left-12" />
+              </Carousel>
+            </div>
+          ) : (
+            <div className="text-center py-10 bg-muted/30 rounded-2xl border-2 border-dashed">
+              <p className="text-muted-foreground">
+                لا توجد صور لهذا المقال حالياً
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>

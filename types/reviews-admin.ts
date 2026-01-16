@@ -10,5 +10,6 @@ export interface ReviewAdmin {
   };
   rating: number;
   comment: string | null;
+  is_published: boolean;
   created_at: string;
 }

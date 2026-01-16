@@ -165,8 +165,58 @@ export default function AdminReviewsPage() {
                       <TableCell className="max-w-xs">
                         {review.comment || "-"}
                       </TableCell>
+                      <TableCell className="text-center">
+                        {review.is_published ? (
+                          <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
+                            منشور
+                          </Badge>
+                        ) : (
+                          <Badge variant="secondary" className="opacity-70">
+                            مخفي
+                          </Badge>
+                        )}
+                      </TableCell>
                       <TableCell className="text-center text-sm text-muted-foreground">
                         {review.created_at}
+                      </TableCell>
+                      <TableCell className="text-left">
+                        <div className="flex items-center justify-end gap-2">
+                          {review.is_published ? (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 text-orange-600 hover:text-orange-700 hover:bg-orange-50"
+                              onClick={() => handleReject(review.id)}
+                              disabled={actionLoading === review.id}
+                              title="إخفاء من الموقع"
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          ) : (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 text-green-600 hover:text-green-700 hover:bg-green-50"
+                              onClick={() => handleApprove(review.id)}
+                              disabled={actionLoading === review.id}
+                              title="نشر على الموقع"
+                            >
+                              <Check className="h-4 w-4" />
+                            </Button>
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-destructive hover:text-destructive/90 hover:bg-destructive/10"
+                            onClick={() => {
+                              setSelectedReview(review);
+                              setDeleteDialogOpen(true);
+                            }}
+                            title="حذف نهائياً"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   ))}

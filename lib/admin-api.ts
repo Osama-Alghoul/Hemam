@@ -340,3 +340,119 @@ export async function deleteActivityImage(imageId: number) {
   });
   return res.json();
 }
+
+// Reviews
+export async function getReviews() {
+  const res = await adminFetch("/api/admin/reviews", {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function approveReview(id: number) {
+  const res = await adminFetch(`/api/admin/reviews/${id}/approve`, {
+    method: "PUT",
+  });
+  return res.json();
+}
+
+export async function rejectReview(id: number) {
+  // The backend uses a toggle for approve, so reject just calls the same endpoint
+  // if we want to change its status.
+  const res = await adminFetch(`/api/admin/reviews/${id}/approve`, {
+    method: "PUT",
+  });
+  return res.json();
+}
+
+export async function deleteReview(id: number) {
+  const res = await adminFetch(`/api/admin/reviews/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Khawatir Categories
+export async function getAdminKhawatirCategories() {
+  const res = await adminFetch("/api/admin/khawatir/categories");
+  return res.json();
+}
+
+export async function createKhawatirCategory(data: any) {
+  const res = await adminFetch("/api/admin/khawatir/categories", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function updateKhawatirCategory(id: number, data: any) {
+  const res = await adminFetch(`/api/admin/khawatir/categories/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function deleteKhawatirCategory(id: number) {
+  const res = await adminFetch(`/api/admin/khawatir/categories/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Khawatir Posts
+export async function getAdminKhawatirPosts(categoryId?: number) {
+  const url = categoryId
+    ? `/api/admin/khawatir/posts?category_id=${categoryId}`
+    : "/api/admin/khawatir/posts";
+  const res = await adminFetch(url);
+  return res.json();
+}
+
+export async function createKhawatirPost(data: any) {
+  const res = await adminFetch("/api/admin/khawatir/posts", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function updateKhawatirPost(id: number, data: any) {
+  const res = await adminFetch(`/api/admin/khawatir/posts/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function deleteKhawatirPost(id: number) {
+  const res = await adminFetch(`/api/admin/khawatir/posts/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Khawatir Post Images
+export async function addKhawatirPostImages(postId: number, data: FormData) {
+  const res = await fetch(
+    `${API_BASE}/api/admin/khawatir/posts/${postId}/images`,
+    {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+      },
+      body: data,
+    }
+  );
+  return res.json();
+}
+
+export async function deleteKhawatirPostImage(imageId: number) {
+  const res = await adminFetch(`/api/admin/khawatir/images/${imageId}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}

@@ -110,3 +110,40 @@ export async function getSettings(): Promise<Settings> {
     };
   }
 }
+
+// Khawatir
+export async function getKhawatirCategories() {
+  const response = await fetch(`${API_BASE}/api/v1/khawatir/categories`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+export async function getKhawatirPosts(categoryId: number | string) {
+  const response = await fetch(
+    `${API_BASE}/api/v1/khawatir/categories/${categoryId}/posts`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    }
+  );
+  return response.json();
+}
+
+export async function getKhaterPost(id: number | string) {
+  const response = await fetch(`${API_BASE}/api/v1/khawatir/posts/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}

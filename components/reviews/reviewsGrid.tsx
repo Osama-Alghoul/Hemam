@@ -19,7 +19,7 @@ interface Review {
   person_name: string;
   activity?: {
     id: number;
-    title: string;
+    title: { ar: string; en: string };
   };
   rating: number;
   comment: string;
@@ -89,7 +89,7 @@ export default function ReviewsGrid() {
 
   const activities = useMemo(() => {
     const titles = reviews
-      .map((r) => r.activity?.title)
+      .map((r) => r.activity?.title.ar)
       .filter((title): title is string => !!title);
     return Array.from(new Set(titles));
   }, [reviews]);
@@ -103,7 +103,7 @@ export default function ReviewsGrid() {
 
       const matchesActivity =
         selectedActivity === "all" ||
-        review.activity?.title === selectedActivity;
+        review.activity?.title.ar === selectedActivity;
 
       return matchesSearch && matchesActivity;
     });
@@ -121,7 +121,7 @@ export default function ReviewsGrid() {
     <section className="py-20">
       <div className="container mx-auto px-4">
         {/* Filters Section */}
-        <div className="mb-12 flex flex-col md:flex-row gap-4 items-center justify-between bg-muted/30 p-6 rounded-3xl border border-border">
+        <div className="mb-12 flex flex-col md:flex-row gap-4 items-center justify-between p-6 rounded-3xl border border-border">
           <div className="relative w-full md:max-w-md">
             <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
@@ -175,7 +175,7 @@ export default function ReviewsGrid() {
                       </h3>
                       {review.activity && (
                         <p className="text-sm text-muted-foreground">
-                          {review.activity.title}
+                          {review.activity.title.ar}
                         </p>
                       )}
                     </div>

@@ -11,54 +11,8 @@ import HeroBanner from "@/components/ui/heroBanner";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import { ArrowLeft, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const categories: Record<string, { title: string; description: string }> = {
-  educational: {
-    title: "تربويات",
-    description: "مقالات ومواضيع تربوية هادفة",
-  },
-  leader: {
-    title: "قائد النهضة",
-    description: "صفات ومهارات القائد الناجح",
-  },
-  success: {
-    title: "على درب النجاح",
-    description: "خطوات عملية وقصص ملهمة",
-  },
-};
-
-const dummyArticles = [
-  {
-    id: "1",
-    title: "كيف تبني عادة جديدة",
-    excerpt: "خطوات عملية لبناء عادات إيجابية تدوم معك طوال العمر...",
-    date: "2024-01-15",
-    image: "/placeholder.svg",
-  },
-  {
-    id: "2",
-    title: "فن إدارة الوقت",
-    excerpt: "استراتيجيات فعالة لزيادة إنتاجيتك وتنظيم وقتك بشكل أفضل...",
-    date: "2024-01-10",
-    image: "/placeholder.svg",
-  },
-  {
-    id: "3",
-    title: "أسرار القيادة المؤثرة",
-    excerpt:
-      "تعرف على الصفات التي تجعل منك قائداً ملهماً ومؤثراً في من حولك...",
-    date: "2024-01-05",
-    image: "/placeholder.svg",
-  },
-  {
-    id: "4",
-    title: "رحلة النجاح تبدأ بخطوة",
-    excerpt: "قصص ملهمة لأشخاص بدأوا من الصفر ووصلوا إلى القمة...",
-    date: "2024-01-01",
-    image: "/placeholder.svg",
-  },
-];
-
+import { getKhawatirCategories, getKhawatirPosts } from "@/lib/api";
+import { KhaterCategory, KhaterPost } from "@/types/khawatir";
 import { Metadata } from "next";
 
 export async function generateMetadata({
@@ -66,18 +20,21 @@ export async function generateMetadata({
 }: {
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const { category } = await params;
-  const categoryInfo = categories[category];
+  const { category: categoryId } = await params;
+  const categoriesRes = await getKhawatirCategories();
+  const category = (categoriesRes.data || []).find(
+    (c: KhaterCategory) => c.id.toString() === categoryId
+  );
 
-  if (!categoryInfo) {
+  if (!category) {
     return {
       title: "القسم غير موجود - مركز همم",
     };
   }
 
   return {
-    title: `${categoryInfo.title} - مركز همم`,
-    description: categoryInfo.description,
+    title: `${category.name.ar} - مركز همم`,
+    description: category.description?.ar,
   };
 }
 
@@ -86,65 +43,82 @@ export default async function CategoryPage({
 }: {
   params: Promise<{ category: string }>;
 }) {
-  const { category } = await params;
-  const categoryInfo = categories[category];
+  const { category: categoryId } = await params;
 
-  if (!categoryInfo) {
+  // Fetch Category Info
+  const categoriesRes = await getKhawatirCategories();
+  const category = (categoriesRes.data || []).find(
+    (c: KhaterCategory) => c.id.toString() === categoryId
+  );
+
+  if (!category) {
     notFound();
   }
+
+  // Fetch Posts
+  const postsRes = await getKhawatirPosts(categoryId);
+  const posts: KhaterPost[] = postsRes.data || [];
 
   return (
     <div className="min-h-screen bg-background">
       <HeroBanner
-        title={categoryInfo.title}
-        subtitle={categoryInfo.description}
+        title={category.name.ar}
+        subtitle={category.description?.ar || "تصفح أحدث المقالات والخواطر"}
       />
 
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "نسيميات وخواطر", path: "/khawater" },
-          { label: categoryInfo.title, path: `/khawater/${category}` },
+          { label: category.name.ar, path: `/khawater/${categoryId}` },
         ]}
       />
 
       <section className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {dummyArticles.map((article) => (
-            <Card
-              key={article.id}
-              className="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full rounded-2xl border-none shadow-md"
-            >
-              <CardContent className="px-6 flex-1">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
-                  <Calendar className="w-4 h-4" />
-                  <span>{article.date}</span>
-                </div>
-                <h3 className="text-xl font-bold mb-3 line-clamp-2 hover:text-primary transition-colors">
-                  <Link href={`/khawater/${category}/${article.id}`}>
-                    {article.title}
-                  </Link>
-                </h3>
-                <p className="text-muted-foreground line-clamp-3 leading-relaxed">
-                  {article.excerpt}
-                </p>
-              </CardContent>
-              <CardFooter className="p-6 pt-0 mt-auto">
-                <Link
-                  href={`/khawater/${category}/${article.id}`}
-                  className="w-full"
-                >
-                  <Button
-                    variant="outline"
-                    className="w-full gap-2 hover:bg-primary hover:text-white transition-colors group"
+          {posts.length > 0 ? (
+            posts.map((post) => (
+              <Card
+                key={post.id}
+                className="overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col h-full rounded-2xl border-none shadow-md"
+              >
+                <CardContent className="px-6 flex-1 pt-6">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground mb-3">
+                    <Calendar className="w-4 h-4" />
+                    <span>{post.date || "بدون تاريخ"}</span>
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 line-clamp-2 hover:text-primary transition-colors">
+                    <Link href={`/khawater/${categoryId}/${post.id}`}>
+                      {post.title.ar}
+                    </Link>
+                  </h3>
+                  <p className="text-muted-foreground line-clamp-3 leading-relaxed">
+                    {post.excerpt?.ar || "تصفح المقال لمزيد من التفاصيل..."}
+                  </p>
+                </CardContent>
+                <CardFooter className="p-6 pt-0 mt-auto">
+                  <Link
+                    href={`/khawater/${categoryId}/${post.id}`}
+                    className="w-full"
                   >
-                    اقرأ المزيد
-                    <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-              </CardFooter>
-            </Card>
-          ))}
+                    <Button
+                      variant="outline"
+                      className="w-full gap-2 hover:bg-primary hover:text-white transition-colors group"
+                    >
+                      اقرأ المزيد
+                      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                </CardFooter>
+              </Card>
+            ))
+          ) : (
+            <div className="col-span-full text-center py-20 bg-muted/30 rounded-3xl border-2 border-dashed">
+              <p className="text-muted-foreground text-xl">
+                لا توجد مقالات في هذا القسم حالياً
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>
