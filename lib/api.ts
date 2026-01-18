@@ -59,7 +59,7 @@ export async function getActivityReviews(activityId: string | number) {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-    }
+    },
   );
   return response.json();
 }
@@ -132,13 +132,71 @@ export async function getKhawatirPosts(categoryId: number | string) {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-    }
+    },
   );
   return response.json();
 }
 
 export async function getKhaterPost(id: number | string) {
   const response = await fetch(`${API_BASE}/api/v1/khawatir/posts/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+export async function getProgram(id: string | number) {
+  const response = await fetch(`${API_BASE}/api/v1/activities/${id}`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+// Map Locations
+export async function getMapLocations() {
+  const response = await fetch(`${API_BASE}/api/v1/map-locations`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+export async function submitActivityRequest(data: any) {
+  const response = await fetch(`${API_BASE}/api/v1/activities/requests`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+  return response.json();
+}
+
+// News
+export async function getNews() {
+  const response = await fetch(`${API_BASE}/api/v1/news`, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+  });
+  return response.json();
+}
+
+export async function getNewsItem(id: number | string) {
+  const response = await fetch(`${API_BASE}/api/v1/news/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",

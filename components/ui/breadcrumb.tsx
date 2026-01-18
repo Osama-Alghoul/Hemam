@@ -1,6 +1,10 @@
 import Link from "next/link";
 
-const Breadcrumbs = ({ items }: { items: { label: string; path?: string }[] }) => {
+const Breadcrumbs = ({
+  items,
+}: {
+  items: { label: string; path?: string }[];
+}) => {
   if (!items || items.length === 0) {
     return null;
   }
@@ -12,7 +16,7 @@ const Breadcrumbs = ({ items }: { items: { label: string; path?: string }[] }) =
           const isLast = index === items.length - 1;
 
           return (
-            <li key={item.label} className="flex items-center">
+            <li key={index} className="flex items-center">
               {isLast ? (
                 // Current (last) item: styled as bold text, no link
                 <span

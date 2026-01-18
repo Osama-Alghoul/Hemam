@@ -14,37 +14,9 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import type { Location, MapViewProps } from "@/types/map";
 
-// Mock data
-const mockData = [
-  {
-    id: 1,
-    name: "عمان",
-    latitude: 31.9454,
-    longitude: 35.9284,
-    description: "قمنا بـ 1 2 3.",
-  },
-  {
-    id: 2,
-    name: "إربيد",
-    latitude: 32.5514,
-    longitude: 35.8515,
-    description: "قمنا بـ 1 2 3.",
-  },
-  {
-    id: 3,
-    name: "الزرقاء",
-    latitude: 32.0608,
-    longitude: 36.0942,
-    description: "قمنا بـ 1 2 3.",
-  },
-  {
-    id: 4,
-    name: "أكابا",
-    latitude: 29.5319,
-    longitude: 35.0061,
-    description: "قمنا بـ 1 2 3.",
-  },
-];
+import { getMapLocations } from "@/lib/api";
+
+// ... (keep includes, but remove mockData)
 
 // Dynamically import map components to avoid SSR issues with 'window is not defined'
 const MapComponent = dynamic<MapViewProps>(
@@ -59,12 +31,58 @@ const MapComponent = dynamic<MapViewProps>(
         </div>
       </div>
     ),
-  }
+  },
 );
 
 export default function MapSection() {
-  const [selectedLocation, setSelectedLocation] = useState(mockData[0]);
+  const [locations, setLocations] = useState<Location[]>([]);
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>(
+    null,
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(true);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const data = await getMapLocations();
+        // Ensure latitude and longitude are numbers
+        const formattedData = data.map((loc: any) => ({
+          ...loc,
+          latitude: Number(loc.latitude),
+          longitude: Number(loc.longitude),
+        }));
+        setLocations(formattedData);
+        if (formattedData.length > 0) {
+          setSelectedLocation(formattedData[0]);
+        }
+      } catch (error) {
+        console.error("Failed to fetch map locations:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <section className="relative w-full py-20 px-4 md:px-10 lg:px-20 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="w-full h-[600px] flex items-center justify-center bg-slate-50 animate-pulse rounded-3xl">
+            <div className="flex flex-col items-center gap-4 text-slate-400">
+              <Locate className="w-12 h-12 animate-spin" />
+              <p className="text-lg font-medium">جار تحميل الخريطة...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (locations.length === 0) {
+    return null; // Or show a specific message
+  }
 
   return (
     <section className="relative w-full py-20 px-4 md:px-10 lg:px-20 bg-white overflow-hidden">
@@ -91,8 +109,8 @@ export default function MapSection() {
         <div className="relative rounded-3xl overflow-hidden shadow-md border border-slate-200 md:h-[600px] h-[400px] bg-slate-50">
           {/* Map Section */}
           <MapComponent
-            locations={mockData}
-            selectedId={selectedLocation.id}
+            locations={locations}
+            selectedId={selectedLocation ? selectedLocation.id : 0}
             onLocationClick={(loc: Location) => setSelectedLocation(loc)}
           />
 
@@ -123,12 +141,12 @@ export default function MapSection() {
                 </div>
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-3">
-                  {mockData.map((loc) => (
+                  {locations.map((loc) => (
                     <button
                       key={loc.id}
                       onClick={() => setSelectedLocation(loc)}
                       className={`w-full text-left p-4 rounded-xl transition-all duration-300 group ${
-                        selectedLocation.id === loc.id
+                        selectedLocation?.id === loc.id
                           ? "bg-primary text-white shadow-lg ring-2 ring-primary/20"
                           : "bg-white/50 hover:bg-white text-slate-700 hover:shadow-md"
                       }`}
@@ -138,7 +156,7 @@ export default function MapSection() {
                         <MapPin
                           size={16}
                           className={
-                            selectedLocation.id === loc.id
+                            selectedLocation?.id === loc.id
                               ? "text-white"
                               : "text-primary opacity-0 group-hover:opacity-100 transition-opacity"
                           }
@@ -146,7 +164,7 @@ export default function MapSection() {
                       </div>
                       <p
                         className={`text-xs line-clamp-1 ${
-                          selectedLocation.id === loc.id
+                          selectedLocation?.id === loc.id
                             ? "text-white/80"
                             : "text-slate-500"
                         }`}
@@ -170,32 +188,34 @@ export default function MapSection() {
           </AnimatePresence>
 
           {/* Location Info Banner (Mobile friendly) */}
-          <div className="absolute bottom-6 right-6 left-6 md:left-auto md:w-80 z-998">
-            <motion.div
-              key={selectedLocation.id}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              className="bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/20"
-            >
-              <div className="flex items-start gap-3">
-                <div className="p-2 bg-primary/10 rounded-lg">
-                  <MapPin className="text-primary" size={24} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-slate-900">
-                    {selectedLocation.name}
-                  </h4>
-                  <p className="text-sm text-slate-600 mt-1">
-                    {selectedLocation.description}
-                  </p>
-                  <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-400">
-                    <span>Lat: {selectedLocation.latitude.toFixed(2)}</span>
-                    <span>Long: {selectedLocation.longitude.toFixed(2)}</span>
+          {selectedLocation && (
+            <div className="absolute bottom-6 right-6 left-6 md:left-auto md:w-80 z-998">
+              <motion.div
+                key={selectedLocation.id}
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                className="bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="p-2 bg-primary/10 rounded-lg">
+                    <MapPin className="text-primary" size={24} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-slate-900">
+                      {selectedLocation.name}
+                    </h4>
+                    <p className="text-sm text-slate-600 mt-1">
+                      {selectedLocation.description}
+                    </p>
+                    <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-400">
+                      <span>Lat: {selectedLocation.latitude.toFixed(2)}</span>
+                      <span>Long: {selectedLocation.longitude.toFixed(2)}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </div>
+              </motion.div>
+            </div>
+          )}
         </div>
       </div>
     </section>

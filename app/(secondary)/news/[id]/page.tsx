@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Metadata } from "next";
+import { getNewsItem } from "@/lib/api";
+import { NewsItem } from "@/types/news";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+
+const STORAGE_URL = process.env.NEXT_PUBLIC_STORAGE || "";
 
 export async function generateMetadata({
   params,
@@ -8,9 +14,18 @@ export async function generateMetadata({
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  return {
-    title: `الخبر رقم ${id} - مركز همم`,
-  };
+  try {
+    const data = await getNewsItem(id);
+    const newsItem: NewsItem = data.data || data; // Handle resource wrapper
+    return {
+      title: `${newsItem.title} - مركز همم`,
+      description: newsItem.content?.substring(0, 160),
+    };
+  } catch (e) {
+    return {
+      title: "الخبر - مركز همم",
+    };
+  }
 }
 
 export default async function News({
@@ -18,31 +33,66 @@ export default async function News({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const paramsData = await params;
+  const { id } = await params;
+  let newsItem: NewsItem | null = null;
+
+  try {
+    const data = await getNewsItem(id);
+    newsItem = data.data || data;
+  } catch (e) {
+    console.error(e);
+    notFound();
+  }
+
+  if (!newsItem) {
+    notFound();
+  }
+
+  const imageUrl = newsItem.image
+    ? newsItem.image.startsWith("http")
+      ? newsItem.image
+      : `${STORAGE_URL}/${newsItem.image}`
+    : "/logo.png";
+
   return (
-    <section className="py-20">
-      <h2 className="text-4xl font-bold mb-12 text-center">أخبارنا</h2>
-      <div className="container mx-auto px-4 flex gap-12 flex-col md:flex-row">
-        <Image
-          src="/logo.png"
-          alt="logo"
-          width={100}
-          height={100}
-          className="w-1/3"
-        />
-        <div className="w-2/3">
-          <h3 className="text-4xl font-bold mb-12">
-            الخبر رقم {paramsData.id}
-          </h3>
-          <p className="text-lg">
-            تفاصيل الخبر Lorem ipsum dolor sit amet consectetur adipisicing
-            elit. Ducimus nobis corporis quae numquam ipsa veritatis eius
-            accusamus laboriosam veniam animi beatae optio eos eaque, aspernatur
-            nisi cupiditate incidunt quasi illum?
-          </p>
-          <Button className="mt-12">
-            الزر الاختياري الي بيحدد الادمن النص تبعه والرابط تبعه كمان
-          </Button>
+    <section className="py-20 min-h-[60vh] flex items-center">
+      <div className="container mx-auto px-4">
+        <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
+          <div className="relative h-[300px] md:h-[400px] w-full">
+            <Image
+              src={imageUrl}
+              alt={newsItem.title}
+              fill
+              className="object-cover"
+            />
+          </div>
+          <div className="p-8 md:p-12">
+            <h1 className="text-3xl md:text-4xl font-bold mb-6 text-slate-900 leading-tight">
+              {newsItem.title}
+            </h1>
+
+            {newsItem.published_at && (
+              <p className="text-slate-400 text-sm mb-8 flex items-center gap-2">
+                <span>
+                  {new Date(newsItem.published_at).toLocaleDateString("ar-EG")}
+                </span>
+              </p>
+            )}
+
+            <div className="prose prose-lg prose-slate max-w-none text-slate-600 leading-relaxed whitespace-pre-wrap">
+              {newsItem.content}
+            </div>
+
+            {newsItem.action_url && (
+              <div className="mt-10 pt-8 border-t border-slate-100">
+                <Link href={newsItem.action_url} target="_blank">
+                  <Button size="lg" className="w-full md:w-auto">
+                    {newsItem.action_text || "المزيد من التفاصيل"}
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

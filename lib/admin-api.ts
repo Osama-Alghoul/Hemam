@@ -261,7 +261,7 @@ export async function getConsultations(status?: string) {
 export async function updateConsultationStatus(
   id: number,
   status: string,
-  notes?: string
+  notes?: string,
 ) {
   const res = await adminFetch(`/api/admin/consultations/${id}/status`, {
     method: "PUT",
@@ -329,7 +329,7 @@ export async function addActivityImage(activityId: number, data: FormData) {
     {
       method: "POST",
       body: data,
-    }
+    },
   );
   return res.json();
 }
@@ -359,8 +359,6 @@ export async function approveReview(id: number) {
 }
 
 export async function rejectReview(id: number) {
-  // The backend uses a toggle for approve, so reject just calls the same endpoint
-  // if we want to change its status.
   const res = await adminFetch(`/api/admin/reviews/${id}/approve`, {
     method: "PUT",
   });
@@ -445,13 +443,108 @@ export async function addKhawatirPostImages(postId: number, data: FormData) {
         Accept: "application/json",
       },
       body: data,
-    }
+    },
   );
   return res.json();
 }
 
 export async function deleteKhawatirPostImage(imageId: number) {
   const res = await adminFetch(`/api/admin/khawatir/images/${imageId}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Map Locations
+export async function getAdminMapLocations() {
+  const res = await adminFetch("/api/admin/map-locations");
+  return res.json();
+}
+
+export async function createMapLocation(data: any) {
+  const res = await adminFetch("/api/admin/map-locations", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function updateMapLocation(id: number, data: any) {
+  const res = await adminFetch(`/api/admin/map-locations/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function deleteMapLocation(id: number) {
+  const res = await adminFetch(`/api/admin/map-locations/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Activity Requests
+export async function getActivityRequests() {
+  const res = await adminFetch("/api/admin/activity-requests");
+  return res.json();
+}
+
+export async function getActivityRequest(id: number) {
+  const res = await adminFetch(`/api/admin/activity-requests/${id}`);
+  return res.json();
+}
+
+export async function markActivityRequestRead(id: number) {
+  const res = await adminFetch(`/api/admin/activity-requests/${id}/read`, {
+    method: "PUT",
+  });
+  return res.json();
+}
+
+export async function deleteActivityRequest(id: number) {
+  const res = await adminFetch(`/api/admin/activity-requests/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// News
+export async function getAdminNews() {
+  const res = await adminFetch("/api/admin/news");
+  return res.json();
+}
+
+export async function createNews(data: FormData) {
+  const res = await fetch(`${API_BASE}/api/admin/news`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+    },
+    body: data,
+  });
+  return res.json();
+}
+
+export async function getNewsItem(id: number) {
+  const res = await adminFetch(`/api/admin/news/${id}`);
+  return res.json();
+}
+
+export async function updateNews(id: number, data: FormData) {
+  data.append("_method", "PUT");
+  const res = await fetch(`${API_BASE}/api/admin/news/${id}`, {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+    },
+    body: data,
+  });
+  return res.json();
+}
+
+export async function deleteNews(id: number) {
+  const res = await adminFetch(`/api/admin/news/${id}`, {
     method: "DELETE",
   });
   return res.json();

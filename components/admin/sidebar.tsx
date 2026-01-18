@@ -11,16 +11,24 @@ import {
   Users,
   Mail,
   FileText,
+  FileCheck,
   MessageSquare,
   BarChart3,
   Star,
   BookOpen,
   LogOut,
+  MapPin,
+  Newspaper,
 } from "lucide-react";
 
 const navigation = [
   { name: "لوحة التحكم", href: "/admin/dashboard", icon: LayoutDashboard },
   { name: "البرامج", href: "/admin/programs", icon: Calendar },
+  {
+    name: "طلبات البرامج",
+    href: "/admin/programs-applications",
+    icon: FileCheck,
+  },
   { name: "المشاريع", href: "/admin/projects", icon: FolderKanban },
   { name: "المدربون", href: "/admin/trainers", icon: Users },
   { name: "التواصلات", href: "/admin/contacts", icon: Mail },
@@ -28,6 +36,8 @@ const navigation = [
   { name: "الاستشارات", href: "/admin/consultations", icon: MessageSquare },
   { name: "التقييمات", href: "/admin/reviews", icon: Star },
   { name: "الخواطر", href: "/admin/khawatier", icon: BookOpen },
+  { name: "الخريطة", href: "/admin/map", icon: MapPin },
+  { name: "الأخبار", href: "/admin/news", icon: Newspaper },
   { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
 ];
 
@@ -69,7 +79,7 @@ export function AdminSidebar() {
                 "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                 isActive
                   ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
               )}
             >
               <item.icon className="w-5 h-5 shrink-0" />
