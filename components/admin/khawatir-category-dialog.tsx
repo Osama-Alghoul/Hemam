@@ -44,10 +44,10 @@ export function KhawatirCategoryDialog({
   useEffect(() => {
     if (category) {
       setFormData({
-        name_ar: category.name,
-        name_en: category.name,
-        description_ar: category.description || "",
-        description_en: category.description || "",
+        name_ar: category.name.ar,
+        name_en: category.name.en,
+        description_ar: category.description?.ar || "",
+        description_en: category.description?.en || "",
         is_active: category.is_active,
       });
     } else {
@@ -66,14 +66,14 @@ export function KhawatirCategoryDialog({
     setLoading(true);
 
     const payload = {
-      name: {
+      name: JSON.stringify({
         ar: formData.name_ar,
         en: formData.name_en,
-      },
-      description: {
+      }),
+      description: JSON.stringify({
         ar: formData.description_ar,
         en: formData.description_en,
-      },
+      }),
       is_active: formData.is_active,
     };
 

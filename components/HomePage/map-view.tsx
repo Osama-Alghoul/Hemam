@@ -21,18 +21,20 @@ const customIcon = new L.Icon({
 });
 
 // For a more premium look, let's use a themed marker icon
-const premiumIcon = (active: boolean) =>
-  L.divIcon({
+// Memoize icons to avoid recreating them on every render
+const premiumIcon = (active: boolean) => {
+  if (typeof window === "undefined") return null as any;
+  return L.divIcon({
     html: `
     <div class="relative flex items-center justify-center">
       <div class="absolute w-8 h-8 ${
         active ? "bg-primary" : "bg-slate-700"
-      } rounded-full opacity-30 animate-ping"></div>
+      } rounded-full opacity-30 ${active ? "animate-ping" : ""}"></div>
       <div class="relative w-10 h-10 ${
         active ? "bg-primary" : "bg-slate-700"
       } rounded-full flex items-center justify-center border-2 border-white shadow-lg transition-all duration-500 transform ${
-      active ? "scale-110" : "scale-100"
-    }">
+        active ? "scale-110" : "scale-100"
+      }">
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
       </div>
     </div>
@@ -41,6 +43,7 @@ const premiumIcon = (active: boolean) =>
     iconSize: [40, 40],
     iconAnchor: [20, 40],
   });
+};
 
 // Sub-component to handle programmatically flying to a location
 function RecenterMap({
@@ -67,12 +70,28 @@ export default function MapView({
 }: MapViewProps) {
   const selectedLocation = useMemo(
     () => locations.find((l) => l.id === selectedId) || locations[0],
-    [locations, selectedId]
+    [locations, selectedId],
   );
+
+  // Use a stable initial center to avoid "Map container is already initialized" error
+  // which can happen if the MapContainer tries to re-initialize when its center prop changes.
+  // The programmatic movement is handled by the RecenterMap component.
+  const initialCenter = useMemo(
+    () =>
+      [selectedLocation.latitude, selectedLocation.longitude] as [
+        number,
+        number,
+      ],
+    [], // Only set once on mount
+  );
+
+  const activeIcon = useMemo(() => premiumIcon(true), []);
+  const inactiveIcon = useMemo(() => premiumIcon(false), []);
 
   return (
     <MapContainer
-      center={[selectedLocation.latitude, selectedLocation.longitude]}
+      key="hemam-leaflet-map"
+      center={initialCenter}
       zoom={13}
       scrollWheelZoom={false}
       className="w-full h-full z-0"
@@ -87,7 +106,7 @@ export default function MapView({
         <Marker
           key={loc.id}
           position={[loc.latitude, loc.longitude]}
-          icon={premiumIcon(loc.id === selectedId)}
+          icon={loc.id === selectedId ? activeIcon : inactiveIcon}
           eventHandlers={{
             click: () => onLocationClick(loc),
           }}

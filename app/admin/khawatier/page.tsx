@@ -30,8 +30,6 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Eye,
-  EyeOff,
   LayoutGrid,
   FileText,
   Image as ImageIcon,
@@ -61,14 +59,14 @@ export default function KhawatirAdminPage() {
   // Selection for deletion
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [deleteType, setDeleteType] = useState<"category" | "post" | null>(
-    null
+    null,
   );
 
   // Selection for editing
   const [selectedCategory, setSelectedCategory] =
     useState<KhaterCategoryAdmin | null>(null);
   const [selectedPost, setSelectedPost] = useState<KhaterPostAdmin | null>(
-    null
+    null,
   );
 
   // Dialog visibility
@@ -87,8 +85,8 @@ export default function KhawatirAdminPage() {
         getAdminKhawatirCategories(),
         getAdminKhawatirPosts(),
       ]);
-      setCategories(catsRes);
-      setPosts(postsRes);
+      setCategories(catsRes.data || catsRes);
+      setPosts(postsRes.data || postsRes);
     } catch (error) {
       console.error("Load Khawatir data error:", error);
       toast.error("فشل في تحميل البيانات");

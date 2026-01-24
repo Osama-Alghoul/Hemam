@@ -1,7 +1,13 @@
 export interface KhaterCategory {
   id: number;
-  name: string;
-  description: string | null;
+  name: {
+    ar: string;
+    en: string;
+  };
+  description: {
+    ar: string;
+    en: string;
+  } | null;
 }
 
 export interface KhaterPostImage {
@@ -24,15 +30,19 @@ export interface KhaterPost {
   images: KhaterPostImage[];
 }
 
-export interface KhaterCategoryAdmin extends KhaterCategory {
+export interface KhaterCategoryAdmin {
+  id: number;
+  name: string;
+  description: string | null;
   is_active: boolean;
-  created_at?: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface KhaterPostAdmin {
   id: number;
   khater_category_id: number;
-  category?: KhaterCategory;
+  category?: KhaterCategoryAdmin;
   title: {
     ar: string;
     en: string;

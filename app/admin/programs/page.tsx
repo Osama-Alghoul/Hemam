@@ -40,7 +40,7 @@ export default function AnnualProgramsPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedProgram, setSelectedProgram] = useState<ProgramAdmin | null>(
-    null
+    null,
   );
   const [loadingId, setLoadingId] = useState<number | null>(null);
   const [carouselOpen, setCarouselOpen] = useState(false);

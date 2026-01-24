@@ -372,10 +372,29 @@ export async function deleteReview(id: number) {
   return res.json();
 }
 
+async function handleResponse(res: Response) {
+  if (!res.ok) {
+    const errorBody = await res.json().catch(() => ({}));
+    let msg = errorBody.message || "حدث خطأ غير متوقع";
+    if (errorBody.errors) {
+      const details = Object.values(errorBody.errors).flat().join(", ");
+      msg += `: ${details}`;
+    }
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
 // Khawatir Categories
 export async function getAdminKhawatirCategories() {
-  const res = await adminFetch("/api/admin/khawatir/categories");
-  return res.json();
+  const res = await adminFetch("/api/admin/khawatir/categories", {
+    cache: "no-store",
+    headers: {
+      Pragma: "no-cache",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+    },
+  });
+  return handleResponse(res);
 }
 
 export async function createKhawatirCategory(data: any) {
@@ -383,7 +402,7 @@ export async function createKhawatirCategory(data: any) {
     method: "POST",
     body: JSON.stringify(data),
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 export async function updateKhawatirCategory(id: number, data: any) {
@@ -391,14 +410,14 @@ export async function updateKhawatirCategory(id: number, data: any) {
     method: "PUT",
     body: JSON.stringify(data),
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 export async function deleteKhawatirCategory(id: number) {
   const res = await adminFetch(`/api/admin/khawatir/categories/${id}`, {
     method: "DELETE",
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 // Khawatir Posts
@@ -406,8 +425,14 @@ export async function getAdminKhawatirPosts(categoryId?: number) {
   const url = categoryId
     ? `/api/admin/khawatir/posts?category_id=${categoryId}`
     : "/api/admin/khawatir/posts";
-  const res = await adminFetch(url);
-  return res.json();
+  const res = await adminFetch(url, {
+    cache: "no-store",
+    headers: {
+      Pragma: "no-cache",
+      "Cache-Control": "no-cache, no-store, must-revalidate",
+    },
+  });
+  return handleResponse(res);
 }
 
 export async function createKhawatirPost(data: any) {
@@ -415,7 +440,7 @@ export async function createKhawatirPost(data: any) {
     method: "POST",
     body: JSON.stringify(data),
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 export async function updateKhawatirPost(id: number, data: any) {
@@ -423,14 +448,14 @@ export async function updateKhawatirPost(id: number, data: any) {
     method: "PUT",
     body: JSON.stringify(data),
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 export async function deleteKhawatirPost(id: number) {
   const res = await adminFetch(`/api/admin/khawatir/posts/${id}`, {
     method: "DELETE",
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 // Khawatir Post Images
@@ -445,14 +470,14 @@ export async function addKhawatirPostImages(postId: number, data: FormData) {
       body: data,
     },
   );
-  return res.json();
+  return handleResponse(res);
 }
 
 export async function deleteKhawatirPostImage(imageId: number) {
   const res = await adminFetch(`/api/admin/khawatir/images/${imageId}`, {
     method: "DELETE",
   });
-  return res.json();
+  return handleResponse(res);
 }
 
 // Map Locations

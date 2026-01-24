@@ -81,15 +81,15 @@ export function KhawatirPostDialog({
     setLoading(true);
 
     const payload = {
-      khater_category_id: parseInt(formData.khater_category_id),
-      title: {
+      khater_category_id: formData.khater_category_id,
+      title: JSON.stringify({
         ar: formData.title_ar,
         en: formData.title_en,
-      },
-      excerpt: {
+      }),
+      excerpt: JSON.stringify({
         ar: formData.excerpt_ar,
         en: formData.excerpt_en,
-      },
+      }),
       is_published: formData.is_published,
     };
 

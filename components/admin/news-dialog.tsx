@@ -30,18 +30,18 @@ interface NewsDialogProps {
 export function NewsDialog({ open, onClose, newsItem }: NewsDialogProps) {
   const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
-  const [actionText, setActionText] = useState("");
-  const [actionUrl, setActionUrl] = useState("");
+  const [description, setDescription] = useState("");
+  const [buttonText, setButtonText] = useState("");
+  const [buttonLink, setButtonLink] = useState("");
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   useEffect(() => {
     if (newsItem) {
       setTitle(newsItem.title);
-      setContent(newsItem.content);
-      setActionText(newsItem.action_text || "");
-      setActionUrl(newsItem.action_url || "");
+      setDescription(newsItem.description);
+      setButtonText(newsItem.button_text || "");
+      setButtonLink(newsItem.button_link || "");
 
       if (newsItem.image) {
         setImagePreview(
@@ -55,9 +55,9 @@ export function NewsDialog({ open, onClose, newsItem }: NewsDialogProps) {
       setImageFile(null);
     } else {
       setTitle("");
-      setContent("");
-      setActionText("");
-      setActionUrl("");
+      setDescription("");
+      setButtonText("");
+      setButtonLink("");
       setImageFile(null);
       setImagePreview(null);
     }
@@ -78,9 +78,9 @@ export function NewsDialog({ open, onClose, newsItem }: NewsDialogProps) {
     try {
       const formData = new FormData();
       formData.append("title", title);
-      formData.append("content", content);
-      if (actionText) formData.append("action_text", actionText);
-      if (actionUrl) formData.append("action_url", actionUrl);
+      formData.append("description", description);
+      if (buttonText) formData.append("button_text", buttonText);
+      if (buttonLink) formData.append("button_link", buttonLink);
 
       if (imageFile) {
         formData.append("image", imageFile);
@@ -130,12 +130,12 @@ export function NewsDialog({ open, onClose, newsItem }: NewsDialogProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="content">المحتوى</Label>
+            <Label htmlFor="description">المحتوى</Label>
             <Textarea
-              id="content"
+              id="description"
               required
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               placeholder="تفاصيل الخبر..."
               rows={5}
             />
@@ -187,20 +187,20 @@ export function NewsDialog({ open, onClose, newsItem }: NewsDialogProps) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="action_text">نص الزر (اختياري)</Label>
+              <Label htmlFor="button_text">نص الزر (اختياري)</Label>
               <Input
-                id="action_text"
-                value={actionText}
-                onChange={(e) => setActionText(e.target.value)}
+                id="button_text"
+                value={buttonText}
+                onChange={(e) => setButtonText(e.target.value)}
                 placeholder="مثال: سجل الآن"
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="action_url">رابط الزر (اختياري)</Label>
+              <Label htmlFor="button_link">رابط الزر (اختياري)</Label>
               <Input
-                id="action_url"
-                value={actionUrl}
-                onChange={(e) => setActionUrl(e.target.value)}
+                id="button_link"
+                value={buttonLink}
+                onChange={(e) => setButtonLink(e.target.value)}
                 placeholder="https://..."
                 dir="ltr"
               />

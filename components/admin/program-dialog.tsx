@@ -51,10 +51,10 @@ const programSchema = z.object({
             z.object({
               id: z.number(),
               image: z.string(),
-            })
+            }),
           )
           .optional(), // الصور الموجودة مسبقاً
-      })
+      }),
     )
     .optional(),
 });
@@ -197,7 +197,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
   const updateAchievement = (
     index: number,
     achIndex: number,
-    value: string
+    value: string,
   ) => {
     const currentValues = getValues(`history.${index}`);
     const achievements = currentValues.achievements || [];
@@ -244,7 +244,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
           h.existingImages.forEach((img: any, j: number) => {
             data.append(
               `history[${i}][existing_images][${j}]`,
-              img.id.toString()
+              img.id.toString(),
             );
           });
         }
@@ -267,7 +267,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
       }
 
       toast.success(
-        program ? "تم تحديث البرنامج بنجاح" : "تم اضافة البرنامج بنجاح"
+        program ? "تم تحديث البرنامج بنجاح" : "تم اضافة البرنامج بنجاح",
       );
       onClose(true);
     } catch (error) {
@@ -294,7 +294,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
           {/* Image */}
           <div className="space-y-2">
             <Label>صورة البرنامج</Label>
-            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg">
+            <div className="flex flex-col items-center gap-4 p-4 border-2 border-dashed rounded-lg aspect-4/3 overflow-hidden">
               {imagePreview ? (
                 <div className="relative w-full max-w-sm">
                   <img
@@ -314,7 +314,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
                 </div>
               ) : (
                 <div
-                  className="flex flex-col items-center justify-center w-full h-32 cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md"
+                  className="flex flex-col items-center justify-center w-full h-full cursor-pointer bg-muted/50 hover:bg-muted/70 rounded-md"
                   onClick={() => fileInputRef.current?.click()}
                 >
                   <Upload className="h-8 w-8 mb-2 text-muted-foreground" />
@@ -515,7 +515,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
                       <Input
                         placeholder="إنجاز"
                         {...register(
-                          `history.${index}.achievements.${achIndex}`
+                          `history.${index}.achievements.${achIndex}`,
                         )}
                       />
                       <Button

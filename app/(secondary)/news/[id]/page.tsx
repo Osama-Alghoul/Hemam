@@ -19,7 +19,7 @@ export async function generateMetadata({
     const newsItem: NewsItem = data.data || data; // Handle resource wrapper
     return {
       title: `${newsItem.title} - مركز همم`,
-      description: newsItem.content?.substring(0, 160),
+      description: newsItem.description?.substring(0, 160),
     };
   } catch (e) {
     return {
@@ -80,14 +80,14 @@ export default async function News({
             )}
 
             <div className="prose prose-lg prose-slate max-w-none text-slate-600 leading-relaxed whitespace-pre-wrap">
-              {newsItem.content}
+              {newsItem.description}
             </div>
 
-            {newsItem.action_url && (
+            {newsItem.button_link && (
               <div className="mt-10 pt-8 border-t border-slate-100">
-                <Link href={newsItem.action_url} target="_blank">
+                <Link href={newsItem.button_link} target="_blank">
                   <Button size="lg" className="w-full md:w-auto">
-                    {newsItem.action_text || "المزيد من التفاصيل"}
+                    {newsItem.button_text || "المزيد من التفاصيل"}
                   </Button>
                 </Link>
               </div>
