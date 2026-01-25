@@ -41,10 +41,8 @@ export function KhawatirPostDialog({
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     khater_category_id: "",
-    title_ar: "",
-    title_en: "",
-    excerpt_ar: "",
-    excerpt_en: "",
+    title: "",
+    excerpt: "",
     is_published: true,
   });
 
@@ -52,20 +50,16 @@ export function KhawatirPostDialog({
     if (post) {
       setFormData({
         khater_category_id: post.khater_category_id.toString(),
-        title_ar: post.title.ar,
-        title_en: post.title.en,
-        excerpt_ar: post.excerpt?.ar || "",
-        excerpt_en: post.excerpt?.en || "",
+        title: post.title,
+        excerpt: post.excerpt || "",
         is_published: post.is_published,
       });
     } else {
       setFormData({
         khater_category_id:
           categories.length > 0 ? categories[0].id.toString() : "",
-        title_ar: "",
-        title_en: "",
-        excerpt_ar: "",
-        excerpt_en: "",
+        title: "",
+        excerpt: "",
         is_published: true,
       });
     }
@@ -82,14 +76,8 @@ export function KhawatirPostDialog({
 
     const payload = {
       khater_category_id: formData.khater_category_id,
-      title: JSON.stringify({
-        ar: formData.title_ar,
-        en: formData.title_en,
-      }),
-      excerpt: JSON.stringify({
-        ar: formData.excerpt_ar,
-        en: formData.excerpt_en,
-      }),
+      title: formData.title,
+      excerpt: formData.excerpt,
       is_published: formData.is_published,
     };
 
@@ -147,49 +135,26 @@ export function KhawatirPostDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="title_ar">عنوان المقال (بالعربي)</Label>
+              <Label htmlFor="title">عنوان المقال</Label>
               <Input
-                id="title_ar"
+                id="title"
                 required
-                value={formData.title_ar}
+                value={formData.title}
                 onChange={(e) =>
-                  setFormData({ ...formData, title_ar: e.target.value })
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="title_en">العنوان (بالإنجليزي)</Label>
-              <Input
-                id="title_en"
-                required
-                value={formData.title_en}
-                onChange={(e) =>
-                  setFormData({ ...formData, title_en: e.target.value })
+                  setFormData({ ...formData, title: e.target.value })
                 }
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="excerpt_ar">مختصر المقال (بالعربي)</Label>
+            <Label htmlFor="excerpt">المقال</Label>
             <Textarea
-              id="excerpt_ar"
+              id="excerpt"
               rows={4}
-              value={formData.excerpt_ar}
+              value={formData.excerpt}
               onChange={(e) =>
-                setFormData({ ...formData, excerpt_ar: e.target.value })
-              }
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="excerpt_en">المختصر (بالإنجليزي)</Label>
-            <Textarea
-              id="excerpt_en"
-              rows={4}
-              value={formData.excerpt_en}
-              onChange={(e) =>
-                setFormData({ ...formData, excerpt_en: e.target.value })
+                setFormData({ ...formData, excerpt: e.target.value })
               }
             />
           </div>

@@ -204,22 +204,22 @@ export default function KhawatirAdminPage() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead className="text-right">العنوان</TableHead>
-                        <TableHead className="text-right">القسم</TableHead>
+                        <TableHead className="text-center">العنوان</TableHead>
+                        <TableHead className="text-center">القسم</TableHead>
                         <TableHead className="text-center">الحالة</TableHead>
                         <TableHead className="text-center">
                           تاريخ النشر
                         </TableHead>
-                        <TableHead className="text-left">الإجراءات</TableHead>
+                        <TableHead className="text-center">الإجراءات</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {posts.map((post) => (
                         <TableRow key={post.id}>
-                          <TableCell className="font-medium">
-                            {post.title.ar}
+                          <TableCell className="text-center">
+                            {post.title}
                           </TableCell>
-                          <TableCell>
+                          <TableCell className="text-center">
                             <Badge variant="outline" className="font-normal">
                               {post.category?.name || "-"}
                             </Badge>
@@ -236,10 +236,12 @@ export default function KhawatirAdminPage() {
                             )}
                           </TableCell>
                           <TableCell className="text-center text-sm text-muted-foreground">
-                            {post.published_at || "غير محدد"}
+                            {post.published_at
+                              ? new Date(post.published_at).toLocaleDateString()
+                              : "غير محدد"}
                           </TableCell>
-                          <TableCell>
-                            <div className="flex items-center justify-end gap-2">
+                          <TableCell className="text-center">
+                            <div className="flex items-center justify-center gap-2">
                               <Button
                                 variant="ghost"
                                 size="icon"

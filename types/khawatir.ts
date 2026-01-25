@@ -43,14 +43,8 @@ export interface KhaterPostAdmin {
   id: number;
   khater_category_id: number;
   category?: KhaterCategoryAdmin;
-  title: {
-    ar: string;
-    en: string;
-  };
-  excerpt: {
-    ar: string;
-    en: string;
-  } | null;
+  title: string;
+  excerpt: string | null;
   is_published: boolean;
   published_at: string | null;
   images?: KhaterPostImage[];

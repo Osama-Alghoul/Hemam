@@ -86,7 +86,7 @@ export function ImageCardWithModal({
           className={cn(
             "overflow-hidden pt-0 h-full",
             rounded ? "rounded-full" : "",
-            className
+            className,
           )}
         >
           {href ? (
@@ -96,7 +96,7 @@ export function ImageCardWithModal({
             >
               <Image
                 src={images[0] || image}
-                alt={title}
+                alt={title || ""}
                 fill
                 className={"object-cover transition-transform hover:scale-105"}
               />
@@ -108,7 +108,7 @@ export function ImageCardWithModal({
             >
               <Image
                 src={images[0] || image}
-                alt={title}
+                alt={title || ""}
                 fill
                 className={"object-cover transition-transform hover:scale-105"}
               />
@@ -202,7 +202,7 @@ export function ImageCardWithModal({
                         "relative h-20 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all",
                         currentImageIndex === index
                           ? "border-primary"
-                          : "border-transparent opacity-60 hover:opacity-100"
+                          : "border-transparent opacity-60 hover:opacity-100",
                       )}
                     >
                       <Image

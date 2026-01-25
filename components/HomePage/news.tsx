@@ -71,7 +71,7 @@ export default function News() {
                         ]
                       : ["/logo.png"]
                   }
-                  description={item.description}
+                  description={item.title}
                 />
               </CarouselItem>
             ))}

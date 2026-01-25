@@ -34,28 +34,22 @@ export function KhawatirCategoryDialog({
 }: CategoryDialogProps) {
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
-    name_ar: "",
-    name_en: "",
-    description_ar: "",
-    description_en: "",
+    name: "",
+    description: "",
     is_active: true,
   });
 
   useEffect(() => {
     if (category) {
       setFormData({
-        name_ar: category.name.ar,
-        name_en: category.name.en,
-        description_ar: category.description?.ar || "",
-        description_en: category.description?.en || "",
+        name: category.name,
+        description: category.description || "",
         is_active: category.is_active,
       });
     } else {
       setFormData({
-        name_ar: "",
-        name_en: "",
-        description_ar: "",
-        description_en: "",
+        name: "",
+        description: "",
         is_active: true,
       });
     }
@@ -66,14 +60,8 @@ export function KhawatirCategoryDialog({
     setLoading(true);
 
     const payload = {
-      name: JSON.stringify({
-        ar: formData.name_ar,
-        en: formData.name_en,
-      }),
-      description: JSON.stringify({
-        ar: formData.description_ar,
-        en: formData.description_en,
-      }),
+      name: formData.name,
+      description: formData.description,
       is_active: formData.is_active,
     };
 
@@ -101,55 +89,30 @@ export function KhawatirCategoryDialog({
           <DialogTitle>
             {category ? "تعديل القسم" : "إضافة قسم جديد"}
           </DialogTitle>
-          <DialogDescription>
-            أدخل بيانات القسم باللغتين العربية والإنجليزية
-          </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name_ar">اسم القسم (بالعربي)</Label>
+              <Label htmlFor="name_ar">اسم القسم</Label>
               <Input
                 id="name_ar"
                 required
-                value={formData.name_ar}
+                value={formData.name}
                 onChange={(e) =>
-                  setFormData({ ...formData, name_ar: e.target.value })
-                }
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="name_en">الاسم (بالإنجليزي)</Label>
-              <Input
-                id="name_en"
-                required
-                value={formData.name_en}
-                onChange={(e) =>
-                  setFormData({ ...formData, name_en: e.target.value })
+                  setFormData({ ...formData, name: e.target.value })
                 }
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description_ar">الوصف (بالعربي)</Label>
+            <Label htmlFor="description_ar">الوصف</Label>
             <Textarea
               id="description_ar"
-              value={formData.description_ar}
+              value={formData.description}
               onChange={(e) =>
-                setFormData({ ...formData, description_ar: e.target.value })
-              }
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="description_en">الوصف (بالإنجليزي)</Label>
-            <Textarea
-              id="description_en"
-              value={formData.description_en}
-              onChange={(e) =>
-                setFormData({ ...formData, description_en: e.target.value })
+                setFormData({ ...formData, description: e.target.value })
               }
             />
           </div>
