@@ -94,9 +94,9 @@ export function KhawatirCategoryDialog({
         <form onSubmit={handleSubmit} className="space-y-4 py-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name_ar">اسم القسم</Label>
+              <Label htmlFor="name">اسم القسم</Label>
               <Input
-                id="name_ar"
+                id="name"
                 required
                 value={formData.name}
                 onChange={(e) =>
@@ -107,9 +107,9 @@ export function KhawatirCategoryDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description_ar">الوصف</Label>
+            <Label htmlFor="description">الوصف</Label>
             <Textarea
-              id="description_ar"
+              id="description"
               value={formData.description}
               onChange={(e) =>
                 setFormData({ ...formData, description: e.target.value })

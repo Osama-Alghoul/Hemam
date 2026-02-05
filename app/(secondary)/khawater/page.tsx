@@ -57,13 +57,12 @@ export default async function KhawaterPage() {
                         <Icon className={`w-8 h-8 ${style.color}`} />
                       </div>
                       <CardTitle className="text-2xl font-bold text-gray-800">
-                        {category.name.ar}
+                        {category.name}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="p-8 text-center">
                       <p className="text-muted-foreground leading-relaxed text-lg">
-                        {category.description?.ar ||
-                          "تصفح المقالات في هذا القسم"}
+                        {category.description || "تصفح المقالات في هذا القسم"}
                       </p>
                     </CardContent>
                   </Card>

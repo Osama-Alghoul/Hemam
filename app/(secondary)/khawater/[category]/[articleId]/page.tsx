@@ -29,7 +29,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${post.title.ar} - مركز همم`,
+    title: `${post.title} - مركز همم`,
   };
 }
 
@@ -43,7 +43,7 @@ export default async function ArticlePage({
   // Fetch Category Info for Breadcrumbs
   const categoriesRes = await getKhawatirCategories();
   const category = (categoriesRes.data || []).find(
-    (c: KhaterCategory) => c.id.toString() === categoryId
+    (c: KhaterCategory) => c.id.toString() === categoryId,
   );
 
   if (!category) {
@@ -58,19 +58,21 @@ export default async function ArticlePage({
     notFound();
   }
 
-  const articleImages = post.images.map((img) => img.url);
+  const articleImages = post.images
+    .map((img) => img.url)
+    .filter((url): url is string => !!url);
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroBanner title={post.title.ar} subtitle={category.name.ar} />
+      <HeroBanner title={post.title} subtitle={category.name} />
 
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "نسيميات وخواطر", path: "/khawater" },
-          { label: category.name.ar, path: `/khawater/${categoryId}` },
+          { label: category.name, path: `/khawater/${categoryId}` },
           {
-            label: post.title.ar,
+            label: post.title,
             path: `/khawater/${categoryId}/${articleId}`,
           },
         ]}
@@ -81,7 +83,7 @@ export default async function ArticlePage({
           {post.excerpt && (
             <div className="mb-16 bg-muted/20 p-8 rounded-3xl border border-border">
               <p className="text-xl leading-relaxed text-muted-foreground italic text-center">
-                "{post.excerpt.ar}"
+                "{post.excerpt}"
               </p>
             </div>
           )}

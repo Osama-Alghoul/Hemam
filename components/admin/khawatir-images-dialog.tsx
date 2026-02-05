@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Plus, Trash2, Upload, Loader2, X } from "lucide-react";
+import { Trash2, Upload, Loader2 } from "lucide-react";
 import {
   addKhawatirPostImages,
   deleteKhawatirPostImage,
@@ -29,7 +29,41 @@ export function KhawatirImagesDialog({
   post,
 }: ImagesDialogProps) {
   const [uploading, setUploading] = useState(false);
+  const [images, setImages] = useState<KhaterPostImage[]>([]);
+  const [loadingImages, setLoadingImages] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (post && open) {
+      if (post.is_published) {
+        fetchPublicImages(post.id);
+      } else {
+        setImages([]);
+      }
+    } else {
+      setImages([]);
+    }
+  }, [post, open]);
+
+  const fetchPublicImages = async (id: number) => {
+    try {
+      setLoadingImages(true);
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API}/api/v1/khawatir/posts/${id}`,
+      );
+      if (res.ok) {
+        const data = await res.json();
+        // The Public API returns { data: { ..., images: [...] } }
+        if (data.data?.images) {
+          setImages(data.data.images);
+        }
+      }
+    } catch (err) {
+      console.error("Failed to fetch images", err);
+    } finally {
+      setLoadingImages(false);
+    }
+  };
 
   if (!post) return null;
 
@@ -44,9 +78,16 @@ export function KhawatirImagesDialog({
     }
 
     try {
-      await addKhawatirPostImages(post.id, formData);
+      const res = await addKhawatirPostImages(post.id, formData);
       toast.success("تم رفع الصور بنجاح");
-      onClose(true); // Signal refresh but actually we might want to just reload the post images
+
+      // The add endpoint returns { message, data: [newImages] }
+      // We append the new images to the list
+      if (res.data && Array.isArray(res.data)) {
+        setImages((prev) => [...prev, ...res.data]);
+      }
+
+      // If we couldn't fetch them (draft), this at least shows what we just added.
     } catch (error) {
       toast.error("فشل في رفع الصور");
     } finally {
@@ -61,7 +102,7 @@ export function KhawatirImagesDialog({
     try {
       await deleteKhawatirPostImage(imageId);
       toast.success("تم حذف الصورة");
-      onClose(true);
+      setImages((prev) => prev.filter((img) => img.id !== imageId));
     } catch (error) {
       toast.error("فشل في حذف الصورة");
     }
@@ -74,7 +115,7 @@ export function KhawatirImagesDialog({
           <div className="flex items-center justify-between">
             <div>
               <DialogTitle>إدارة صور المقال</DialogTitle>
-              <DialogDescription>المقال: {post.title.ar}</DialogDescription>
+              <DialogDescription>المقال: {post.title}</DialogDescription>
             </div>
             <div className="flex gap-2">
               <input
@@ -101,38 +142,52 @@ export function KhawatirImagesDialog({
           </div>
         </DialogHeader>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4 max-h-[60vh] overflow-y-auto p-1">
-          {post.images && post.images.length > 0 ? (
-            post.images.map((image) => (
-              <div
-                key={image.id}
-                className="relative group rounded-lg overflow-hidden border aspect-video bg-muted"
-              >
-                <img
-                  src={image.url}
-                  alt={`صورة مقال ${post.id}`}
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Button
-                    variant="destructive"
-                    size="icon"
-                    className="h-8 w-8"
-                    onClick={() => handleDeleteImage(image.id)}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+        {!post.is_published && images.length === 0 && (
+          <div className="p-4 bg-yellow-50 text-yellow-800 rounded mb-2 text-sm border border-yellow-200">
+            ملاحظة: هذا المقال غير منشور (مسودة)، وبالتالي لا يمكن جلب الصور
+            الموجودة سابقاً من الخادم. يمكنك فقط رؤية الصور التي تقوم برفعها
+            الآن.
+          </div>
+        )}
+
+        {loadingImages ? (
+          <div className="flex justify-center py-12">
+            <Loader2 className="w-8 h-8 animate-spin text-primary" />
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4 max-h-[60vh] overflow-y-auto p-1">
+            {images.length > 0 ? (
+              images.map((image) => (
+                <div
+                  key={image.id}
+                  className="relative group rounded-lg overflow-hidden border aspect-video bg-muted"
+                >
+                  <img
+                    src={image.url}
+                    alt={`صورة مقال ${post.id}`}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Button
+                      variant="destructive"
+                      size="icon"
+                      className="h-8 w-8"
+                      onClick={() => handleDeleteImage(image.id)}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
+              ))
+            ) : (
+              <div className="col-span-full py-12 text-center border-2 border-dashed rounded-lg">
+                <p className="text-muted-foreground">
+                  لا توجد صور معروضة حالياً
+                </p>
               </div>
-            ))
-          ) : (
-            <div className="col-span-full py-12 text-center border-2 border-dashed rounded-lg">
-              <p className="text-muted-foreground">
-                لا توجد صور لهذا المقال حالياً
-              </p>
-            </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

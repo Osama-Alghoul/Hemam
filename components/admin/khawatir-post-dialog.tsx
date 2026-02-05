@@ -104,7 +104,7 @@ export function KhawatirPostDialog({
         <DialogHeader>
           <DialogTitle>{post ? "تعديل المقال" : "إضافة مقال جديد"}</DialogTitle>
           <DialogDescription>
-            أدخل بيانات المقال باللغتين العربية والإنجليزية، واختر القسم المناسب
+            أدخل بيانات المقال، واختر القسم المناسب
           </DialogDescription>
         </DialogHeader>
 

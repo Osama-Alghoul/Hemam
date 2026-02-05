@@ -23,7 +23,7 @@ export async function generateMetadata({
   const { category: categoryId } = await params;
   const categoriesRes = await getKhawatirCategories();
   const category = (categoriesRes.data || []).find(
-    (c: KhaterCategory) => c.id.toString() === categoryId
+    (c: KhaterCategory) => c.id.toString() === categoryId,
   );
 
   if (!category) {
@@ -33,8 +33,8 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${category.name.ar} - مركز همم`,
-    description: category.description?.ar,
+    title: `${category.name} - مركز همم`,
+    description: category.description,
   };
 }
 
@@ -48,7 +48,7 @@ export default async function CategoryPage({
   // Fetch Category Info
   const categoriesRes = await getKhawatirCategories();
   const category = (categoriesRes.data || []).find(
-    (c: KhaterCategory) => c.id.toString() === categoryId
+    (c: KhaterCategory) => c.id.toString() === categoryId,
   );
 
   if (!category) {
@@ -62,15 +62,15 @@ export default async function CategoryPage({
   return (
     <div className="min-h-screen bg-background">
       <HeroBanner
-        title={category.name.ar}
-        subtitle={category.description?.ar || "تصفح أحدث المقالات والخواطر"}
+        title={category.name}
+        subtitle={category.description || "تصفح أحدث المقالات والخواطر"}
       />
 
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
           { label: "نسيميات وخواطر", path: "/khawater" },
-          { label: category.name.ar, path: `/khawater/${categoryId}` },
+          { label: category.name, path: `/khawater/${categoryId}` },
         ]}
       />
 
@@ -89,11 +89,11 @@ export default async function CategoryPage({
                   </div>
                   <h3 className="text-xl font-bold mb-3 line-clamp-2 hover:text-primary transition-colors">
                     <Link href={`/khawater/${categoryId}/${post.id}`}>
-                      {post.title.ar}
+                      {post.title}
                     </Link>
                   </h3>
                   <p className="text-muted-foreground line-clamp-3 leading-relaxed">
-                    {post.excerpt?.ar || "تصفح المقال لمزيد من التفاصيل..."}
+                    {post.excerpt || "تصفح المقال لمزيد من التفاصيل..."}
                   </p>
                 </CardContent>
                 <CardFooter className="p-6 pt-0 mt-auto">
