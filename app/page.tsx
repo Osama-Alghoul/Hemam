@@ -16,16 +16,6 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "مركز همم - الرئيسية",
   description: "الصفحة الرئيسية لمركز همم لتطوير الشباب والبرامج التعليمية",
-  keywords: [
-    "همم",
-    "مركز همم",
-    "مركز همم القدس",
-    "مركز تربوي في القدس",
-    "مركز تربوي",
-    "مركز تربوي Jerusalem",
-    "رواد الهمم",
-    "مركز رواد الهمم",
-  ],
 };
 
 export default function HomePage() {
