@@ -1,12 +1,36 @@
 import { BriefcaseBusiness, Earth, PenTool, Users } from "lucide-react";
 import AnimatedAchievementCard from "./achivmentCard";
+import { Statistics } from "@/types/statistics";
 
-export default function Achievements() {
+export default async function Achievements() {
+  const BASE_URL = process.env.BASE_API_URL;
+  const res = await fetch(`${BASE_URL}/api/v1/statistics`, {
+    cache: "no-store",
+  });
+
+  const statistics: Statistics = await res.json();
+
   const stats = [
-    { value: 150000, label: "مستفيد ومستفيدة", icon: <Earth className="h-8 w-8 mx-auto mb-3 text-primary"/> },
-    { value: 30, label: "تطوير مؤسسات وفِرق", icon: <BriefcaseBusiness className="h-8 w-8 mx-auto mb-3 text-primary"/> },
-    { value: 5000, label: "تدريب وتأهيل للشباب", icon: <Users className="h-8 w-8 mx-auto mb-3 text-primary"/> },
-    { value: 300, label: "إستشارات تربوية", icon: <PenTool className="h-8 w-8 mx-auto mb-3 text-primary"/> },
+    {
+      value: statistics.data.beneficiaries_count,
+      label: "مستفيد ومستفيدة",
+      icon: <Earth className="h-8 w-8 mx-auto mb-3 text-primary" />,
+    },
+    {
+      value: statistics.data.institutions_count,
+      label: "تطوير مؤسسات وفِرق",
+      icon: <BriefcaseBusiness className="h-8 w-8 mx-auto mb-3 text-primary" />,
+    },
+    {
+      value: statistics.data.trainings_count,
+      label: "تدريب وتأهيل للشباب",
+      icon: <Users className="h-8 w-8 mx-auto mb-3 text-primary" />,
+    },
+    {
+      value: statistics.data.consultations_count,
+      label: "إستشارات تربوية",
+      icon: <PenTool className="h-8 w-8 mx-auto mb-3 text-primary" />,
+    },
   ];
 
   return (
@@ -19,7 +43,7 @@ export default function Achievements() {
           {stats.map((stat, index) => (
             <AnimatedAchievementCard
               key={index}
-              targetValue={stat.value} 
+              targetValue={stat.value}
               label={stat.label}
               icon={stat.icon}
             />

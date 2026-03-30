@@ -2,14 +2,53 @@ import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import ToasterProvider from "@/components/ToasterProvider";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
+const baseUrl = process.env.NEXT_PUBLIC_API || "";
 
 export const metadata: Metadata = {
-  title: "همم - جيل يسمو وأحلام تشرق",
-  description: "منظمة همم لتطوير الشباب والبرامج التعليمية والمخيمات",
+  metadataBase: new URL(baseUrl),
+  title: {
+    template: "%s",
+    default: "رواد الهمم",
+  },
+  description: "مركز همم لتطوير الشباب والبرامج التعليمية",
+  keywords: [
+    "همم",
+    "مركز همم",
+    "مركز همم القدس",
+    "مركز تربوي في القدس",
+    "مركز تربوي",
+    "مركز تربوي Jerusalem",
+    "رواد الهمم",
+    "مركز رواد الهمم",
+  ],
+  applicationName: "Himam - همم",
+  authors: [{ name: "Himam - همم" }],
+  creator: "Himam - همم",
+  publisher: "Himam - همم",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    type: "website",
+    siteName: "Himam - همم",
+    title: "Himam - همم",
+    description: "مركز همم لتطوير الشباب والبرامج التعليمية",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -28,10 +67,9 @@ export default function RootLayout({
         />
       </head>
       <body className={`${cairo.className} font-sans antialiased`}>
-        <Navbar />
+        <ToasterProvider />
         {children}
         <Analytics />
-        <Footer />
       </body>
     </html>
   );

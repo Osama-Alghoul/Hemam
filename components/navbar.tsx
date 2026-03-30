@@ -13,9 +13,10 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", label: "الرئيسية" },
-    { href: "/about", label: "عن همم" },
     { href: "/programs", label: "الأنشطة" },
-    { href: "/reviews", label: "التقييمات"},
+    { href: "/projects", label: "أرشيف المشاريع" },
+    { href: "/khawater", label: "نسيميات وخواطر" },
+    { href: "/reviews", label: "التقييمات" },
     { href: "/join", label: "انضم لنا" },
     { href: "/donate", label: "التبرع" },
     { href: "/expert", label: "استشارة خبير" },
@@ -43,12 +44,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        {isOpen && (
-          <MobileNav
-            navItems={navItems}
-            setIsOpen={setIsOpen}
-          />
-        )}
+        {isOpen && <MobileNav navItems={navItems} setIsOpen={setIsOpen} />}
       </div>
     </nav>
   );

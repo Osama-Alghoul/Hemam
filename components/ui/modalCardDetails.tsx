@@ -19,14 +19,14 @@ export default function ModalCardDetails({
 }) {
   return (
     <div className="flex flex-col gap-3">
-      <Activity mode={target ? "visible" : "hidden"}>
+      {target ? (
         <div className="flex items-center gap-3 text-muted-foreground pt-5">
           <UserCircle2Icon className="h-5 w-5 text-primary" />
           <span>{target}</span>
         </div>
-      </Activity>
+      ) : null}
 
-      <Activity mode={gender ? "visible" : "hidden"}>
+      {gender ? (
         <div className="flex items-center gap-3 text-muted-foreground">
           {(() => {
             switch (gender) {
@@ -71,33 +71,29 @@ export default function ModalCardDetails({
             }
           })()}
         </div>
-      </Activity>
+      ) : null}
 
-      <Activity mode={location ? "visible" : "hidden"}>
+      {location ? (
         <div className="flex items-center gap-3 text-muted-foreground">
           <MapPin className="h-5 w-5 text-primary" />
           <span>{location}</span>
         </div>
-      </Activity>
+      ) : null}
 
-      <Activity mode={formattedDate ? "visible" : "hidden"}>
+      {formattedDate ? (
         <div className="flex items-center gap-3 text-muted-foreground">
           <Calendar className="h-5 w-5 text-primary" />
           <span>{formattedDate}</span>
         </div>
-      </Activity>
-      <Activity
-        mode={
-          target || gender || location || formattedDate ? "visible" : "hidden"
-        }
-      >
+      ) : null}
+      {target || gender || location || formattedDate ? (
         <Link href={`/camps/open/${id}`} className="text-primary self-end">
           <Button>
             المزيد
             <ArrowLeft />
           </Button>
         </Link>
-      </Activity>
+      ) : null}
     </div>
   );
 }

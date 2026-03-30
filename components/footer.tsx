@@ -9,7 +9,7 @@ import {
   MapPin,
 } from "lucide-react";
 
-export function Footer() {
+export default function Footer() {
   return (
     <footer className="bg-card border-t border-border mt-20">
       <div className="container mx-auto px-4 py-12">
@@ -39,14 +39,6 @@ export function Footer() {
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   برامجنا
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/camps"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  المخيمات
                 </Link>
               </li>
               <li>
@@ -91,7 +83,7 @@ export function Footer() {
         {/* Social Media */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2025 همم - جميع الحقوق محفوظة
+            © 2025 مركز همم - جميع الحقوق محفوظة
           </p>
           <div className="flex items-center gap-4">
             <a
