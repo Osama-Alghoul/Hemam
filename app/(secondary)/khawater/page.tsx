@@ -24,6 +24,10 @@ export default async function KhawaterPage() {
   const response = await getKhawatirCategories();
   const categories: KhaterCategory[] = response.data || [];
 
+  if (!response) {
+    return;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <HeroBanner

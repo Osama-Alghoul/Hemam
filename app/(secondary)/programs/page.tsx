@@ -10,14 +10,23 @@ export const metadata: Metadata = {
 };
 
 export default async function AnuualProgramsPage() {
-  const NEXT_URL = process.env.NEXT_PUBLIC_API;
-  const data = await fetch(`${NEXT_URL}/api/guest/activites/programs`, {
-    headers: {
-      "Content-Type": "application/json",
-    },
-    cache: "no-store",
-  });
-  const programs: AnnualProgramsProps = await data.json();
+  const API_URL = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
+  let programs: AnnualProgramsProps = { data: [] };
+
+  try {
+    const data = await fetch(`${API_URL}/api/guest/activites/programs`, {
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    });
+
+    if (data.ok) {
+      programs = await data.json();
+    }
+  } catch (error) {
+    console.error("Error fetching programs:", error);
+  }
 
   return (
     <>

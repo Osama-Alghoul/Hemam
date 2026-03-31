@@ -1,18 +1,22 @@
 import { Settings } from "@/types/settings";
 
-const API_BASE = process.env.NEXT_PUBLIC_API;
+const API_BASE = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
 
 export async function submitTrainerApplication(data: any) {
-  const response = await fetch(`${API_BASE}/api/v1/trainer-applications`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-
-  return response;
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/trainer-applications`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    return response;
+  } catch (error) {
+    console.error("Error submitting trainer application:", error);
+    return null;
+  }
 }
 
 export async function submitDonation(data: any) {
@@ -29,39 +33,57 @@ export async function submitDonation(data: any) {
 }
 
 export async function searchGlobal(query: string) {
-  const response = await fetch(`${API_BASE}/api/v1/search?q=${query}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
-}
-
-export async function getReviews() {
-  const response = await fetch(`${API_BASE}/api/v1/reviews`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
-}
-
-export async function getActivityReviews(activityId: string | number) {
-  const response = await fetch(
-    `${API_BASE}/api/v1/activities/${activityId}/reviews`,
-    {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/search?q=${query}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-    },
-  );
-  return response.json();
+    });
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error searching global:", error);
+    return { data: [] };
+  }
+}
+
+export async function getReviews() {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/reviews`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching reviews:", error);
+    return { data: [] };
+  }
+}
+
+export async function getActivityReviews(activityId: string | number) {
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/v1/activities/${activityId}/reviews`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      },
+    );
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching activity reviews:", error);
+    return { data: [] };
+  }
 }
 
 export async function submitReview(data: {
@@ -70,15 +92,20 @@ export async function submitReview(data: {
   rating: number;
   comment?: string;
 }) {
-  const response = await fetch(`${API_BASE}/api/v1/reviews`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-  return response;
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/reviews`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    return response;
+  } catch (error) {
+    console.error("Error submitting review:", error);
+    return null;
+  }
 }
 
 export async function getSettings(): Promise<Settings> {
@@ -113,95 +140,144 @@ export async function getSettings(): Promise<Settings> {
 
 // Khawatir
 export async function getKhawatirCategories() {
-  const response = await fetch(`${API_BASE}/api/v1/khawatir/categories`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
-}
-
-export async function getKhawatirPosts(categoryId: number | string) {
-  const response = await fetch(
-    `${API_BASE}/api/v1/khawatir/categories/${categoryId}/posts`,
-    {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/khawatir/categories`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-    },
-  );
-  return response.json();
+    });
+    if (!response.ok) {
+      return { data: [] };
+    }
+    return response.json();
+  } catch (error) {
+    console.error("Error fetchingawatir categories:", error);
+    return { data: [] };
+  }
+}
+
+export async function getKhawatirPosts(categoryId: number | string) {
+  try {
+    const response = await fetch(
+      `${API_BASE}/api/v1/khawatir/categories/${categoryId}/posts`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      },
+    );
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching khawater posts:", error);
+    return { data: [] };
+  }
 }
 
 export async function getKhaterPost(id: number | string) {
-  const response = await fetch(`${API_BASE}/api/v1/khawatir/posts/${id}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/khawatir/posts/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: null };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching khater post:", error);
+    return { data: null };
+  }
 }
 
 export async function getProgram(id: string | number) {
-  const response = await fetch(`${API_BASE}/api/v1/activities/${id}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/activities/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: null };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching program:", error);
+    return { data: null };
+  }
 }
 
 // Map Locations
 export async function getMapLocations() {
-  const response = await fetch(`${API_BASE}/api/v1/map-locations`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/map-locations`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching map locations:", error);
+    return { data: [] };
+  }
 }
 
 export async function submitActivityRequest(data: any) {
-  const response = await fetch(`${API_BASE}/api/v1/activities/requests`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/activities/requests`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+    return response.json();
+  } catch (error) {
+    console.error("Error submitting activity request:", error);
+    return { success: false };
+  }
 }
 
 // News
 export async function getNews() {
-  const response = await fetch(`${API_BASE}/api/v1/news`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/news`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: [] };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching news:", error);
+    return { data: [] };
+  }
 }
 
 export async function getNewsItem(id: number | string) {
-  const response = await fetch(`${API_BASE}/api/v1/news/${id}`, {
-    method: "GET",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-  });
-  return response.json();
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/news/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+    if (!response.ok) return { data: null };
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching news item:", error);
+    return { data: null };
+  }
 }

@@ -4,15 +4,20 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 import { Metadata } from "next";
 
 async function getProject(id: string) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API}/api/v1/projects/${id}`,
-    { cache: "no-store" }
-  );
+  try {
+    const API_URL = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
+    const res = await fetch(`${API_URL}/api/v1/projects/${id}`, {
+      cache: "no-store",
+    });
 
-  if (!res.ok) {
+    if (!res.ok) {
+      return null;
+    }
+    return res.json();
+  } catch (error) {
+    console.error("Error fetching project:", error);
     return null;
   }
-  return res.json();
 }
 
 export async function generateMetadata({

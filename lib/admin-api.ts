@@ -1,6 +1,6 @@
 // Admin API helper functions
 
-const API_BASE = process.env.NEXT_PUBLIC_API;
+const API_BASE = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
 
 function getAuthHeaders() {
   return {

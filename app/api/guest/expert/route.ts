@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   try {
     const requestBody = await request.json();
     
-    const response = await fetch(`http://127.0.0.1:8000/api/v1/consultations`, {
+    const response = await fetch(`${BASE_URL}/consultations`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
