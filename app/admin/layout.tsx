@@ -2,11 +2,10 @@
 
 import type React from "react";
 
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { AdminHeader } from "@/components/admin/header";
-import { checkAdminAuth } from "./actions";
 
 export default function AdminLayout({
   children,
@@ -14,21 +13,9 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  useEffect(() => {
-    // Check authentication
-    if (pathname !== "/admin/login") {
-      const checkAuth = async () => {
-        const isAuthenticated = await checkAdminAuth();
-        if (!isAuthenticated) {
-          router.push("/admin/login");
-        }
-      };
-      checkAuth();
-    }
-  }, [pathname, router]);
+
 
   // Don't show layout on login page
   if (pathname === "/admin/login") {

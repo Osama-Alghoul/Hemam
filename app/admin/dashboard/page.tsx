@@ -12,7 +12,6 @@ import { getDashboard } from "@/lib/admin-api";
 import {
   Calendar,
   FolderKanban,
-  Tent,
   Users,
   Mail,
   FileText,

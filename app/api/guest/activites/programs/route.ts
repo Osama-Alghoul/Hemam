@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 const BASE_URL = process.env.BASE_API_URL;
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
     const response = await fetch(`${BASE_URL}/api/v1/activities`, {
       headers: {

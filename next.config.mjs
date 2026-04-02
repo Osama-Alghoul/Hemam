@@ -18,7 +18,8 @@ const nextConfig = {
     ],
   },
   async rewrites() {
-    const backendUrl = process.env.BASE_API_URL || "http://127.0.0.1:8000";
+    const backendUrl =
+      process.env.BASE_API_URL || "https://api.rowwadhimam.org";
     return [
       {
         source: "/api/:path*",
