@@ -84,25 +84,24 @@ export default function SearchBar() {
 
           {!isLoading &&
             results &&
-            !results.annual_programs?.length &&
-            !results.projects?.length &&
-            !results.camps?.length && (
+            !results.activities?.length &&
+            !results.projects?.length && (
               <div className="p-4 text-center text-gray-500">لا توجد نتائج</div>
             )}
 
-          {results?.annual_programs && results.annual_programs.length > 0 && (
+          {results?.activities && results.activities.length > 0 && (
             <div className="p-2">
               <h3 className="text-xs font-semibold text-gray-500 mb-2 px-2">
                 البرامج
               </h3>
-              {results.annual_programs.map((program) => (
+              {results.activities.map((activity) => (
                 <Link
-                  key={program.id}
-                  href={`/programs/${program.id}`}
+                  key={activity.id}
+                  href={`/programs/${activity.id}`}
                   className="block px-2 py-2 hover:bg-gray-50 rounded-sm text-sm"
                   onClick={() => setShowResults(false)}
                 >
-                  {getLocalizedContent(program.title)}
+                  {getLocalizedContent(activity.title)}
                 </Link>
               ))}
             </div>

@@ -3,47 +3,39 @@ export type LocalizedString = {
   en: string;
 };
 
+export interface SearchHistory {
+  id: number;
+  year: number;
+  achievements: (string | null)[];
+  images: {
+    id: number;
+    image: string;
+  }[];
+}
+
+export interface Activity {
+  id: number;
+  title: LocalizedString;
+  description: LocalizedString;
+  carousel: string[];
+  isOpen: boolean;
+  season: string;
+  applicationDeadline: string;
+  duration: string;
+  capacity: string;
+  history: SearchHistory[];
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  description: string;
+  images: string[];
+}
+
 export interface Search {
   query: string;
   total_results: number;
-  annual_programs: [
-    {
-      id: number;
-      title: LocalizedString | string;
-      description: LocalizedString | string;
-      image: string;
-      isOpen: boolean;
-      applicationDeadline: string;
-      duration: string;
-      capacity: string;
-      history: [
-        {
-          year: number;
-          image: string;
-          achievements: string[];
-        }
-      ];
-    }
-  ];
-  projects: [
-    {
-      id: number;
-      title: LocalizedString | string;
-      description: LocalizedString | string;
-      images: string[];
-    }
-  ];
-  camps: [
-    {
-      id: number;
-      title: LocalizedString | string;
-      description: LocalizedString | string;
-      image: string;
-      age_range: string;
-      start_date: string;
-      duration: number;
-      capacity: number;
-      locations: string[];
-    }
-  ];
+  activities: Activity[];
+  projects: Project[];
 }
