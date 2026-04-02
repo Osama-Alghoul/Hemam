@@ -12,8 +12,6 @@ import { ImageCardWithModal } from "../ui/imageCardWithModal";
 import { getNews } from "@/lib/api";
 import { NewsItem } from "@/types/news";
 
-const STORAGE_URL = process.env.NEXT_PUBLIC_STORAGE || "";
-
 export default function News() {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -62,15 +60,7 @@ export default function News() {
                 <ImageCardWithModal
                   href={`/news/${item.id}`}
                   title={item.title}
-                  images={
-                    item.image
-                      ? [
-                          item.image.startsWith("http")
-                            ? item.image
-                            : `${STORAGE_URL}/${item.image}`,
-                        ]
-                      : ["/logo.png"]
-                  }
+                  images={[item.image_url || "/logo.png"]}
                   description={item.title}
                 />
               </CarouselItem>

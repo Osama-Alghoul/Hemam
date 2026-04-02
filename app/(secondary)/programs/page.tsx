@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AnuualProgramsPage() {
-  const API_URL = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
+  const API_URL = process.env.NEXT_PUBLIC_API || "";
   let programs: AnnualProgramsProps = { data: [] };
 
   try {

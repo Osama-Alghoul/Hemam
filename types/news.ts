@@ -3,6 +3,7 @@ export interface NewsItem {
   title: string;
   description: string;
   image: string | null;
+  image_url: string | null;
   published_at: string | null;
   button_text?: string | null;
   button_link?: string | null;
