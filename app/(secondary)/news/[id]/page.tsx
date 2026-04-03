@@ -48,11 +48,7 @@ export default async function News({
     notFound();
   }
 
-  const imageUrl = newsItem.image
-    ? newsItem.image.startsWith("http")
-      ? newsItem.image
-      : `${STORAGE_URL}/${newsItem.image}`
-    : "/logo.png";
+  const imageUrl = `/${newsItem.image_url}`;
 
   return (
     <section className="py-20 min-h-[60vh] flex items-center">
