@@ -8,7 +8,7 @@ export default function MobileNav({
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }) {
   return (
-    <div className="lg:hidden py-4 border-t border-border">
+    <div className="xl:hidden py-4 border-t border-border">
       <div className="flex flex-col gap-4">
         {navItems.map((item) => (
           <Link

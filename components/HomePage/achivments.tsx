@@ -4,30 +4,44 @@ import { Statistics } from "@/types/statistics";
 
 export default async function Achievements() {
   const BASE_URL = process.env.BASE_API_URL;
-  const res = await fetch(`${BASE_URL}/api/v1/statistics`, {
-    cache: "no-store",
-  });
+  let statistics: Statistics | null = null;
 
-  const statistics: Statistics = await res.json();
+  try {
+    const res = await fetch(`${BASE_URL}/api/v1/statistics`, {
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      statistics = await res.json();
+    }
+  } catch (error) {
+    console.error("Error fetching statistics:", error);
+  }
+
+  if (!statistics) {
+    return null;
+  }
+
+  const safeStats = statistics.data;
 
   const stats = [
     {
-      value: statistics.data.beneficiaries_count,
+      value: safeStats.beneficiaries_count,
       label: "مستفيد ومستفيدة",
       icon: <Earth className="h-8 w-8 mx-auto mb-3 text-primary" />,
     },
     {
-      value: statistics.data.institutions_count,
+      value: safeStats.institutions_count,
       label: "تطوير مؤسسات وفِرق",
       icon: <BriefcaseBusiness className="h-8 w-8 mx-auto mb-3 text-primary" />,
     },
     {
-      value: statistics.data.trainings_count,
+      value: safeStats.trainings_count,
       label: "تدريب وتأهيل للشباب",
       icon: <Users className="h-8 w-8 mx-auto mb-3 text-primary" />,
     },
     {
-      value: statistics.data.consultations_count,
+      value: safeStats.consultations_count,
       label: "إستشارات تربوية",
       icon: <PenTool className="h-8 w-8 mx-auto mb-3 text-primary" />,
     },

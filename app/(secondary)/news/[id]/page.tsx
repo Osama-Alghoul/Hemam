@@ -48,15 +48,13 @@ export default async function News({
     notFound();
   }
 
-  const imageUrl = `/${newsItem.image_url}`;
-
   return (
     <section className="py-20 min-h-[60vh] flex items-center">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="relative h-[300px] md:h-[400px] w-full">
             <Image
-              src={imageUrl}
+              src={newsItem.image_url || "/logo.png"}
               alt={newsItem.title}
               fill
               className="object-cover"

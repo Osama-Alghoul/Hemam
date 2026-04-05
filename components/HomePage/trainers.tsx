@@ -11,10 +11,24 @@ import {
 
 export default async function Trainers() {
   const BASE_URL = process.env.BASE_API_URL;
-  const res = await fetch(`${BASE_URL}/api/v1/trainers`, {
-    cache: "no-store",
-  });
-  const data: { data: trainers[] } = await res.json();
+  let trainersData: trainers[] = [];
+
+  try {
+    const res = await fetch(`${BASE_URL}/api/v1/trainers`, {
+      cache: "no-store",
+    });
+
+    if (res.ok) {
+      const data: { data: trainers[] } = await res.json();
+      trainersData = data.data || [];
+    }
+  } catch (error) {
+    console.error("Error fetching trainers:", error);
+  }
+
+  if (trainersData.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-20 bg-muted/30">
@@ -29,7 +43,7 @@ export default async function Trainers() {
             className="relative w-full max-w-full px-12"
           >
             <CarouselContent>
-              {data.data.map((trainer, index) => (
+              {trainersData.map((trainer, index) => (
                 <CarouselItem
                   key={index}
                   className="md:basis-1/4 lg:basis-1/5 basis-1/2 "

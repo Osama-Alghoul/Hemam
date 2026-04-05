@@ -6,12 +6,12 @@ export default function DesktopNav({
   navItems: { href: string; label: string }[];
 }) {
   return (
-    <div className="hidden lg:flex items-center gap-8">
+    <div className="hidden xl:flex items-center gap-8">
       {navItems.map((item) => (
         <Link
           key={item.href}
           href={item.href}
-          className="text-foreground hover:text-primary transition-colors font-medium"
+          className="text-foreground hover:text-primary transition-colors font-medium text-[15px]"
         >
           {item.label}
         </Link>
