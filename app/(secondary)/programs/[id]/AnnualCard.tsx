@@ -166,7 +166,7 @@ export default function AnnualCard({
                       "relative h-20 w-20 shrink-0 overflow-hidden rounded-md border-2 transition-all",
                       currentImageIndex === index
                         ? "border-primary"
-                        : "border-transparent opacity-60 hover:opacity-100"
+                        : "border-transparent opacity-60 hover:opacity-100",
                     )}
                   >
                     <Image
