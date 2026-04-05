@@ -137,8 +137,8 @@ export default function NewsAdminPage() {
                 <TableHeader>
                   <TableRow>
                     <TableHead className="w-[80px]">الصورة</TableHead>
-                    <TableHead>العنوان</TableHead>
-                    <TableHead className="hidden md:table-cell">
+                    <TableHead className="text-center">العنوان</TableHead>
+                    <TableHead className="hidden md:table-cell text-center">
                       التاريخ
                     </TableHead>
                     <TableHead className="text-left w-[120px]">
@@ -153,11 +153,7 @@ export default function NewsAdminPage() {
                         <div className="relative w-12 h-12 rounded-md overflow-hidden bg-slate-100">
                           {item.image ? (
                             <Image
-                              src={
-                                item.image.startsWith("http")
-                                  ? item.image
-                                  : `${STORAGE_URL}/${item.image}`
-                              }
+                              src={item.image_url || "/placeholder.svg"}
                               alt={item.title}
                               fill
                               className="object-cover"
@@ -167,7 +163,7 @@ export default function NewsAdminPage() {
                           )}
                         </div>
                       </TableCell>
-                      <TableCell className="font-semibold">
+                      <TableCell className="font-semibold text-center">
                         <div className="flex flex-col">
                           <span>{item.title}</span>
                           <span className="text-xs text-muted-foreground font-normal line-clamp-1 md:hidden">
@@ -177,7 +173,7 @@ export default function NewsAdminPage() {
                           </span>
                         </div>
                       </TableCell>
-                      <TableCell className="hidden md:table-cell text-muted-foreground">
+                      <TableCell className="hidden md:table-cell text-muted-foreground text-center">
                         {new Date(
                           item.created_at || new Date(),
                         ).toLocaleDateString("ar-EG")}
