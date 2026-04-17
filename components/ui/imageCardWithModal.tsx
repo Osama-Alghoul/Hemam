@@ -33,6 +33,7 @@ interface ImageCardProps {
   href?: string;
   showHeader?: boolean;
   rounded?: boolean;
+  initialIndex?: number;
 }
 
 export function ImageCardWithModal({
@@ -51,9 +52,10 @@ export function ImageCardWithModal({
   href,
   showHeader = true,
   rounded = false,
+  initialIndex = 0,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(initialIndex);
   const formattedDate = campDate?.toLocaleDateString("ar-EG-u-nu-latn", {
     year: "numeric",
     month: "long",
@@ -95,7 +97,7 @@ export function ImageCardWithModal({
               className="block relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
             >
               <Image
-                src={images[0] || image}
+                src={images[initialIndex] || image}
                 alt={title || ""}
                 fill
                 className={"object-cover transition-transform hover:scale-105"}
@@ -107,7 +109,7 @@ export function ImageCardWithModal({
               onClick={() => setIsModalOpen(true)}
             >
               <Image
-                src={images[0] || image}
+                src={image !== "/plceholder.svg" ? image : (images[initialIndex] || images[0])}
                 alt={title || ""}
                 fill
                 className={"object-cover transition-transform hover:scale-105"}

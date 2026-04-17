@@ -129,15 +129,15 @@ export default function MapLocationsAdminPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-right">الاسم</TableHead>
+                    <TableHead className="text-center">الاسم</TableHead>
                     <TableHead className="text-center" dir="ltr">
                       Latitude
                     </TableHead>
                     <TableHead className="text-center" dir="ltr">
                       Longitude
                     </TableHead>
-                    <TableHead className="text-right">الوصف</TableHead>
-                    <TableHead className="text-left">الإجراءات</TableHead>
+                    <TableHead className="text-center">الوصف</TableHead>
+                    <TableHead className="text-center">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -156,7 +156,7 @@ export default function MapLocationsAdminPage() {
                         {loc.description || "-"}
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center justify-center gap-2">
                           <Button
                             variant="ghost"
                             size="icon"

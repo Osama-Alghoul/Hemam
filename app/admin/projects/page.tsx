@@ -1,14 +1,27 @@
-"use client"
+"use client";
 
 // TODO : fix update project
 // TODO : fix delete project
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { getProjects, deleteProject } from "@/lib/admin-api"
-import { Plus, Edit, Trash2, FolderKanban, ImageIcon } from "lucide-react"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { getProjects, deleteProject } from "@/lib/admin-api";
+import { Plus, Edit, Trash2, FolderKanban, ImageIcon } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,55 +31,55 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { ProjectDialog } from "@/components/admin/project-dialog"
-import { Badge } from "@/components/ui/badge"
-import { ProjectsArray } from "@/types/projects-admin"
+} from "@/components/ui/alert-dialog";
+import { ProjectDialog } from "@/components/admin/project-dialog";
+import { Badge } from "@/components/ui/badge";
+import { ProjectsArray } from "@/types/projects-admin";
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<ProjectsArray>([])
-  const [loading, setLoading] = useState(true)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<any>(null)
+  const [projects, setProjects] = useState<ProjectsArray>([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<any>(null);
 
   useEffect(() => {
-    loadProjects()
-  }, [])
+    loadProjects();
+  }, []);
 
   const loadProjects = async () => {
     try {
-      const data = await getProjects()
-      setProjects(data.data || data)
+      const data = await getProjects();
+      setProjects(data.data || data);
     } catch (error) {
-      console.log("[v0] Load projects error:", error)
+      console.log("[v0] Load projects error:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleEdit = (project: any) => {
-    setSelectedProject(project)
-    setDialogOpen(true)
-  }
+    setSelectedProject(project);
+    setDialogOpen(true);
+  };
 
   const handleDelete = async () => {
-    if (!selectedProject) return
+    if (!selectedProject) return;
     try {
-      await deleteProject(selectedProject.id)
-      await loadProjects()
-      setDeleteDialogOpen(false)
-      setSelectedProject(null)
+      await deleteProject(selectedProject.id);
+      await loadProjects();
+      setDeleteDialogOpen(false);
+      setSelectedProject(null);
     } catch (error) {
-      console.log("[v0] Delete error:", error)
+      console.log("[v0] Delete error:", error);
     }
-  }
+  };
 
   const handleDialogClose = (refresh?: boolean) => {
-    setDialogOpen(false)
-    setSelectedProject(null)
-    if (refresh) loadProjects()
-  }
+    setDialogOpen(false);
+    setSelectedProject(null);
+    if (refresh) loadProjects();
+  };
 
   return (
     <div className="p-6 space-y-6">
@@ -87,12 +100,18 @@ export default function ProjectsPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-8 text-muted-foreground">جار التحميل...</div>
+            <div className="text-center py-8 text-muted-foreground">
+              جار التحميل...
+            </div>
           ) : projects.length === 0 ? (
             <div className="text-center py-12">
               <FolderKanban className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">لا يوجد مشاريع</p>
-              <Button variant="outline" className="mt-4 bg-transparent" onClick={() => setDialogOpen(true)}>
+              <Button
+                variant="outline"
+                className="mt-4 bg-transparent"
+                onClick={() => setDialogOpen(true)}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 اضف مشروعك الأول
               </Button>
@@ -112,32 +131,42 @@ export default function ProjectsPage() {
                 <TableBody>
                   {projects.map((project) => (
                     <TableRow key={project.id}>
-                      <TableCell className="font-medium">{project.title.ar}</TableCell>
+                      <TableCell className="font-medium">
+                        {project.title.ar}
+                      </TableCell>
                       <TableCell className="max-w-md truncate">
                         {project.description.ar}
                       </TableCell>
                       <TableCell>
                         <div className="flex items-center gap-1 text-muted-foreground">
                           <ImageIcon className="w-4 h-4" />
-                          <span className="text-sm">{project.images?.length || 0}</span>
+                          <span className="text-sm">
+                            {project.images?.length || 0}
+                          </span>
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={project.is_active ? "default" : "secondary"}>
+                        <Badge
+                          variant={project.is_active ? "default" : "secondary"}
+                        >
                           {project.is_active ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(project)}>
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => handleEdit(project)}
+                          >
                             <Edit className="w-4 h-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
                             onClick={() => {
-                              setSelectedProject(project)
-                              setDeleteDialogOpen(true)
+                              setSelectedProject(project);
+                              setDeleteDialogOpen(true);
                             }}
                           >
                             <Trash2 className="w-4 h-4 text-destructive" />
@@ -153,7 +182,11 @@ export default function ProjectsPage() {
         </CardContent>
       </Card>
 
-      <ProjectDialog open={dialogOpen} onClose={handleDialogClose} project={selectedProject} />
+      <ProjectDialog
+        open={dialogOpen}
+        onClose={handleDialogClose}
+        project={selectedProject}
+      />
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
@@ -165,12 +198,15 @@ export default function ProjectsPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>الغاء</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground">
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }

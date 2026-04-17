@@ -141,7 +141,7 @@ export default function NewsAdminPage() {
                     <TableHead className="hidden md:table-cell text-center">
                       التاريخ
                     </TableHead>
-                    <TableHead className="text-left w-[120px]">
+                    <TableHead className="text-center w-[120px]">
                       الإجراءات
                     </TableHead>
                   </TableRow>
@@ -179,7 +179,7 @@ export default function NewsAdminPage() {
                         ).toLocaleDateString("ar-EG")}
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center justify-center gap-2">
                           <Link href={`/news/${item.id}`} target="_blank">
                             <Button variant="ghost" size="icon" title="عرض">
                               <ExternalLink className="w-4 h-4 text-slate-400" />

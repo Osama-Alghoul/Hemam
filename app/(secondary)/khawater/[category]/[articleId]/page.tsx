@@ -112,6 +112,7 @@ export default async function ArticlePage({
                         title={``}
                         showHeader={false}
                         images={articleImages}
+                        initialIndex={index}
                         className="p-0"
                       />
                     </CarouselItem>

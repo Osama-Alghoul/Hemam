@@ -42,7 +42,7 @@ export default function AdminReviewsPage() {
   const [reviews, setReviews] = useState<ReviewAdmin[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedReview, setSelectedReview] = useState<ReviewAdmin | null>(
-    null
+    null,
   );
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [actionLoading, setActionLoading] = useState<number | null>(null);
@@ -136,24 +136,24 @@ export default function AdminReviewsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-right">الاسم</TableHead>
-                    <TableHead className="text-right">البرنامج</TableHead>
+                    <TableHead className="text-center">الاسم</TableHead>
+                    <TableHead className="text-center">البرنامج</TableHead>
                     <TableHead className="text-center">التقييم</TableHead>
-                    <TableHead className="text-right min-w-[200px]">
+                    <TableHead className="text-center min-w-[200px]">
                       التعليق
                     </TableHead>
                     <TableHead className="text-center">الحالة</TableHead>
                     <TableHead className="text-center">التاريخ</TableHead>
-                    <TableHead className="text-left">الإجراءات</TableHead>
+                    <TableHead className="text-center">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {reviews.map((review) => (
                     <TableRow key={review.id}>
-                      <TableCell className="font-medium">
+                      <TableCell className="font-medium text-center">
                         {review.person_name}
                       </TableCell>
-                      <TableCell>
+                      <TableCell className="text-center">
                         {review.activity.title?.ar || review.activity.id}
                       </TableCell>
                       <TableCell className="text-center">
@@ -162,7 +162,7 @@ export default function AdminReviewsPage() {
                           <span>{review.rating}</span>
                         </div>
                       </TableCell>
-                      <TableCell className="max-w-xs">
+                      <TableCell className="max-w-xs text-center">
                         {review.comment || "-"}
                       </TableCell>
                       <TableCell className="text-center">
@@ -179,8 +179,8 @@ export default function AdminReviewsPage() {
                       <TableCell className="text-center text-sm text-muted-foreground">
                         {review.created_at}
                       </TableCell>
-                      <TableCell className="text-left">
-                        <div className="flex items-center justify-end gap-2">
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-2">
                           {review.is_published ? (
                             <Button
                               variant="ghost"

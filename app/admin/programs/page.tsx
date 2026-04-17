@@ -184,8 +184,8 @@ export default function AnnualProgramsPage() {
                           {program.is_open ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-2">
                           <Button
                             variant="ghost"
                             size="icon"

@@ -1,11 +1,18 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { getTrainers, deleteTrainer } from "@/lib/admin-api"
-import { Plus, Edit, Trash2, Users, Phone, MailIcon } from "lucide-react"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getTrainers, deleteTrainer } from "@/lib/admin-api";
+import { Plus, Edit, Trash2, Users, Phone, MailIcon } from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,57 +22,57 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { TrainerDialog } from "@/components/admin/trainer-dialog"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { type Trainer } from "@/types/trainers-admin"
-import Image from "next/image"
+} from "@/components/ui/alert-dialog";
+import { TrainerDialog } from "@/components/admin/trainer-dialog";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { type Trainer } from "@/types/trainers-admin";
+import Image from "next/image";
 
 export default function TrainersPage() {
-  const [trainers, setTrainers] = useState<Trainer[]>([])
-  const [loading, setLoading] = useState(true)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [selectedTrainer, setSelectedTrainer] = useState<any>(null)
+  const [trainers, setTrainers] = useState<Trainer[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [selectedTrainer, setSelectedTrainer] = useState<any>(null);
 
   useEffect(() => {
-    loadTrainers()
-  }, [])
+    loadTrainers();
+  }, []);
 
   const loadTrainers = async () => {
     try {
-      const data = await getTrainers()
-      setTrainers(data.data || data)
+      const data = await getTrainers();
+      setTrainers(data.data || data);
     } catch (error) {
-      console.log("[v0] Load trainers error:", error)
+      console.log("[v0] Load trainers error:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const handleEdit = (trainer: any) => {
-    setSelectedTrainer(trainer)
-    setDialogOpen(true)
-  }
+    setSelectedTrainer(trainer);
+    setDialogOpen(true);
+  };
 
   const handleDelete = async () => {
-    if (!selectedTrainer) return
+    if (!selectedTrainer) return;
     try {
-      await deleteTrainer(selectedTrainer.id)
-      await loadTrainers()
-      setDeleteDialogOpen(false)
-      setSelectedTrainer(null)
+      await deleteTrainer(selectedTrainer.id);
+      await loadTrainers();
+      setDeleteDialogOpen(false);
+      setSelectedTrainer(null);
     } catch (error) {
-      console.log("[v0] Delete error:", error)
+      console.log("[v0] Delete error:", error);
     }
-  }
+  };
 
   const handleDialogClose = (refresh?: boolean) => {
-    setDialogOpen(false)
-    setSelectedTrainer(null)
-    if (refresh) loadTrainers()
-  }
+    setDialogOpen(false);
+    setSelectedTrainer(null);
+    if (refresh) loadTrainers();
+  };
 
   return (
     <div className="p-6 space-y-6">
@@ -85,12 +92,18 @@ export default function TrainersPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center py-8 text-muted-foreground">جار التحميل...</div>
+            <div className="text-center py-8 text-muted-foreground">
+              جار التحميل...
+            </div>
           ) : trainers.length === 0 ? (
             <div className="text-center py-12">
               <Users className="w-12 h-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">لا يوجد أي مدربين</p>
-              <Button variant="outline" className="mt-4 bg-transparent" onClick={() => setDialogOpen(true)}>
+              <Button
+                variant="outline"
+                className="mt-4 bg-transparent"
+                onClick={() => setDialogOpen(true)}
+              >
                 <Plus className="w-4 h-4 mr-2" />
                 قم باضافة مدربك الأول
               </Button>
@@ -124,30 +137,43 @@ export default function TrainersPage() {
                           </Avatar>
                           <div>
                             <p className="font-medium">{trainer.name.ar}</p>
-                            <p className="text-sm text-muted-foreground">{trainer.bio.ar}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {trainer.bio.ar}
+                            </p>
                           </div>
                         </div>
                       </TableCell>
                       <TableCell>{trainer.created_at}</TableCell>
                       <TableCell>
-                        <Badge variant={trainer.is_active ? "default" : "secondary"}>
+                        <Badge
+                          variant={trainer.is_active ? "default" : "secondary"}
+                        >
                           {trainer.is_active ? "نشط" : "غير نشط"}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <img src={trainer.image} alt="صورة المدرب" width={100} height={100} />
+                        <img
+                          src={trainer.image}
+                          alt="صورة المدرب"
+                          width={100}
+                          height={100}
+                        />
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleEdit(trainer)}>
+                      <TableCell className="text-center">
+                        <div className="flex items-center justify-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            onClick={() => handleEdit(trainer)}
+                          >
                             <Edit className="w-4 h-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="icon"
                             onClick={() => {
-                              setSelectedTrainer(trainer)
-                              setDeleteDialogOpen(true)
+                              setSelectedTrainer(trainer);
+                              setDeleteDialogOpen(true);
                             }}
                           >
                             <Trash2 className="w-4 h-4 text-destructive" />
@@ -163,7 +189,11 @@ export default function TrainersPage() {
         </CardContent>
       </Card>
 
-      <TrainerDialog open={dialogOpen} onClose={handleDialogClose} trainer={selectedTrainer} />
+      <TrainerDialog
+        open={dialogOpen}
+        onClose={handleDialogClose}
+        trainer={selectedTrainer}
+      />
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
@@ -175,12 +205,15 @@ export default function TrainersPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>الغاء</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground">
+            <AlertDialogAction
+              onClick={handleDelete}
+              className="bg-destructive text-destructive-foreground"
+            >
               حذف
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
+  );
 }

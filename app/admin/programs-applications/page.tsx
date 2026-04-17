@@ -191,7 +191,7 @@ export default function ProgramsApplicationsPage() {
                     <TableHead className="hidden md:table-cell">
                       التاريخ
                     </TableHead>
-                    <TableHead className="text-left">الإجراءات</TableHead>
+                    <TableHead className="text-center">الإجراءات</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -248,7 +248,7 @@ export default function ProgramsApplicationsPage() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="flex items-center justify-end gap-2">
+                        <div className="flex items-center justify-center gap-2">
                           {!req.is_read && (
                             <Button
                               variant="ghost"
