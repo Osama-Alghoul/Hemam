@@ -3,7 +3,6 @@ import HeroBanner from "@/components/ui/heroBanner";
 import { type AnnualProgramsProps } from "@/types/annual";
 import ProgramsList from "@/components/ProgramsList";
 import { Metadata } from "next";
-import { toast } from "react-hot-toast";
 
 export const metadata: Metadata = {
   title: "البرامج - مركز همم",
@@ -26,7 +25,7 @@ export default async function AnuualProgramsPage() {
       programs = await data.json();
     }
   } catch (error) {
-    toast.error("حدث خطأ غير متوقع.");
+    console.error("Error fetching programs:", error);
   }
 
   return (

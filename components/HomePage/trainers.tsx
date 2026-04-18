@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { type trainers } from "@/types/trainers";
 import { ImageCardWithModal } from "../ui/imageCardWithModal";
 import {
