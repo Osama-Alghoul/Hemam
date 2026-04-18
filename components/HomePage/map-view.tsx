@@ -140,12 +140,14 @@ function LControlButtons() {
       <button
         onClick={() => map.zoomIn()}
         className="w-10 h-10 bg-white rounded-xl shadow-lg flex items-center justify-center text-slate-600 hover:text-primary transition-colors border border-slate-100"
+        aria-label="Zoom in"
       >
         <span className="text-xl font-bold">+</span>
       </button>
       <button
         onClick={() => map.zoomOut()}
         className="w-10 h-10 bg-white rounded-xl shadow-lg flex items-center justify-center text-slate-600 hover:text-primary transition-colors border border-slate-100"
+        aria-label="Zoom out"
       >
         <span className="text-xl font-bold">−</span>
       </button>

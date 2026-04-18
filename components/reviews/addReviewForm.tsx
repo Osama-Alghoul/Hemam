@@ -49,7 +49,7 @@ export default function AddReviewForm({
 
       if (response.ok) {
         toast.success(
-          result.message || "شكرًا لتقييمك! سيتم مراجعة التقييم ونشره قريباً."
+          result.message || "شكرًا لتقييمك! سيتم مراجعة التقييم ونشره قريباً.",
         );
         reset();
         setRating(5);
@@ -96,6 +96,7 @@ export default function AddReviewForm({
               onClick={() => setRating(star)}
               onMouseEnter={() => setHover(star)}
               onMouseLeave={() => setHover(0)}
+              aria-label={`star ${star}`}
             >
               <Star
                 className={`h-6 w-6 transition-colors ${

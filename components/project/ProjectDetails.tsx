@@ -81,8 +81,9 @@ export default function ProjectDetails({
                 "relative h-16 w-16 shrink-0 overflow-hidden rounded-md border-2 transition-all",
                 currentImageIndex === index
                   ? "border-primary"
-                  : "border-transparent opacity-60 hover:opacity-100"
+                  : "border-transparent opacity-60 hover:opacity-100",
               )}
+              aria-label={`thumbnail ${index + 1}`}
             >
               <Image
                 src={image || "/placeholder.svg"}

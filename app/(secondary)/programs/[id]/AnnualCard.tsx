@@ -168,6 +168,7 @@ export default function AnnualCard({
                         ? "border-primary"
                         : "border-transparent opacity-60 hover:opacity-100",
                     )}
+                    aria-label={`thumbnail ${index + 1}`}
                   >
                     <Image
                       src={img.image || "/placeholder.svg"}

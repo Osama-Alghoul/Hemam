@@ -76,10 +76,10 @@ export default function TrainerForm() {
         toast.error(errorData.message || "حدث خطأ أثناء التسجيل");
         if (res.status === 422) {
           const firstError = Object.values(
-            errorData.errors || {}
+            errorData.errors || {},
           )[0] as string[];
           throw new Error(
-            firstError?.[0] || errorData.message || "بيانات غير صالحة"
+            firstError?.[0] || errorData.message || "بيانات غير صالحة",
           );
         }
         throw new Error(errorData.message || "حدث خطأ أثناء التسجيل");
@@ -321,6 +321,7 @@ export default function TrainerForm() {
             hover:opacity-90
             transition
           "
+          aria-label={loading ? "جاري الإرسال..." : "إرسال الطلب"}
         >
           {loading ? "جاري الإرسال..." : "إرسال الطلب"}
         </button>
