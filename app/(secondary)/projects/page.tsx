@@ -37,6 +37,7 @@ export default async function ProjectsPage() {
                 {...project}
                 href={`/projects/${project.id}`}
                 ShowModal={false}
+                priority={index < 2}
               />
             ))}
           </div>

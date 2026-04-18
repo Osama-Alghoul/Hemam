@@ -34,6 +34,7 @@ interface ImageCardProps {
   showHeader?: boolean;
   rounded?: boolean;
   initialIndex?: number;
+  priority?: boolean;
 }
 
 export function ImageCardWithModal({
@@ -53,6 +54,7 @@ export function ImageCardWithModal({
   showHeader = true,
   rounded = false,
   initialIndex = 0,
+  priority = false,
 }: ImageCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(initialIndex);
@@ -96,26 +98,34 @@ export function ImageCardWithModal({
               href={href}
               className="block relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
             >
-              <Image
-                src={images[initialIndex] || image}
-                alt={title || ""}
-                fill
-                className={"object-cover transition-transform hover:scale-105"}
-              />
-            </Link>
-          ) : (
-            <div
-              className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
-              onClick={() => setIsModalOpen(true)}
-            >
-              <Image
-                src={image !== "/plceholder.svg" ? image : (images[initialIndex] || images[0])}
-                alt={title || ""}
-                fill
-                className={"object-cover transition-transform hover:scale-105"}
-              />
-            </div>
-          )}
+                <Image
+                  src={images[initialIndex] || image}
+                  alt={title || ""}
+                  fill
+                  priority={priority}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className={"object-cover transition-transform hover:scale-105"}
+                />
+              </Link>
+            ) : (
+              <div
+                className="relative aspect-square w-full cursor-pointer overflow-hidden bg-muted"
+                onClick={() => setIsModalOpen(true)}
+              >
+                <Image
+                  src={
+                    image !== "/plceholder.svg"
+                      ? image
+                      : images[initialIndex] || images[0]
+                  }
+                  alt={title || ""}
+                  fill
+                  priority={priority}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className={"object-cover transition-transform hover:scale-105"}
+                />
+              </div>
+            )}
           <Activity mode={showHeader ? "visible" : "hidden"}>
             <CardHeader>
               <CardTitle className="md:text-xl md:font-bold text-base">

@@ -162,6 +162,7 @@ export default function ContactFrom() {
               href="https://www.facebook.com/rowwad.himam"
               target="_blank"
               className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+              aria-label="Facebook"
             >
               <Facebook className="h-5 w-5 text-white" />
             </a>
@@ -169,6 +170,7 @@ export default function ContactFrom() {
               href="https://www.instagram.com/rowwad.himam/"
               target="_blank"
               className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+              aria-label="Instagram"
             >
               <Instagram className="h-5 w-5 text-white" />
             </a>
@@ -176,6 +178,7 @@ export default function ContactFrom() {
               href="https://www.youtube.com/channel/UC951WVOa09tYJCAQ31CbqSQ"
               target="_blank"
               className="w-10 h-10 rounded-full bg-linear-to-br from-accent to-primary flex items-center justify-center hover:opacity-80 transition-opacity"
+              aria-label="Youtube"
             >
               <Youtube className="h-5 w-5 text-white" />
             </a>

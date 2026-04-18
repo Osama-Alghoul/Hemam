@@ -67,8 +67,10 @@ export default function RootLayout({
         />
       </head>
       <body className={`${cairo.className} font-sans antialiased`}>
-        <ToasterProvider />
-        {children}
+        <main>
+          <ToasterProvider />
+          {children}
+        </main>
         <Analytics />
       </body>
     </html>

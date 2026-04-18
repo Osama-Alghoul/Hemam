@@ -55,6 +55,8 @@ export default function ProgramsList({ initialPrograms }: ProgramsListProps) {
                     className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-300"
                     width={400}
                     height={200}
+                    priority={index < 2}
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   />
                 </div>
               </CardHeader>
