@@ -40,7 +40,13 @@ export function Navbar() {
             className="xl:hidden"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <button aria-label="Menu">
+                <Menu className="h-6 w-6" />
+              </button>
+            )}
           </Button>
         </div>
 
