@@ -1,4 +1,5 @@
 import { Settings } from "@/types/settings";
+import toast from "react-hot-toast";
 
 const API_BASE = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
 
@@ -14,7 +15,7 @@ export async function submitTrainerApplication(data: any) {
     });
     return response;
   } catch (error) {
-    console.error("Error submitting trainer application:", error);
+    toast.error("حدث خطأ  ما اثناء تقديم الطلب");
     return null;
   }
 }
@@ -44,7 +45,7 @@ export async function searchGlobal(query: string) {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error searching global:", error);
+    toast.error("حدث خطأ  ما اثناء البحث العام");
     return { data: [] };
   }
 }
@@ -61,7 +62,7 @@ export async function getReviews() {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error fetching reviews:", error);
+    toast.error("حدث خطأ  ما اثناء جلب التقييمات");
     return { data: [] };
   }
 }
@@ -81,7 +82,7 @@ export async function getActivityReviews(activityId: string | number) {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error fetching activity reviews:", error);
+    toast.error("حدث خطأ  ما اثناء جلب التقييمات");
     return { data: [] };
   }
 }
@@ -103,7 +104,7 @@ export async function submitReview(data: {
     });
     return response;
   } catch (error) {
-    console.error("Error submitting review:", error);
+    toast.error("حدث خطأ  ما اثناء تقديم التقييم");
     return null;
   }
 }
@@ -125,7 +126,7 @@ export async function getSettings(): Promise<Settings> {
     const data = await response.json();
     return data;
   } catch (error) {
-    console.error("Error fetching settings:", error);
+    toast.error("حدث خطأ  ما اثناء جلب البيانات");
     // Return fallback settings to prevent build/runtime crashes
     return {
       site_name: "مركز همم",
@@ -153,7 +154,7 @@ export async function getKhawatirCategories() {
     }
     return response.json();
   } catch (error) {
-    console.error("Error fetchingawatir categories:", error);
+    toast.error("حدث خطأ  ما اثناء جلب التصنيفات");
     return { data: [] };
   }
 }
@@ -173,7 +174,7 @@ export async function getKhawatirPosts(categoryId: number | string) {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error fetching khawater posts:", error);
+    toast.error("حدث خطأ  ما اثناء جلب المنشورات");
     return { data: [] };
   }
 }
@@ -190,7 +191,7 @@ export async function getKhaterPost(id: number | string) {
     if (!response.ok) return { data: null };
     return response.json();
   } catch (error) {
-    console.error("Error fetching khater post:", error);
+    toast.error("حدث خطأ  ما اثناء جلب المنشور");
     return { data: null };
   }
 }
@@ -207,7 +208,7 @@ export async function getProgram(id: string | number) {
     if (!response.ok) return { data: null };
     return response.json();
   } catch (error) {
-    console.error("Error fetching program:", error);
+    toast.error("حدث خطأ  ما اثناء جلب البرنامج");
     return { data: null };
   }
 }
@@ -225,7 +226,7 @@ export async function getMapLocations() {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error fetching map locations:", error);
+    toast.error("حدث خطأ  ما اثناء جلب المواقع");
     return { data: [] };
   }
 }
@@ -242,7 +243,7 @@ export async function submitActivityRequest(data: any) {
     });
     return response.json();
   } catch (error) {
-    console.error("Error submitting activity request:", error);
+    toast.error("حدث خطأ  ما اثناء تقديم طلب النشاط");
     return { success: false };
   }
 }
@@ -260,7 +261,7 @@ export async function getNews() {
     if (!response.ok) return { data: [] };
     return response.json();
   } catch (error) {
-    console.error("Error fetching news:", error);
+    toast.error("حدث خطأ  ما اثناء جلب الاخبار");
     return { data: [] };
   }
 }
@@ -277,7 +278,7 @@ export async function getNewsItem(id: number | string) {
     if (!response.ok) return { data: null };
     return response.json();
   } catch (error) {
-    console.error("Error fetching news item:", error);
+    toast.error("حدث خطأ  ما اثناء جلب الخبر");
     return { data: null };
   }
 }

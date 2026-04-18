@@ -18,6 +18,7 @@ import { Activity } from "react";
 import ProgramReviewsDialog from "@/components/reviews/programReviewsDialog";
 
 import { Metadata } from "next";
+import toast from "react-hot-toast";
 
 async function getAnnualProgram(id: string) {
   const BASE_URL = process.env.BASE_API_URL;
@@ -25,7 +26,7 @@ async function getAnnualProgram(id: string) {
     cache: "no-store",
   });
   if (!response.ok) {
-    console.error("Fetch failed");
+    toast.error("حدث خطأ غير متوقع.");
     throw new Error(`Failed to fetch program: ${response.status}`);
   }
   return response.json();

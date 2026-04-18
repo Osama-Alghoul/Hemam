@@ -40,7 +40,6 @@ export default async function News({
     const data = await getNewsItem(id);
     newsItem = data.data || data;
   } catch (e) {
-    console.error(e);
     notFound();
   }
 

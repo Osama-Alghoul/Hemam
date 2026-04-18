@@ -47,6 +47,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Consultation } from "@/types/consulations-admin";
+import toast from "react-hot-toast";
 
 export default function ConsultationsPage() {
   const [consultations, setConsultations] = useState<Consultation[]>([]);
@@ -68,11 +69,11 @@ export default function ConsultationsPage() {
   const loadConsultations = async () => {
     try {
       const data = await getConsultations(
-        filter === "all" ? undefined : filter
+        filter === "all" ? undefined : filter,
       );
       setConsultations(data.data || data);
     } catch (error) {
-      console.log("[v0] Load consultations error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     } finally {
       setLoading(false);
     }
@@ -81,7 +82,7 @@ export default function ConsultationsPage() {
   const handleStatusUpdate = async (
     id: number,
     status: string,
-    notes?: string
+    notes?: string,
   ) => {
     try {
       await updateConsultationStatus(id, status, notes);
@@ -89,7 +90,7 @@ export default function ConsultationsPage() {
       setStatusDialogOpen(false);
       setAdminNotes("");
     } catch (error) {
-      console.log("[v0] Update status error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
@@ -101,12 +102,12 @@ export default function ConsultationsPage() {
       setDeleteDialogOpen(false);
       setSelectedConsultation(null);
     } catch (error) {
-      console.log("[v0] Delete error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
   const getStatusColor = (
-    status: string
+    status: string,
   ): "default" | "secondary" | "destructive" | "outline" => {
     switch (status) {
       case "pending":
@@ -183,8 +184,8 @@ export default function ConsultationsPage() {
                             {consultation.status === "pending"
                               ? "معلقة"
                               : consultation.status === "in_progress"
-                              ? "جار العمل عليها"
-                              : "انجزت"}
+                                ? "جار العمل عليها"
+                                : "انجزت"}
                           </Badge>
                         </div>
                         <CardDescription className="mt-1">
@@ -243,7 +244,7 @@ export default function ConsultationsPage() {
                               month: "short",
                               day: "numeric",
                               year: "numeric",
-                            }
+                            },
                           )}
                         </p>
                         <Button
@@ -330,7 +331,7 @@ export default function ConsultationsPage() {
                 <p className="text-sm mt-1">
                   {selectedConsultation?.created_at &&
                     new Date(
-                      selectedConsultation.created_at
+                      selectedConsultation.created_at,
                     ).toLocaleDateString("en-US", {
                       year: "numeric",
                       month: "long",
@@ -399,7 +400,7 @@ export default function ConsultationsPage() {
                   handleStatusUpdate(
                     selectedConsultation.id,
                     selectedConsultation.status,
-                    adminNotes
+                    adminNotes,
                   );
                 }
               }}

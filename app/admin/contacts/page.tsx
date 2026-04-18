@@ -33,6 +33,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { type ContactsAdmin } from "@/types/contacts-admin";
+import toast from "react-hot-toast";
 
 export default function ContactsPage() {
   const [contacts, setContacts] = useState<ContactsAdmin[]>([]);
@@ -52,11 +53,11 @@ export default function ContactsPage() {
       const contactsArray = Array.isArray(data)
         ? data
         : data.data && Array.isArray(data.data)
-        ? data.data
-        : [];
+          ? data.data
+          : [];
       setContacts(contactsArray);
     } catch (error) {
-      console.log("Load contacts error:", error);
+      toast.error("حدث خطأ غير متوقع.");
       setContacts([]);
     } finally {
       setLoading(false);
@@ -68,7 +69,7 @@ export default function ContactsPage() {
       await markContactRead(id);
       await loadContacts();
     } catch (error) {
-      console.log("Mark read error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
@@ -80,7 +81,7 @@ export default function ContactsPage() {
       setDeleteDialogOpen(false);
       setSelectedContact(null);
     } catch (error) {
-      console.log("Delete error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
@@ -210,7 +211,7 @@ export default function ContactsPage() {
                           day: "numeric",
                           hour: "2-digit",
                           minute: "2-digit",
-                        }
+                        },
                       )}
                     </p>
                   </CardContent>
@@ -273,7 +274,7 @@ export default function ContactsPage() {
                       day: "numeric",
                       hour: "2-digit",
                       minute: "2-digit",
-                    }
+                    },
                   )}
               </p>
             </div>

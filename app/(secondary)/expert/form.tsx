@@ -31,7 +31,6 @@ export default function Form() {
     e.preventDefault();
     try {
       setLoading(true);
-      console.log(formData);
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API}/api/guest/expert`,
         {

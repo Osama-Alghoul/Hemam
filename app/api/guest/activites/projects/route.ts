@@ -17,8 +17,6 @@ export async function GET(request: Request) {
     const data = await response.json();
     return NextResponse.json(data, { status: 200 });
   } catch (error: any) {
-    console.error("Error fetching data from college API:", error.message);
-
     return NextResponse.json(
       { message: "Internal Server Error", error: error.message },
       { status: 500 }

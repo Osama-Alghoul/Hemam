@@ -22,7 +22,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json(successData, { status: 200 });
   } catch (error: any) {
-    console.error("Error in contact form submission handler:", error.message);
 
     return NextResponse.json(
       { success: false, message: "Internal Server Error during processing." },

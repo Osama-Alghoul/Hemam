@@ -43,7 +43,7 @@ export default function ApplyPage({
         const program = data.data || data;
         setProgramName(program.title.ar);
       } catch (error) {
-        console.error("Failed to fetch program:", error);
+        toast.error("حدث خطأ غير متوقع.");
       } finally {
         setFetching(false);
       }
@@ -61,8 +61,7 @@ export default function ApplyPage({
       });
       toast.success("تم التسجيل بنجاح");
     } catch (error) {
-      console.error(error);
-      toast.error("حدث خطأ أثناء التسجيل");
+      toast.error("حدث خطأ غير متوقع.");
     } finally {
       setLoading(false);
     }

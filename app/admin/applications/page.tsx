@@ -46,10 +46,11 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { AdminApplicationsProps } from "@/types/applications-admin";
 import { string } from "zod";
+import toast from "react-hot-toast";
 
 export default function ApplicationsPage() {
   const [applications, setApplications] = useState<AdminApplicationsProps[]>(
-    []
+    [],
   );
   const [loading, setLoading] = useState(true);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -92,7 +93,7 @@ export default function ApplicationsPage() {
       const data = await getApplications();
       setApplications(data.data || data);
     } catch (error) {
-      console.log("Load applications error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     } finally {
       setLoading(false);
     }
@@ -103,7 +104,7 @@ export default function ApplicationsPage() {
       await updateApplicationStatus(id, status);
       await loadApplications();
     } catch (error) {
-      console.log("Update status error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
@@ -142,7 +143,7 @@ export default function ApplicationsPage() {
         updated_at: "",
       });
     } catch (error) {
-      console.log("Delete error:", error);
+      toast.error("حدث خطأ غير متوقع.");
     }
   };
 
@@ -217,8 +218,8 @@ export default function ApplicationsPage() {
                           {app.status === "pending"
                             ? "معلق"
                             : app.status === "approved"
-                            ? "مقبول"
-                            : "مرفوض"}
+                              ? "مقبول"
+                              : "مرفوض"}
                         </Badge>
                       </div>
                       <CardDescription className="mt-1">
@@ -446,8 +447,8 @@ export default function ApplicationsPage() {
                     {selectedApp?.status === "pending"
                       ? "معلق"
                       : selectedApp.status === "approved"
-                      ? "مقبول"
-                      : "مرفوض"}
+                        ? "مقبول"
+                        : "مرفوض"}
                   </Badge>
                 </p>
               </div>
@@ -461,7 +462,7 @@ export default function ApplicationsPage() {
                         year: "numeric",
                         month: "long",
                         day: "numeric",
-                      }
+                      },
                     )}
                 </p>
               </div>

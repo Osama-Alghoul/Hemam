@@ -2,10 +2,12 @@ import ProjectDetails from "@/components/project/ProjectDetails";
 import Breadcrumb from "@/components/ui/breadcrumb";
 
 import { Metadata } from "next";
+import toast from "react-hot-toast";
 
 async function getProject(id: string) {
   try {
-    const API_URL = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
+    const API_URL =
+      process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
     const res = await fetch(`${API_URL}/api/v1/projects/${id}`, {
       cache: "no-store",
     });
@@ -15,7 +17,7 @@ async function getProject(id: string) {
     }
     return res.json();
   } catch (error) {
-    console.error("Error fetching project:", error);
+    toast.error("حدث خطأ غير متوقع.");
     return null;
   }
 }
@@ -77,7 +79,7 @@ export default async function ProjectPage({
       </div>
     );
   } catch (error) {
-    console.error("Failed to fetch project", error);
+    toast.error("حدث خطأ غير متوقع.");
     return <div>حدث خطأ أثناء جلب المشروع</div>;
   }
 }
