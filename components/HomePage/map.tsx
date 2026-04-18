@@ -119,6 +119,7 @@ export default function MapSection() {
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="p-3 bg-white/90 backdrop-blur-md shadow-lg rounded-full text-slate-700 hover:text-primary transition-colors border border-white/20"
+              aria-label={isMenuOpen ? "Close map menu" : "Open map menu"}
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -150,6 +151,7 @@ export default function MapSection() {
                           ? "bg-primary text-white shadow-lg ring-2 ring-primary/20"
                           : "bg-white/50 hover:bg-white text-slate-700 hover:shadow-md"
                       }`}
+                      aria-label={loc.name}
                     >
                       <div className="flex items-center justify-between mb-1">
                         <span className="font-semibold">{loc.name}</span>
