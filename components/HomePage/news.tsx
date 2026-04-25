@@ -55,13 +55,13 @@ export default function News() {
             {news.map((item) => (
               <CarouselItem
                 key={item.id}
-                className="md:basis-1/3 lg:basis-1/4 basis-1/2"
+                className="md:basis-1/3 lg:basis-1/4 basis-full"
               >
                 <ImageCardWithModal
                   href={`/news/${item.id}`}
                   title={item.title}
                   images={[item.image_url || "/logo.png"]}
-                  description={item.title}
+                  description={item.description}
                 />
               </CarouselItem>
             ))}

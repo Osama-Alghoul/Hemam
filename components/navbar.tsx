@@ -41,11 +41,9 @@ export function Navbar() {
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? (
-              <X className="h-6 w-6" />
+              <X className="h-6 w-6" aria-label="Close Menu" />
             ) : (
-              <button aria-label="Menu">
-                <Menu className="h-6 w-6" />
-              </button>
+              <Menu className="h-6 w-6" aria-label="Menu" />
             )}
           </Button>
         </div>
