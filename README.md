@@ -36,7 +36,7 @@ npm run dev
 ```
 📂 هيكلية المجلدات (Project Structure)
 ```bash
-src/
+
 ├── app/              # المسارات والصفحات (App Router)
 ├── components/       # المكونات (UI, Layout, Common)
 ├── hooks/            # الخطافات المخصصة (Custom Hooks)
@@ -51,6 +51,3 @@ src/
 Lead Frontend Developer: Osama Alghoul
 
 Backend Developer: Mai Osama AL Moqayad
-
-## 📄 الترخيص (License)
-Private Project - جميع الحقوق محفوظة لمؤسسة همم.
