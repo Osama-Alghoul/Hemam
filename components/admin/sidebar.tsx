@@ -19,6 +19,8 @@ import {
   LogOut,
   MapPin,
   Newspaper,
+  Film,
+  Handshake,
 } from "lucide-react";
 
 const navigation = [
@@ -38,8 +40,12 @@ const navigation = [
   { name: "الخواطر", href: "/admin/khawatier", icon: BookOpen },
   { name: "الخريطة", href: "/admin/map", icon: MapPin },
   { name: "الأخبار", href: "/admin/news", icon: Newspaper },
+  { name: "شركاء النجاح", href: "/admin/partners", icon: Handshake },
+  { name: "الفيديو التعريفي", href: "/admin/video", icon: Film },
   { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
 ];
+
+
 
 export function AdminSidebar() {
   const pathname = usePathname();
