@@ -13,28 +13,27 @@ const AnimatedAchievementCard = ({
   label: string;
   icon: React.ReactNode;
 }) => {
-  const cardRef = useRef(null);
+  const cardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    const currentCard = cardRef.current;
+    if (!currentCard) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           setInView(true);
-          observer.unobserve(cardRef.current);
+          observer.unobserve(currentCard);
         }
       },
       { threshold: 0.4 }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
+    observer.observe(currentCard);
 
     return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
-      }
+      observer.unobserve(currentCard);
     };
   }, []);
 
