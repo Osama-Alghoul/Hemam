@@ -1,6 +1,31 @@
 import LazyYouTubeVideo from "./YTimport";
+import { getVideo } from "@/lib/api";
 
-export default function VideoIntro() {
+function getYouTubeId(url: string) {
+  if (!url) return null;
+  if (/^[a-zA-Z0-9_-]{11}$/.test(url)) {
+    return url;
+  }
+  const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
+  const match = url.match(regExp);
+  return match && match[2].length === 11 ? match[2] : null;
+}
+
+export default async function VideoIntro() {
+  let videoId = "26OneP-GMn8"; // fallback default video ID
+
+  try {
+    const res = await getVideo();
+    if (res && res.success && res.data?.video_url) {
+      const extractedId = getYouTubeId(res.data.video_url);
+      if (extractedId) {
+        videoId = extractedId;
+      }
+    }
+  } catch (error) {
+    console.error("Failed to load video in VideoIntro:", error);
+  }
+
   return (
     <section className="py-16 bg-muted/30">
       <div className="container mx-auto px-4">
@@ -10,7 +35,7 @@ export default function VideoIntro() {
             شاهد رحلتنا في بناء جيل واعٍ ومتميز
           </p>
           <div className="aspect-video bg-card rounded-3xl shadow-lg overflow-hidden">
-            <LazyYouTubeVideo />
+            <LazyYouTubeVideo videoId={videoId} />
           </div>
         </div>
       </div>

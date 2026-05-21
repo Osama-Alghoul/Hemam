@@ -282,3 +282,46 @@ export async function getNewsItem(id: number | string) {
     return { data: null };
   }
 }
+
+export async function getVideo() {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/video`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching video settings:", error);
+    return null;
+  }
+}
+
+export async function getPartners() {
+  try {
+    const response = await fetch(`${API_BASE}/api/v1/partners`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      return null;
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error("Error fetching partners:", error);
+    return null;
+  }
+}
+

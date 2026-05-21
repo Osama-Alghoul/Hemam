@@ -574,3 +574,58 @@ export async function deleteNews(id: number) {
   });
   return res.json();
 }
+
+// Video Settings
+export async function getAdminVideo() {
+  const res = await adminFetch(`/api/admin/video`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function updateAdminVideo(videoUrl: string) {
+  const res = await adminFetch(`/api/admin/video`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ video_url: videoUrl }),
+  });
+  return res.json();
+}
+
+export async function deleteAdminVideo() {
+  const res = await adminFetch(`/api/admin/video`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// Partners Settings
+export async function getAdminPartners() {
+  const res = await adminFetch(`/api/admin/partners`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function createAdminPartner(data: FormData) {
+  const res = await fetch(`${API_BASE}/api/admin/partners`, {
+    method: "POST",
+    body: data,
+  });
+  return res.json();
+}
+
+export async function deleteAdminPartner(id: number) {
+  const res = await adminFetch(`/api/admin/partners/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+

@@ -6,8 +6,32 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "../ui/carousel";
+import { getPartners } from "@/lib/api";
 
-export default function Partners() {
+export default async function Partners() {
+  const defaultPartners = [
+    { id: 2, name: "شريك 2", image_url: "/Partners/P2.jpg" },
+    { id: 3, name: "شريك 3", image_url: "/Partners/P3.jpg" },
+    { id: 4, name: "شريك 4", image_url: "/Partners/P4.jpg" },
+    { id: 5, name: "شريك 5", image_url: "/Partners/P5.jpg" },
+    { id: 6, name: "شريك 6", image_url: "/Partners/P6.jpg" },
+    { id: 7, name: "شريك 7", image_url: "/Partners/P7.jpg" },
+    { id: 8, name: "شريك 8", image_url: "/Partners/P8.jpg" },
+    { id: 9, name: "شريك 9", image_url: "/Partners/P9.jpg" },
+    { id: 10, name: "شريك 10", image_url: "/Partners/P10.jpg" },
+  ];
+
+  let displayPartners = defaultPartners;
+
+  try {
+    const res = await getPartners();
+    if (res && res.data && res.data.length > 0) {
+      displayPartners = res.data;
+    }
+  } catch (error) {
+    console.error("Failed to load partners in Partners component:", error);
+  }
+
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
@@ -20,24 +44,22 @@ export default function Partners() {
           className="relative w-full max-w-full px-12"
         >
           <CarouselContent>
-            {["P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10"].map(
-              (partner, index) => (
-                <CarouselItem
-                  key={index}
-                  className="md:basis-1/4 lg:basis-1/5 basis-1/2"
-                >
-                  <div className="relative aspect-square">
-                    <Image
-                      src={`/Partners/${partner}.jpg`}
-                      alt="صورة مدرب"
-                      fill
-                      objectFit="cover"
-                      className="group-hover:scale-110 transition-transform duration-300 rounded-full"
-                    />
-                  </div>
-                </CarouselItem>
-              )
-            )}
+            {displayPartners.map((partner) => (
+              <CarouselItem
+                key={partner.id}
+                className="md:basis-1/4 lg:basis-1/5 basis-1/2"
+              >
+                <div className="relative aspect-square">
+                  <Image
+                    src={partner.image_url}
+                    alt={partner.name || "صورة شريك"}
+                    fill
+                    objectFit="cover"
+                    className="group-hover:scale-110 transition-transform duration-300 rounded-full"
+                  />
+                </div>
+              </CarouselItem>
+            ))}
           </CarouselContent>
           <CarouselPrevious className="left-2" />
           <CarouselNext className="right-2" />
@@ -46,3 +68,4 @@ export default function Partners() {
     </section>
   );
 }
+
