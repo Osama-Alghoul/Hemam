@@ -1,10 +1,10 @@
 import { BriefcaseBusiness, Earth, PenTool, Users } from "lucide-react";
 import AnimatedAchievementCard from "./achivmentCard";
-import { Statistics } from "@/types/statistics";
+import { StatisticsResponse } from "@/types/statistics";
 
 export default async function Achievements() {
   const BASE_URL = process.env.BASE_API_URL;
-  let statistics: Statistics | null = null;
+  let statistics: StatisticsResponse | null = null;
 
   try {
     const res = await fetch(`${BASE_URL}/api/v1/statistics`, {

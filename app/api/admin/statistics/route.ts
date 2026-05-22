@@ -41,7 +41,7 @@ export async function PUT(request: Request) {
     const token = cookieStore.get("admin_token");
     const body = await request.json();
 
-    const response = await fetch(`${BASE_URL}/api/admin/statistics`, {
+    const response = await fetch(`${BASE_URL}/api/admin/statistics/${body.id}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",

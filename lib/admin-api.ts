@@ -297,7 +297,7 @@ export async function updateSettings(settings: any[]) {
 
 // Statistics
 export async function getStatistics() {
-  const res = await adminFetch(`/api/admin/statistics`, {
+  const res = await adminFetch(`/api/v1/statistics`, {
     headers: {
       "Content-Type": "application/json",
     },
@@ -305,10 +305,41 @@ export async function getStatistics() {
   return res.json();
 }
 
-export async function updateStatistics(data: any) {
+export async function getStatisticsIcons() {
+  const res = await adminFetch(`/api/admin/statistics/icons`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
+
+export async function addStatistic(data: {
+  title: string;
+  count: string;
+  icon_name: string;
+}) {
   const res = await adminFetch(`/api/admin/statistics`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function updateStatistic(
+  id: number,
+  data: { title: string; count: string; icon_name: string },
+) {
+  const res = await adminFetch(`/api/admin/statistics/${id}`, {
     method: "PUT",
     body: JSON.stringify(data),
+  });
+  return res.json();
+}
+
+export async function deleteStatistic(id: number) {
+  const res = await adminFetch(`/api/admin/statistics/${id}`, {
+    method: "DELETE",
   });
   return res.json();
 }
