@@ -11,45 +11,127 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getStatistics, updateStatistics } from "@/lib/admin-api";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import {
+  getStatistics,
+  deleteStatistic,
+} from "@/lib/admin-api";
 import {
   BarChart3,
-  Save,
   Users,
   Building2,
   GraduationCap,
   MessageSquare,
+  Briefcase,
+  Heart,
+  Calendar,
+  Lightbulb,
+  Target,
+  Award,
+  BookOpen,
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  Handshake,
+  Trophy,
 } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import toast from "react-hot-toast";
+import { StatisticsDialog, type StatisticItem } from "@/components/admin/statistics-dialog";
+
+
+const PLACEHOLDER_STATISTICS: StatisticItem[] = [
+  {
+    title: "عدد المستفيدين",
+    count: "5000",
+    icon_name: "Users",
+  },
+  {
+    title: "المشاريع المنفذة",
+    count: "50",
+    icon_name: "Briefcase",
+  },
+  {
+    title: "البرامج التدريبية",
+    count: "30",
+    icon_name: "BookOpen",
+  },
+  {
+    title: "الشركاء",
+    count: "15",
+    icon_name: "Handshake",
+  },
+];
+
+const iconMap: Record<string, React.ElementType> = {
+  Users,
+  Building2,
+  GraduationCap,
+  MessageSquare,
+  Briefcase,
+  Heart,
+  Calendar,
+  Lightbulb,
+  Target,
+  Award,
+  BookOpen,
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  Handshake,
+  Trophy,
+};
 
 export default function StatisticsPage() {
-  const [formData, setFormData] = useState({
-    beneficiaries_count: 0,
-    institutions_count: 0,
-    trainings_count: 0,
-    consultations_count: 0,
-  });
+  const [statisticsItems, setStatisticsItems] = useState<StatisticItem[]>([]);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
+  const [selectedStatistic, setSelectedStatistic] = useState<StatisticItem | null>(null);
+  const [dialogOpen, setDialogOpen] = useState(false);
 
   useEffect(() => {
-    loadStatistics();
+    loadData();
   }, []);
 
-  const loadStatistics = async () => {
+  const loadData = async () => {
     try {
+      setLoading(true);
       const data = await getStatistics();
-      const stats = data.data || data;
-      setFormData({
-        beneficiaries_count: stats.beneficiaries_count || 0,
-        institutions_count: stats.institutions_count || 0,
-        trainings_count: stats.trainings_count || 0,
-        consultations_count: stats.consultations_count || 0,
-      });
+
+      // Load statistics items
+      let items = Array.isArray(data) ? data : [];
+      if (data.data && Array.isArray(data.data)) {
+        items = data.data;
+      }
+
+      // If no items exist, use placeholders
+      if (items.length === 0) {
+        setStatisticsItems(PLACEHOLDER_STATISTICS);
+      } else {
+        setStatisticsItems(items);
+      }
     } catch (error) {
       toast.error("حدث خطأ أثناء جلب الاحصاءات");
+      // Set placeholders on error
+      setStatisticsItems(PLACEHOLDER_STATISTICS);
     } finally {
       setLoading(false);
     }
@@ -57,39 +139,61 @@ export default function StatisticsPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
+    // This form is removed - statistics are managed through the dialog
+  };
+
+  const handleEdit = (item: StatisticItem) => {
+    setSelectedStatistic(item);
+    setDialogOpen(true);
+  };
+
+  const handleCreate = () => {
+    setSelectedStatistic(null);
+    setDialogOpen(true);
+  };
+
+  const handleDialogClose = (refresh?: boolean) => {
+    setDialogOpen(false);
+    setSelectedStatistic(null);
+    if (refresh) loadData();
+  };
+
+  const handleDelete = async () => {
+    if (!deleteId) return;
+
     try {
-      await updateStatistics(formData);
-      toast.success("تم تحديث الاحصاءات بنجاح");
+      await deleteStatistic(deleteId);
+      toast.success("تم حذف الإحصائية بنجاح");
+      loadData();
     } catch (error) {
-      toast.error("حدث خطأ أثناء تحديث الاحصاءات");
+      toast.error("حدث خطأ أثناء الحذف");
     } finally {
-      setSaving(false);
+      setDeleteId(null);
     }
   };
 
   const stats = [
     {
       name: "المستفيدين",
-      value: formData.beneficiaries_count,
+      value: 0,
       icon: Users,
       color: "text-blue-600",
     },
     {
-      name: "تطوير مؤسسات وفرق",
-      value: formData.institutions_count,
+      name: "المشاريع",
+      value: 0,
       icon: Building2,
       color: "text-purple-600",
     },
     {
-      name: "تدريب وتأهيل",
-      value: formData.trainings_count,
+      name: "البرامج",
+      value: 0,
       icon: GraduationCap,
       color: "text-green-600",
     },
     {
-      name: "الاستشارات",
-      value: formData.consultations_count,
+      name: "الشركاء",
+      value: 0,
       icon: MessageSquare,
       color: "text-orange-600",
     },
@@ -107,123 +211,115 @@ export default function StatisticsPage() {
       {loading ? (
         <Card>
           <CardContent className="pt-6">
-            <div className="text-center py-8 text-muted-foreground">
-              جار التحميل...
+            <div className="flex justify-center py-8">
+              <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
           </CardContent>
         </Card>
       ) : (
         <>
-          {/* Preview Cards */}
-          <div>
-            <h2 className="text-lg font-semibold mb-4">الاحصاءات الحالية</h2>
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {stats.map((stat) => (
-                <Card
-                  key={stat.name}
-                  className="bg-primary/5 border-primary/20"
-                >
-                  <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                    <CardTitle className="text-sm font-medium">
-                      {stat.name}
-                    </CardTitle>
-                    <stat.icon className={`w-5 h-5 ${stat.color}`} />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-3xl font-bold text-primary">
-                      {stat.value.toLocaleString()}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Update Form */}
+          {/* Statistics Items List */}
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BarChart3 className="w-5 h-5" />
-                تحديث الاحصاءات
-              </CardTitle>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div>
+                <CardTitle className="flex items-center gap-2">
+                  <BarChart3 className="w-5 h-5" />
+                  إدارة الإحصائيات المعروضة
+                </CardTitle>
+                <CardDescription>أضف وعدل الإحصائيات المعروضة على الموقع</CardDescription>
+              </div>
+              <Button onClick={handleCreate} className="gap-2" size="sm">
+                <Plus className="w-4 h-4" />
+                إضافة إحصائية
+              </Button>
             </CardHeader>
             <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-2">
-                    <Label htmlFor="beneficiaries_count">عدد المستفيدين</Label>
-                    <Input
-                      id="beneficiaries_count"
-                      type="number"
-                      value={formData.beneficiaries_count}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          beneficiaries_count: Number.parseInt(e.target.value),
-                        })
-                      }
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="institutions_count">
-                      تطوير مؤسسات وفرق
-                    </Label>
-                    <Input
-                      id="institutions_count"
-                      type="number"
-                      value={formData.institutions_count}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          institutions_count: Number.parseInt(e.target.value),
-                        })
-                      }
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="trainings_count">تدريب وتأهيل</Label>
-                    <Input
-                      id="trainings_count"
-                      type="number"
-                      value={formData.trainings_count}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          trainings_count: Number.parseInt(e.target.value),
-                        })
-                      }
-                      required
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="consultations_count">عدد الاستشارات</Label>
-                    <Input
-                      id="consultations_count"
-                      type="number"
-                      value={formData.consultations_count}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          consultations_count: Number.parseInt(e.target.value),
-                        })
-                      }
-                      required
-                    />
-                  </div>
+              {statisticsItems.length === 0 ? (
+                <div className="text-center py-12 border rounded-lg border-dashed">
+                  <BarChart3 className="w-12 h-12 mx-auto text-muted-foreground opacity-20 mb-3" />
+                  <p className="text-muted-foreground">لا توجد إحصائيات مضافة</p>
                 </div>
-                <Button
-                  type="submit"
-                  disabled={saving}
-                  className="w-full md:w-auto"
-                >
-                  <Save className="w-4 h-4 mr-2" />
-                  {saving ? "جار الحف..." : "حفظ البيانات"}
-                </Button>
-              </form>
+              ) : (
+                <div className="rounded-md border overflow-hidden">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead className="text-center">العنوان</TableHead>
+                        <TableHead className="text-center">العدد</TableHead>
+                        <TableHead className="text-center">الأيقونة</TableHead>
+                        <TableHead className="text-center w-30">
+                          الإجراءات
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {statisticsItems.map((item) => (
+                        <TableRow key={item.id || item.title}>
+                          <TableCell className="text-center">
+                            {item.title}
+                          </TableCell>
+                          <TableCell className="text-center font-bold">
+                            {item.count}
+                          </TableCell>
+                          <TableCell className="text-center text-sm text-muted-foreground">
+                            {(() => {
+                              const IconComponent = iconMap[item.icon_name];
+                              return IconComponent ? <IconComponent className="w-5 h-5 mx-auto" /> : null;
+                            })()}
+                          </TableCell>
+                          <TableCell className="text-center">
+                            <div className="flex items-center justify-center gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => handleEdit(item)}
+                              >
+                                <Pencil className="w-4 h-4" />
+                              </Button>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                disabled={!item.id}
+                                title={item.id ? "" : "لا يمكن حذف البيانات الافتراضية"}
+                                onClick={() => item.id && setDeleteId(item.id)}
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              )}
             </CardContent>
           </Card>
+
+          {/* Statistics Dialog */}
+          <StatisticsDialog
+            open={dialogOpen}
+            onClose={handleDialogClose}
+            statisticItem={selectedStatistic}
+          />
+
+          {/* Delete Confirmation Dialog */}
+          <AlertDialog open={deleteId !== null} onOpenChange={(open) => !open && setDeleteId(null)}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>تأكيد الحذف</AlertDialogTitle>
+                <AlertDialogDescription>
+                  هل أنت متأكد من حذف هذه الإحصائية؟ لا يمكن التراجع عن هذا الإجراء.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>إلغاء</AlertDialogCancel>
+                <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                  حذف
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </>
       )}
     </div>

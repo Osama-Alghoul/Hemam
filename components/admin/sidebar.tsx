@@ -67,7 +67,7 @@ export function AdminSidebar() {
   };
 
   return (
-    <div className="flex flex-col h-full bg-card border-r border-border">
+    <div className="flex flex-col h-full bg-card border-r border-border overflow-y-auto" style={{"scrollbarWidth" : "none"}}>
       <div className="p-6">
         <h1 className="text-2xl font-bold text-primary">لوحة التحكم</h1>
         <p className="text-sm text-muted-foreground mt-1">نظام الادارة</p>
