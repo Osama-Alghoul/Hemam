@@ -177,30 +177,32 @@ export default function AdminDashboardPage() {
         <h2 className="text-lg font-semibold mb-4">الطلبات المعلقة</h2>
         <div className="grid gap-6 md:grid-cols-3">
           {pendingStats.map((stat) => (
-            <Card
-              key={stat.name}
-              className="hover:border-primary/50 transition-colors cursor-pointer"
-            >
-              <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                <CardTitle className="text-sm font-medium">
-                  {stat.name}
-                </CardTitle>
-                <stat.icon className="w-5 h-5 text-muted-foreground" />
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-baseline gap-2">
-                  <div className="text-3xl font-bold">{stat.value}</div>
-                  {stat.value > 0 && (
-                    <Badge
-                      variant="secondary"
-                      className="bg-accent/20 text-accent-foreground"
-                    >
-                      تحتاج المساعدة
-                    </Badge>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+            <Link key={stat.name} href={stat.href || "#"}>
+              <Card
+                key={stat.name}
+                className="hover:border-primary/50 transition-colors cursor-pointer"
+              >
+                <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
+                  <CardTitle className="text-sm font-medium">
+                    {stat.name}
+                  </CardTitle>
+                  <stat.icon className="w-5 h-5 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="flex items-baseline gap-2">
+                    <div className="text-3xl font-bold">{stat.value}</div>
+                    {stat.value > 0 && (
+                      <Badge
+                        variant="secondary"
+                        className="bg-accent/20 text-accent-foreground"
+                      >
+                        تحتاج المساعدة
+                      </Badge>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           ))}
         </div>
       </div>
