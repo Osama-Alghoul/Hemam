@@ -659,4 +659,35 @@ export async function deleteAdminPartner(id: number) {
   return res.json();
 }
 
+// About Sections
+export async function getAboutSections() {
+  const res = await adminFetch(`/api/admin/goals`, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+  return res.json();
+}
 
+export async function createAboutSection(text: string) {
+  const res = await adminFetch(`/api/admin/goals`, {
+    method: "POST",
+    body: JSON.stringify({ text: text }),
+  });
+  return res.json();
+}
+
+export async function updateAboutSection(id: number, text: string) {
+  const res = await adminFetch(`/api/admin/goals/${id}`, {
+    method: "PUT",
+    body: JSON.stringify({ text: text }),
+  });
+  return res.json();
+}
+
+export async function deleteAboutSection(id: number) {
+  const res = await adminFetch(`/api/admin/goals/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}

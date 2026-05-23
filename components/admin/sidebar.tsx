@@ -21,6 +21,7 @@ import {
   Newspaper,
   Film,
   Handshake,
+  Info,
 } from "lucide-react";
 
 const navigation = [
@@ -41,6 +42,7 @@ const navigation = [
   { name: "الخريطة", href: "/admin/map", icon: MapPin },
   { name: "الأخبار", href: "/admin/news", icon: Newspaper },
   { name: "شركاء النجاح", href: "/admin/partners", icon: Handshake },
+  { name: "من نحن", href: "/admin/about", icon: Info },
   { name: "الفيديو التعريفي", href: "/admin/video", icon: Film },
   { name: "الاحصاءات", href: "/admin/statistics", icon: BarChart3 },
 ];
