@@ -1,17 +1,56 @@
-'use client'
+"use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import CountUp from "react-countup";
 import { Card, CardContent } from "@/components/ui/card";
+
+import {
+  Users,
+  Building2,
+  GraduationCap,
+  MessageSquare,
+  Briefcase,
+  Heart,
+  Calendar,
+  Lightbulb,
+  Target,
+  Award,
+  BookOpen,
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  Handshake,
+  Trophy,
+} from "lucide-react";
+
+const iconMap: Record<string, React.ElementType> = {
+  Users,
+  Building2,
+  GraduationCap,
+  MessageSquare,
+  Briefcase,
+  Heart,
+  Calendar,
+  Lightbulb,
+  Target,
+  Award,
+  BookOpen,
+  Plus,
+  Pencil,
+  Trash2,
+  Loader2,
+  Handshake,
+  Trophy,
+};
 
 const AnimatedAchievementCard = ({
   targetValue,
   label,
   icon,
 }: {
-  targetValue: number;
+  targetValue: string;
   label: string;
-  icon: React.ReactNode;
+  icon: string;
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -27,7 +66,7 @@ const AnimatedAchievementCard = ({
           observer.unobserve(currentCard);
         }
       },
-      { threshold: 0.4 }
+      { threshold: 0.4 },
     );
 
     observer.observe(currentCard);
@@ -40,19 +79,14 @@ const AnimatedAchievementCard = ({
   return (
     <Card ref={cardRef} className="rounded-3xl">
       <CardContent className="p-8 text-center md:px-8 px-4">
-        {icon}
+        {(() => {
+          const IconComponent = iconMap[icon];
+          return IconComponent ? (
+            <IconComponent className="w-5 h-5 mx-auto" />
+          ) : null;
+        })()}
         <h3 className="text-4xl font-bold text-primary mb-2">
-          {inView ? (
-            <CountUp
-              start={0}
-              end={targetValue}
-              duration={2.5} 
-              separator="," 
-              useEasing={true}
-            />
-          ) : (
-            "0"
-          )}
+          {inView ? targetValue : "0"}
         </h3>
         <p className="text-muted-foreground">{label}</p>
       </CardContent>
