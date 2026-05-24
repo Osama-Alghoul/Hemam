@@ -5,6 +5,18 @@ export interface AdminStatisticsIcons {
 }
 
 // POST /api/admin/statistics
+export interface AdminStatisticsPostRequest {
+  title: string;
+  count: string;
+  icon_name: string;
+}
+
+export interface AdminStatisticsPostBody {
+  title: string;
+    count: string;
+    icon_name: string;
+}
+
 export interface AdminStatisticsAddResponse {
   success: boolean;
   message: string;

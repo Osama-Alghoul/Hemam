@@ -35,6 +35,42 @@ export async function GET() {
   }
 }
 
+export async function POST(request: Request) {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_token");
+    const body = await request.json();
+
+    const response = await fetch(`${BASE_URL}/api/admin/statistics`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: token ? `admin_token=${token.value}` : "",
+      },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      return NextResponse.json(
+        { message: "Failed to create statistics", ...errorData },
+        { status: response.status }
+      );
+    }
+
+    const data = await response.json();
+    return NextResponse.json(data, { status: 201 });
+  } catch (error: any) {
+    console.error("Error creating statistics:", error.message);
+
+    return NextResponse.json(
+      { message: "Internal Server Error" },
+      { status: 500 }
+    );
+  }
+}
+
 export async function PUT(request: Request) {
   try {
     const cookieStore = await cookies();
