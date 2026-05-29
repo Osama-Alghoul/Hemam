@@ -18,7 +18,7 @@ export default async function Achievements() {
     console.error("Error fetching statistics:", error);
   }
 
-  if (!statistics) {
+  if (!statistics || statistics?.data.length == 0) {
     return null;
   }
 
