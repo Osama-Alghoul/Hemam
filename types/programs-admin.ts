@@ -17,6 +17,8 @@ export interface ProgramAdmin {
   order?: number;
   history: history[] | [];
   season: string;
+  form_url?: string;
+  formUrl?: string;
 }
 
 interface history {
@@ -38,6 +40,8 @@ export interface ProgramAdminAll {
     en: string;
   };
   image: string;
+  form_url: string;
+  formUrl?: string;
   is_open: boolean;
   season: string;
 }
