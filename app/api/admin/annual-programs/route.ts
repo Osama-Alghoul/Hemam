@@ -21,7 +21,7 @@ export async function GET() {
     if (!response.ok) {
       return NextResponse.json(
         { message: "Unauthorized" },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -32,7 +32,7 @@ export async function GET() {
 
     return NextResponse.json(
       { message: "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -58,7 +58,7 @@ export async function POST(request: Request) {
         // @ts-ignore - Required for streaming in Node.js fetch
         duplex: "half",
         credentials: "include",
-      }
+      },
     );
 
     const data = await response.json().catch(() => ({}));
@@ -73,7 +73,7 @@ export async function POST(request: Request) {
     console.error("Route Handler Error:", error.message);
     return NextResponse.json(
       { message: "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

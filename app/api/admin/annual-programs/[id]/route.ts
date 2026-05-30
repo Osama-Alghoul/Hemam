@@ -5,7 +5,7 @@ const BASE_URL = process.env.BASE_API_URL;
 
 export async function GET(
   request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id } = await context.params;
@@ -27,13 +27,13 @@ export async function GET(
         },
         cache: "no-store",
         credentials: "include",
-      }
+      },
     );
 
     if (!response.ok) {
       return NextResponse.json(
         { message: "Failed to fetch annual program" },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -44,14 +44,14 @@ export async function GET(
 
     return NextResponse.json(
       { message: "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function POST(
   request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id } = await context.params;
@@ -74,14 +74,14 @@ export async function POST(
         },
         body: formData,
         credentials: "include",
-      }
+      },
     );
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       return NextResponse.json(
         { message: "Failed to update annual program", ...errorData },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -92,14 +92,14 @@ export async function POST(
 
     return NextResponse.json(
       { message: "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
 
 export async function DELETE(
   request: Request,
-  context: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> },
 ) {
   try {
     const { id } = await context.params;
@@ -121,7 +121,7 @@ export async function DELETE(
           Cookie: token ? `admin_token=${token.value}` : "",
         },
         credentials: "include",
-      }
+      },
     );
 
     if (!response.ok) {
@@ -129,7 +129,7 @@ export async function DELETE(
       console.error("Laravel Delete Error:", errorText);
       return NextResponse.json(
         { message: "Failed to delete annual program", details: errorText },
-        { status: response.status }
+        { status: response.status },
       );
     }
 
@@ -140,7 +140,7 @@ export async function DELETE(
 
     return NextResponse.json(
       { message: "Internal Server Error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

@@ -19,8 +19,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { createProgram, getProgram, updateProgram } from "@/lib/admin-api";
-import { ProgramAdmin, ProgramAdminAll } from "@/types/programs-admin";
+import { createProgram, updateProgram } from "@/lib/admin-api";
+import { ProgramAdmin } from "@/types/programs-admin";
 import toast from "react-hot-toast";
 import {
   Select,
@@ -57,6 +57,7 @@ const programSchema = z.object({
       }),
     )
     .optional(),
+  form_url: z.string().optional(),
 });
 
 type ProgramFormValues = z.infer<typeof programSchema>;
@@ -93,6 +94,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
       order: 0,
       season: "",
       history: [],
+      form_url: "",
     },
   });
 
@@ -128,6 +130,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
             imageFiles: [],
             existingImages: h.images || [],
           })) || [],
+        form_url: program.formUrl || program.form_url || "",
       });
       setImagePreview(program.image || "");
     } else {
@@ -141,6 +144,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
         order: 0,
         season: "",
         history: [],
+        form_url: "",
       });
       setImagePreview("");
     }
@@ -194,17 +198,6 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
     });
   };
 
-  const updateAchievement = (
-    index: number,
-    achIndex: number,
-    value: string,
-  ) => {
-    const currentValues = getValues(`history.${index}`);
-    const achievements = currentValues.achievements || [];
-    achievements[achIndex] = value;
-    update(index, { ...currentValues, achievements });
-  };
-
   const removeAchievement = (index: number, achIndex: number) => {
     const currentValues = getValues(`history.${index}`);
     const achievements = currentValues.achievements || [];
@@ -222,6 +215,7 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
     data.append("capacity", values.capacity || "");
     data.append("order", values.order.toString());
     data.append("season", values.season || "");
+    data.append("form_url", values.form_url || "");
 
     if (imageFile) data.append("image", imageFile);
 
@@ -346,6 +340,19 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
           <div className="space-y-2">
             <Label>الوصف</Label>
             <Textarea {...register("description_ar")} rows={3} dir="rtl" />
+          </div>
+
+          {/* Form URL */}
+          <div className="space-y-2">
+            <Label>رابط النموذج</Label>
+            <Input
+              {...register("form_url")}
+              dir="ltr"
+              placeholder="https://docs.google.com/forms/example"
+            />
+            {errors.form_url && (
+              <p className="text-sm text-red-500">{errors.form_url.message}</p>
+            )}
           </div>
 
           {/* Dates & Order */}

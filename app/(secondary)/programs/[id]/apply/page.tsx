@@ -25,7 +25,7 @@ export default function ApplyPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = use(params);
-  const [programName, setProgramName] = useState<string>("");
+  const [program, setProgram] = useState<any>({});
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
 
@@ -41,7 +41,7 @@ export default function ApplyPage({
       try {
         const data = await getProgram(id);
         const program = data.data || data;
-        setProgramName(program.title.ar);
+        setProgram(program);
       } catch (error) {
         toast.error("حدث خطأ غير متوقع.");
       } finally {
@@ -70,7 +70,7 @@ export default function ApplyPage({
   return (
     <>
       <HeroBanner
-        title={fetching ? "سجل الان" : `سجل الان - ${programName}`}
+        title={fetching ? "سجل الان" : `سجل الان - ${program?.title?.ar}`}
         subtitle="سيتم التواصل معك بعد اتمام التسجيل"
       />
       <Breadcrumbs
@@ -80,7 +80,44 @@ export default function ApplyPage({
           { label: "التسجيل", path: "" },
         ]}
       />
-      <form
+      {/* Google Form */}
+      <div className="container mx-auto py-10">
+        {/* You can display a title here if needed */}
+        {/* {fetching ? (
+          <p className="text-center">جار التحميل...</p>
+        ) : (
+          <p className="text-center text-muted-foreground">املأ النموذج التالي للتسجيل في برنامج: {programName}</p>
+        )} */}
+
+        <div className="mt-6 w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          {program?.formUrl || program?.form_url ? (
+            fetching ? (
+              <div className="h-96 flex items-center justify-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+              </div>
+            ) : (
+              <iframe
+                key={id} // Force remount if ID changes (optional, but good for caching)
+                src={`${program?.formUrl || program?.form_url}?view=embed`}
+                className="w-full h-300 border-none"
+                style={{
+                  scrollbarWidth: "thin",
+                }}
+                title="نموذج التسجيل"
+                allowFullScreen
+                loading="lazy"
+              />
+            )
+          ) : (
+            <div className="h-96 flex items-center justify-center">
+              <p className="text-center text-muted-foreground">
+                لا يوجد نموذج تسجيل متاح حالياً
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+      {/* <form
         onSubmit={handleSubmit(onSubmit)}
         className="container mx-auto py-10 space-y-4 max-w-lg bg-white p-8 rounded-2xl shadow-sm border border-slate-100"
       >
@@ -165,7 +202,7 @@ export default function ApplyPage({
             "تأكيد التسجيل"
           )}
         </Button>
-      </form>
+      </form> */}
     </>
   );
 }
