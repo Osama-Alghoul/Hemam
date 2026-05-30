@@ -414,9 +414,9 @@ export function ProgramDialog({ open, onClose, program }: ProgramDialogProps) {
           <div className="space-y-4">
             <Label>التاريخ والإنجازات</Label>
 
-            {historyFields.map((field, index) => (
+            {(watch("history") || []).map((field, index) => (
               <div
-                key={field.id}
+                key={historyFields[index]?.id || index}
                 className="p-4 border rounded-lg space-y-2 relative"
               >
                 {/* زر حذف السنة */}
