@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 import "leaflet/dist/leaflet.css";
 import {
   MapPin,
   Navigation,
   ChevronRight,
+  ChevronLeft,
   Menu,
   X,
   Locate,
@@ -59,6 +60,7 @@ export default function MapSection() {
   );
   const [isMenuOpen, setIsMenuOpen] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     async function fetchData() {
@@ -73,6 +75,7 @@ export default function MapSection() {
         setLocations(formattedData);
         if (formattedData.length > 0) {
           setSelectedLocation(formattedData[0]);
+          setCurrentImageIndex(0);
         }
       } catch (error) {
         console.error("Failed to fetch map locations:", error);
@@ -82,6 +85,27 @@ export default function MapSection() {
     }
     fetchData();
   }, []);
+
+  // Reset image index when location changes
+  useEffect(() => {
+    setCurrentImageIndex(0);
+  }, [selectedLocation?.id]);
+
+  const goToPreviousImage = () => {
+    if (selectedLocation?.images) {
+      setCurrentImageIndex((prev) =>
+        prev === 0 ? selectedLocation.images.length - 1 : prev - 1,
+      );
+    }
+  };
+
+  const goToNextImage = () => {
+    if (selectedLocation?.images) {
+      setCurrentImageIndex((prev) =>
+        prev === selectedLocation.images.length - 1 ? 0 : prev + 1,
+      );
+    }
+  };
 
   if (loading) {
     return (
@@ -220,13 +244,42 @@ export default function MapSection() {
                   selectedLocation.images.length > 0 && (
                     <div className="mb-4 -mx-5 -mt-5 h-32 relative">
                       <Image
-                        src={selectedLocation.images[0].image}
+                        src={selectedLocation.images[currentImageIndex].image}
                         alt={selectedLocation.name}
                         width={500}
                         height={500}
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
+
+                      {/* Navigation Arrows */}
+                      {selectedLocation.images.length > 1 && (
+                        <>
+                          <button
+                            onClick={goToPreviousImage}
+                            className="absolute left-2 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow-lg transition-all z-10"
+                            aria-label="السابق"
+                          >
+                            <ChevronLeft size={20} className="text-slate-900" />
+                          </button>
+                          <button
+                            onClick={goToNextImage}
+                            className="absolute right-2 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow-lg transition-all z-10"
+                            aria-label="التالي"
+                          >
+                            <ChevronRight
+                              size={20}
+                              className="text-slate-900"
+                            />
+                          </button>
+
+                          {/* Image Counter */}
+                          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 bg-black/50 text-white px-3 py-1 rounded-full text-xs font-medium">
+                            {currentImageIndex + 1} /{" "}
+                            {selectedLocation.images.length}
+                          </div>
+                        </>
+                      )}
                     </div>
                   )}
                 <div className="flex items-start gap-3">
