@@ -511,30 +511,48 @@ export async function deleteKhawatirPostImage(imageId: number) {
   return handleResponse(res);
 }
 
-// Map Locations
+// 1. Fetch All Locations
 export async function getAdminMapLocations() {
-  const res = await adminFetch("/api/admin/map-locations");
+  const res = await fetch("/api/admin/map-locations");
   return res.json();
 }
 
-export async function createMapLocation(data: any) {
-  const res = await adminFetch("/api/admin/map-locations", {
+// 2. Create Location
+export async function createMapLocation(data: FormData) {
+  const res = await fetch("/api/admin/map-locations", {
     method: "POST",
-    body: JSON.stringify(data),
+    body: data,
   });
   return res.json();
 }
 
-export async function updateMapLocation(id: number, data: any) {
-  const res = await adminFetch(`/api/admin/map-locations/${id}`, {
-    method: "PUT",
-    body: JSON.stringify(data),
+// 3. Update Location
+export async function updateMapLocation(id: number, payload: FormData) {
+  const response = await fetch(`/api/admin/map-locations/${id}`, {
+    method: "POST",
+    body: payload,
   });
-  return res.json();
+
+  const resData = await response.json();
+
+  if (!response.ok) {
+    throw new Error(resData.message || "Failed to update");
+  }
+
+  return resData.data;
 }
 
+// 4. Delete Whole Location
 export async function deleteMapLocation(id: number) {
-  const res = await adminFetch(`/api/admin/map-locations/${id}`, {
+  const res = await fetch(`/api/admin/map-locations/${id}`, {
+    method: "DELETE",
+  });
+  return res.json();
+}
+
+// 5. Delete Specific Image
+export async function deleteMapLocationImage(imageId: number) {
+  const res = await fetch(`/api/admin/map-locations/images/${imageId}`, {
     method: "DELETE",
   });
   return res.json();

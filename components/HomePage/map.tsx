@@ -15,6 +15,24 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Location, MapViewProps } from "@/types/map";
 
 import { getMapLocations } from "@/lib/api";
+import Image from "next/image";
+
+interface MapLocation {
+  id: number;
+  name: string;
+  latitude: string;
+  longitude: string;
+  description: string;
+  created_at: string;
+  updated_at: string;
+  images: {
+    id: number;
+    map_location_id: number;
+    image: string;
+    created_at: string;
+    updated_at: string;
+  }[];
+}
 
 // ... (keep includes, but remove mockData)
 
@@ -24,7 +42,7 @@ const MapComponent = dynamic<MapViewProps>(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[600px] flex items-center justify-center bg-slate-100 animate-pulse rounded-2xl">
+      <div className="w-full h-150 flex items-center justify-center bg-slate-100 animate-pulse rounded-2xl">
         <div className="flex flex-col items-center gap-4 text-slate-400">
           <Locate className="w-12 h-12 animate-spin" />
           <p className="text-lg font-medium">جار تحميل الخريطة...</p>
@@ -45,7 +63,7 @@ export default function MapSection() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const data = await getMapLocations();
+        const data: MapLocation[] = await getMapLocations();
         // Ensure latitude and longitude are numbers
         const formattedData = data.map((loc: any) => ({
           ...loc,
@@ -69,7 +87,7 @@ export default function MapSection() {
     return (
       <section className="relative w-full py-20 px-4 md:px-10 lg:px-20 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="w-full h-[600px] flex items-center justify-center bg-slate-50 animate-pulse rounded-3xl">
+          <div className="w-full h-150 flex items-center justify-center bg-slate-50 animate-pulse rounded-3xl">
             <div className="flex flex-col items-center gap-4 text-slate-400">
               <Locate className="w-12 h-12 animate-spin" />
               <p className="text-lg font-medium">جار تحميل الخريطة...</p>
@@ -106,7 +124,7 @@ export default function MapSection() {
           </motion.p>
         </div>
 
-        <div className="relative rounded-3xl overflow-hidden shadow-md border border-slate-200 md:h-[600px] h-[400px] bg-slate-50">
+        <div className="relative rounded-3xl overflow-hidden shadow-md border border-slate-200 md:h-150 h-100 bg-slate-50">
           {/* Map Section */}
           <MapComponent
             locations={locations}
@@ -196,17 +214,30 @@ export default function MapSection() {
                 key={selectedLocation.id}
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/20"
+                className="bg-white/90 backdrop-blur-md p-5 rounded-2xl shadow-xl border border-white/20 overflow-hidden"
               >
+                {selectedLocation.images &&
+                  selectedLocation.images.length > 0 && (
+                    <div className="mb-4 -mx-5 -mt-5 h-32 relative">
+                      <Image
+                        src={selectedLocation.images[0].image}
+                        alt={selectedLocation.name}
+                        width={500}
+                        height={500}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
+                    </div>
+                  )}
                 <div className="flex items-start gap-3">
-                  <div className="p-2 bg-primary/10 rounded-lg">
+                  <div className="p-2 bg-primary/10 rounded-lg shrink-0">
                     <MapPin className="text-primary" size={24} />
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-900">
+                    <h4 className="font-bold text-slate-900 line-clamp-1">
                       {selectedLocation.name}
                     </h4>
-                    <p className="text-sm text-slate-600 mt-1">
+                    <p className="text-sm text-slate-600 mt-1 line-clamp-2">
                       {selectedLocation.description}
                     </p>
                     <div className="mt-3 flex items-center gap-4 text-xs font-medium text-slate-400">

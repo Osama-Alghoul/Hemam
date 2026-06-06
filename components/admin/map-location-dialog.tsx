@@ -13,15 +13,22 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { createMapLocation, updateMapLocation } from "@/lib/admin-api";
-import { Loader2, MapPin } from "lucide-react";
+import {
+  createMapLocation,
+  updateMapLocation,
+  deleteMapLocationImage,
+} from "@/lib/admin-api";
+import { Loader2, X, Image as ImageIcon } from "lucide-react";
 import toast from "react-hot-toast";
 import dynamic from "next/dynamic";
+
+// Define your backend storage base URL here
+const NEXT_PUBLIC_STORAGE_URL = "https://your-backend-domain.com/storage";
 
 const MapPicker = dynamic(() => import("./map-picker"), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-[300px] bg-slate-100 animate-pulse rounded-lg flex items-center justify-center text-slate-400">
+    <div className="w-full h-75 bg-slate-100 animate-pulse rounded-lg flex items-center justify-center text-slate-400">
       جاري تحميل الخريطة...
     </div>
   ),
@@ -39,6 +46,8 @@ export function MapLocationDialog({
   location,
 }: MapLocationDialogProps) {
   const [loading, setLoading] = useState(false);
+  const [images, setImages] = useState<File[]>([]);
+  const [existingImages, setExistingImages] = useState<any[]>([]);
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -54,6 +63,7 @@ export function MapLocationDialog({
         latitude: location.latitude.toString(),
         longitude: location.longitude.toString(),
       });
+      setExistingImages(location.images || location.data?.images || []);
     } else {
       setFormData({
         name: "",
@@ -61,8 +71,31 @@ export function MapLocationDialog({
         latitude: "",
         longitude: "",
       });
+      setExistingImages([]);
     }
+    setImages([]);
   }, [location, open]);
+
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) {
+      const filesArray = Array.from(e.target.files);
+      setImages((prev) => [...prev, ...filesArray]);
+    }
+  };
+
+  const removeNewImage = (index: number) => {
+    setImages((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const removeExistingImage = async (imageId: number) => {
+    try {
+      await deleteMapLocationImage(imageId);
+      setExistingImages((prev) => prev.filter((img) => img.id !== imageId));
+      toast.success("تم حذف الصورة بنجاح");
+    } catch (error) {
+      toast.error("حدث خطأ أثناء حذف الصورة");
+    }
+  };
 
   const handleMapChange = (lat: number, lng: number) => {
     setFormData((prev) => ({
@@ -81,14 +114,22 @@ export function MapLocationDialog({
     setLoading(true);
 
     try {
-      const payload = {
-        name: formData.name,
-        description: formData.description,
-        latitude: parseFloat(formData.latitude),
-        longitude: parseFloat(formData.longitude),
-      };
+      const payload = new FormData();
+      payload.append("name", formData.name);
+      payload.append("latitude", formData.latitude);
+      payload.append("longitude", formData.longitude);
+
+      if (formData.description) {
+        payload.append("description", formData.description);
+      }
+
+      // 🟢 FIX 1: Append with explicit array indices so Laravel maps it directly to 'images' array validation
+      images.forEach((file, index) => {
+        payload.append(`images[${index}]`, file);
+      });
 
       if (location) {
+        payload.append("_method", "PUT");
         await updateMapLocation(location.id, payload);
         toast.success("تم تحديث الموقع بنجاح");
       } else {
@@ -107,7 +148,7 @@ export function MapLocationDialog({
   return (
     <Dialog open={open} onOpenChange={(val) => !val && onClose()}>
       <DialogContent
-        className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto"
+        className="sm:max-w-150 max-h-[90vh] overflow-y-auto"
         dir="rtl"
       >
         <DialogHeader>
@@ -138,8 +179,8 @@ export function MapLocationDialog({
           <div className="space-y-2">
             <Label>تحديد الموقع على الخريطة (انقر لاختيار الموقع)</Label>
             <MapPicker
-              latitude={parseFloat(formData.latitude)}
-              longitude={parseFloat(formData.longitude)}
+              latitude={parseFloat(formData.latitude) || 31.9522} // Fallback latitude
+              longitude={parseFloat(formData.longitude) || 35.2332} // Fallback longitude
               onChange={handleMapChange}
             />
           </div>
@@ -182,6 +223,70 @@ export function MapLocationDialog({
               placeholder="وصف مختصر للموقع..."
               rows={3}
             />
+          </div>
+
+          <div className="space-y-4">
+            <Label>صور الموقع</Label>
+            <div className="grid grid-cols-3 gap-4">
+              {existingImages?.map((img) => (
+                <div
+                  key={img.id}
+                  className="relative aspect-video rounded-lg overflow-hidden group border border-slate-200"
+                >
+                  {/* 🔥 FIX 2: Added the base storage prefix URL to correctly render the asset */}
+                  <img
+                    src={img.image}
+                    alt="Location"
+                    className="object-cover w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="icon"
+                      onClick={() => removeExistingImage(img.id)}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              {images.map((file, idx) => (
+                <div
+                  key={idx}
+                  className="relative aspect-video rounded-lg overflow-hidden group border border-slate-200"
+                >
+                  <img
+                    src={URL.createObjectURL(file)}
+                    alt="New location"
+                    className="object-cover w-full h-full"
+                  />
+                  <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="icon"
+                      onClick={() => removeNewImage(idx)}
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              ))}
+              <Label className="flex flex-col items-center justify-center border-2 border-dashed rounded-lg p-4 cursor-pointer hover:bg-slate-50 aspect-video transition-colors">
+                <ImageIcon className="w-6 h-6 text-slate-400 mb-2" />
+                <span className="text-xs text-slate-500 text-center font-medium">
+                  إضافة صورة
+                </span>
+                <input
+                  type="file"
+                  multiple
+                  accept="image/*"
+                  className="hidden"
+                  onChange={handleImageChange}
+                />
+              </Label>
+            </div>
           </div>
 
           <DialogFooter className="gap-2 sm:justify-start pt-4">

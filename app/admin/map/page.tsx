@@ -141,7 +141,7 @@ export default function MapLocationsAdminPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {locations.map((loc) => (
+                  {locations?.map((loc) => (
                     <TableRow key={loc.id}>
                       <TableCell className="font-semibold">
                         {loc.name}
