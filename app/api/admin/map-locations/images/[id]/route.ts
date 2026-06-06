@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 
 const BASE_URL = process.env.BASE_API_URL;
 
-export async function DELETE({ params }: { params: Promise<{ id: string }> }) {
+export async function DELETE({ imageId }: { imageId: number }) {
   try {
     const cookieStore = await cookies();
     const token = cookieStore.get("admin_token");
@@ -12,10 +12,8 @@ export async function DELETE({ params }: { params: Promise<{ id: string }> }) {
       return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
     }
 
-    const { id } = await params;
-
     const response = await fetch(
-      `${BASE_URL}/api/admin/map-locations/images/${id}`,
+      `${BASE_URL}/api/admin/map-locations/images/${imageId}`,
       {
         method: "DELETE",
         headers: {
