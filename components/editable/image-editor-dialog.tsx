@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { savePageContent } from "@/app/actions/page-content";
+import { ACCEPTED_IMAGE_TYPES, prepareImage } from "@/lib/prepare-image";
 
 type Props = {
   k: string;
@@ -23,39 +24,10 @@ type Props = {
   onClose: () => void;
 };
 
-const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
 // The upload goes through the site's server, which (on Vercel) refuses
 // request bodies over 4.5MB; stay well under it.
 const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-
-/**
- * Scales a photo down in the browser before uploading, so big phone photos
- * stay small. PNG and WebP keep their format (logos need transparency).
- */
-async function prepareImage(file: File, maxWidth: number): Promise<File> {
-  const bitmap = await createImageBitmap(file);
-  if (bitmap.width <= maxWidth && file.size <= MAX_UPLOAD_BYTES / 2) {
-    bitmap.close();
-    return file;
-  }
-
-  const scale = Math.min(1, maxWidth / bitmap.width);
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  bitmap.close();
-
-  const type = file.type === "image/png" || file.type === "image/webp" ? file.type : "image/jpeg";
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, type, 0.85),
-  );
-  if (!blob) return file;
-
-  const ext = type === "image/png" ? "png" : type === "image/webp" ? "webp" : "jpg";
-  const base = file.name.replace(/\.[^.]+$/, "") || "image";
-  return new File([blob], `${base}.${ext}`, { type });
-}
+const ACCEPTED = ACCEPTED_IMAGE_TYPES;
 
 /** Saves immediately, unlike text and links (those wait for the save bar). */
 export default function ImageEditorDialog({
@@ -92,7 +64,7 @@ export default function ImageEditorDialog({
     }
 
     try {
-      const prepared = await prepareImage(picked, maxWidth);
+      const prepared = await prepareImage(picked, maxWidth, MAX_UPLOAD_BYTES / 2);
       if (prepared.size > MAX_UPLOAD_BYTES) {
         setError("الصورة كبيرة جداً، اختر صورة أصغر.");
         return;

@@ -19,6 +19,7 @@ export default function GoalCard({
       whileInView={{ opacity: 1, y: 0 }} 
       viewport={{ once: true }} 
       transition={{ duration: 0.5 }}
+      className="h-full"
     >
       <Card className="border-2 hover:border-primary transition-colors rounded-3xl h-full">
         <CardContent className="p-8 text-center">

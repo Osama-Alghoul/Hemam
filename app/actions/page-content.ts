@@ -10,12 +10,15 @@ const API_BASE =
 
 export type SaveContentResult = { ok: true } | { ok: false; message: string };
 
+/** A card list (home.goals.cards): every card's fields, in order. */
+export type ListValue = Record<string, string>[];
+
 /**
- * Saves edited texts and links. "" restores the component's default
- * (for an image key it also deletes the uploaded file).
+ * Saves edited texts, links and card lists. "" restores the component's
+ * default (for an image key it also deletes the uploaded file).
  */
 export async function savePageContent(
-  entries: { key: string; value: Draft }[],
+  entries: { key: string; value: Draft | ListValue }[],
 ): Promise<SaveContentResult> {
   if (entries.length === 0) return { ok: true };
 
