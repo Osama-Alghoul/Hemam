@@ -9,6 +9,8 @@ export async function POST(request: Request) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        // Pass the visitor's IP so Laravel rate-limits per visitor, not per Vercel server.
+        "X-Forwarded-For": request.headers.get("x-forwarded-for") ?? "",
       },
       body: JSON.stringify(requestBody),
     });
