@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import Breadcrumb from "@/components/ui/breadcrumb";
 import { BookOpen, User, TrendingUp, Lightbulb } from "lucide-react";
 import { Metadata } from "next";
 import { getKhawatirCategories } from "@/lib/api";
 import { KhaterCategory } from "@/types/khawatir";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 export const metadata: Metadata = {
   title: "خواطر ونسيمات - مركز همم",
@@ -30,7 +31,9 @@ export default async function KhawaterPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <HeroBanner
+      <AdminShortcut href="/admin/khawatier" label="إدارة الخواطر في لوحة التحكم" />
+      <EditableHeroBanner
+        k="khawater"
         title="نسيميات وخواطر"
         subtitle="مساحة للفكر والمعرفة والتطوير الذاتي"
       />

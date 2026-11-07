@@ -19,7 +19,14 @@ import {
 
 import { submitDonation } from "@/lib/api";
 
-export default function DonationForm() {
+/** `title`/`note` let the (server) donate page pass in editable texts. */
+export default function DonationForm({
+  title,
+  note,
+}: {
+  title?: React.ReactNode;
+  note?: React.ReactNode;
+}) {
   const [loading, setLoading] = useState(false);
   const { register, handleSubmit, control, reset } = useForm();
 
@@ -47,9 +54,11 @@ export default function DonationForm() {
         <div className="max-w-2xl mx-auto">
           <Card className="rounded-3xl">
             <CardContent className="p-8">
-              <h2 className="text-2xl font-bold mb-6 text-center">
-                نموذج التبرع
-              </h2>
+              {title ?? (
+                <h2 className="text-2xl font-bold mb-6 text-center">
+                  نموذج التبرع
+                </h2>
+              )}
               <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -160,9 +169,11 @@ export default function DonationForm() {
                   {loading ? "جاري الإرسال..." : "تبرع الآن"}
                 </Button>
 
-                <p className="text-sm text-muted-foreground text-center">
-                  هذا نموذج توضيحي. سيتم التواصل معك لإتمام التبرع.
-                </p>
+                {note ?? (
+                  <p className="text-sm text-muted-foreground text-center">
+                    هذا نموذج توضيحي. سيتم التواصل معك لإتمام التبرع.
+                  </p>
+                )}
               </form>
             </CardContent>
           </Card>

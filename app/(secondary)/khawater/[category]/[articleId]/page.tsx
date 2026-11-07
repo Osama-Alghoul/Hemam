@@ -12,6 +12,7 @@ import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { getKhaterPost, getKhawatirCategories } from "@/lib/api";
 import { KhaterCategory, KhaterPost } from "@/types/khawatir";
 import { Metadata } from "next";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 export async function generateMetadata({
   params,
@@ -64,6 +65,7 @@ export default async function ArticlePage({
 
   return (
     <div className="min-h-screen bg-background">
+      <AdminShortcut href="/admin/khawatier" label="إدارة الخواطر في لوحة التحكم" />
       <HeroBanner title={post.title} subtitle={category.name} />
 
       <Breadcrumb

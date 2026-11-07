@@ -9,6 +9,7 @@ import Donation from "@/components/HomePage/dontations";
 import Map from "@/components/HomePage/map";
 import { SiteNavbar } from "@/components/site-navbar";
 import { EditableText } from "@/components/editable/editable-text";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 import Footer from "@/components/footer";
 import WhatsAppBtn from "@/components/WAbtn";
 import News from "@/components/HomePage/news";
@@ -27,13 +28,16 @@ export default function HomePage() {
       <VideoIntro />
       <News
         title={
-          <EditableText
-            k="home.news.title"
-            as="h2"
-            className="text-4xl font-bold text-center mb-12"
-          >
-            أخبارنا
-          </EditableText>
+          <>
+            <EditableText
+              k="home.news.title"
+              as="h2"
+              className="text-4xl font-bold text-center mb-12"
+            >
+              أخبارنا
+            </EditableText>
+            <AdminShortcut href="/admin/news" label="إدارة الأخبار في لوحة التحكم" variant="inline" />
+          </>
         }
       />
       <Goals />

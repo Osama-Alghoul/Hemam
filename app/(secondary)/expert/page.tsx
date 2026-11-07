@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import Form from "./form";
 import { Metadata } from "next";
 
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function ExpertPage() {
   return (
     <>
-      <HeroBanner
+      <EditableHeroBanner
+        k="expert"
         title="استشر خبير"
         subtitle="احصل على استشارة من خبرائنا في مختلف المجالات"
       />

@@ -3,6 +3,7 @@ import Breadcrumb from "@/components/ui/breadcrumb";
 
 import { Metadata } from "next";
 import toast from "react-hot-toast";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 async function getProject(id: string) {
   try {
@@ -61,6 +62,7 @@ export default async function ProjectPage({
 
     return (
       <div className="container mx-auto py-10 px-4">
+        <AdminShortcut href={`/admin/projects?edit=${id}`} label="تعديل المشروع في لوحة التحكم" />
         <Breadcrumb
           items={[
             { label: "الصفحة الرئيسية", path: "/" },

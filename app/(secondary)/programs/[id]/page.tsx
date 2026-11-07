@@ -19,6 +19,7 @@ import ProgramReviewsDialog from "@/components/reviews/programReviewsDialog";
 
 import { Metadata } from "next";
 import toast from "react-hot-toast";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 async function getAnnualProgram(id: string) {
   const BASE_URL = process.env.BASE_API_URL;
@@ -62,6 +63,7 @@ export default async function ProgramPage({
 
   return (
     <div className="min-h-screen">
+      <AdminShortcut href={`/admin/programs?edit=${id}`} label="تعديل البرنامج في لوحة التحكم" />
       {/* Hero Section */}
       <section className="relative bg-primary text-primary-foreground py-20 md:py-32">
         <div className="container mx-auto px-4 md:px-6">

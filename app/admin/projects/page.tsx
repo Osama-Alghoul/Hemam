@@ -3,6 +3,7 @@
 // TODO : fix update project
 // TODO : fix delete project
 
+import { useEditDeepLink } from "@/hooks/use-edit-deep-link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,6 +63,9 @@ export default function ProjectsPage() {
     setSelectedProject(project);
     setDialogOpen(true);
   };
+
+  // ?edit=<id> from the public site's shortcut.
+  useEditDeepLink(loading, projects, handleEdit);
 
   const handleDelete = async () => {
     if (!selectedProject) return;

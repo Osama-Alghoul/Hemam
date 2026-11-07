@@ -1,7 +1,7 @@
 // Plain module (no "use client"): server sections and client editors both
 // import these.
 
-export type CardResource = "goals" | "statistics" | "partners" | "trainers";
+export type CardResource = "goals" | "aboutGoals" | "statistics" | "partners" | "trainers";
 
 export type CardField = {
   name: string;
@@ -42,6 +42,13 @@ export const CARD_SCHEMAS: Record<CardResource, CardSchema> = {
       { name: "icon", label: "الأيقونة", type: "icon" },
       { name: "title", label: "العنوان", type: "text", required: true, max: 80 },
       { name: "description", label: "الوصف", type: "textarea", max: 300 },
+    ],
+  },
+  // The about page's numbered goals: the backend `goals` table.
+  aboutGoals: {
+    singular: "هدف",
+    fields: [
+      { name: "text", label: "نص الهدف", type: "textarea", required: true, max: 1000 },
     ],
   },
   statistics: {

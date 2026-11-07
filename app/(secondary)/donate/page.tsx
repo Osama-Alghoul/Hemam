@@ -1,7 +1,8 @@
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import DonationForm from "@/components/donation/donationForm";
 import { Metadata } from "next";
+import { EditableText } from "@/components/editable/editable-text";
 
 export const metadata: Metadata = {
   title: "تبرع - مركز همم",
@@ -9,11 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function DonatePage() {
-  const amounts = [100, 250, 500, 1000];
-
   return (
     <>
-      <HeroBanner
+      <EditableHeroBanner
+        k="donate"
         title="ساهم معنا"
         subtitle="تبرعك يساهم في بناء جيل واعٍ ومتميز"
       />
@@ -25,7 +25,18 @@ export default function DonatePage() {
       />
 
       {/* Donation Form */}
-      <DonationForm />
+      <DonationForm
+        title={
+          <EditableText k="donate.form_title" as="h2" className="text-2xl font-bold mb-6 text-center">
+            نموذج التبرع
+          </EditableText>
+        }
+        note={
+          <EditableText k="donate.note" as="p" className="text-sm text-muted-foreground text-center">
+            هذا نموذج توضيحي. سيتم التواصل معك لإتمام التبرع.
+          </EditableText>
+        }
+      />
     </>
   );
 }

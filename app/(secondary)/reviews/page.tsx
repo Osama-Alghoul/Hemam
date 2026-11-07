@@ -1,9 +1,10 @@
 import { Suspense } from "react";
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import ReviewsGrid from "@/components/reviews/reviewsGrid";
 import { Loader2 } from "lucide-react";
 import { Metadata } from "next";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 export const metadata: Metadata = {
   title: "التقييمات - مركز همم",
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 export default function ReviewsPage() {
   return (
     <>
-      <HeroBanner
+      <AdminShortcut href="/admin/reviews" label="مراجعة التقييمات في لوحة التحكم" />
+      <EditableHeroBanner
+        k="reviews"
         title="آراء المشاركين"
         subtitle="اقرأ تجارب وآراء من شاركوا في برامجنا ومخيماتنا"
       />

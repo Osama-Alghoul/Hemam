@@ -22,21 +22,31 @@ export function EditOnly({ children }: { children: React.ReactNode }) {
   return editMode?.editing ? <>{children}</> : null;
 }
 
+/** The opposite: hidden while edit mode is on. */
+export function ViewOnly({ children }: { children: React.ReactNode }) {
+  const editMode = useEditMode();
+  return editMode?.editing ? null : <>{children}</>;
+}
+
 const toolButton =
   "flex h-7 w-7 items-center justify-center rounded-full hover:bg-white/20 disabled:opacity-30 disabled:hover:bg-transparent";
 
 /**
  * Wraps one card. In edit mode it gets a toolbar: edit, move earlier /
  * later (RTL: earlier is to the right), hide (trainers) and delete.
+ * `toolbar="side"` puts it at the row's end instead of on top, for
+ * one-line rows (the about page's goals).
  */
 export function CardControls({
   id,
   children,
   className,
+  toolbar = "top",
 }: {
   id: string | number;
   children: React.ReactNode;
   className?: string;
+  toolbar?: "top" | "side";
 }) {
   const editMode = useEditMode();
   const collection = useCardCollection();
@@ -60,6 +70,7 @@ export function CardControls({
       className={cn(
         // Outline and toolbar stay inside the card: carousels clip their slides.
         "relative h-full rounded-3xl outline-2 outline-dashed -outline-offset-2 outline-primary/50",
+        toolbar === "side" && "py-2 pr-2 pl-44",
         className,
       )}
     >
@@ -75,7 +86,10 @@ export function CardControls({
         dir="rtl"
         onClick={stop}
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute top-2 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-gray-900/90 px-1 py-0.5 text-white shadow-lg"
+        className={cn(
+          "absolute z-20 flex items-center gap-0.5 rounded-full bg-gray-900/90 px-1 py-0.5 text-white shadow-lg",
+          toolbar === "side" ? "left-2 top-1/2 -translate-y-1/2" : "top-2 left-1/2 -translate-x-1/2",
+        )}
       >
         {busyId === id ? (
           <Loader2 className="m-1.5 h-4 w-4 animate-spin" />

@@ -1,5 +1,5 @@
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import Info from "@/components/contact/info";
 import ContactFrom from "@/components/contact/contactFrom";
 import { Metadata } from "next";
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <HeroBanner title="تواصل معنا" subtitle="نسعد بتواصلك معنا في أي وقت" />
+      <EditableHeroBanner
+        k="contact" title="تواصل معنا" subtitle="نسعد بتواصلك معنا في أي وقت" />
 
       <Breadcrumb
         items={[

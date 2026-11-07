@@ -1,8 +1,9 @@
 import Breadcrumbs from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import { ImageCardWithModal } from "@/components/ui/imageCardWithModal";
 import { type ProjectsProps } from "@/types/projects";
 import { Metadata } from "next";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 export const metadata: Metadata = {
   title: "المشاريع - مركز همم",
@@ -18,7 +19,9 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <HeroBanner
+      <AdminShortcut href="/admin/projects" label="إدارة المشاريع في لوحة التحكم" />
+      <EditableHeroBanner
+        k="projects"
         title="المشاريع"
         subtitle="مشاريع نوعية تستهدف شرائح مختلفة من المجتمع"
       />

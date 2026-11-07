@@ -1,5 +1,5 @@
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import JoinForm from "@/components/join/joinForm";
 import { Metadata } from "next";
 
@@ -11,14 +11,15 @@ export const metadata: Metadata = {
 export default function JoinPage() {
   return (
     <>
-      <HeroBanner
+      <EditableHeroBanner
+        k="join"
         title="انضم إلى فريقنا"
         subtitle="كن جزءاً من رحلة بناء جيل واعٍ ومتميز"
       />
       <Breadcrumb
         items={[
           { label: "الصفحة الرئيسية", path: "/" },
-          { label: "اضمن كمدرب", path: "/join" },
+          { label: "انضم كمدرب", path: "/join" },
         ]}
       />
       <JoinForm />

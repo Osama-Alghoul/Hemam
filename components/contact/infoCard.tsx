@@ -5,8 +5,8 @@ export default function InfoCard({
   info,
   Icon,
 }: {
-  title: string;
-  info: string;
+  title: React.ReactNode;
+  info: React.ReactNode;
   Icon: any;
 }) {
   return (
@@ -16,8 +16,8 @@ export default function InfoCard({
           <Icon className="h-6 w-6 text-white" />
         </div>
         <div>
-          <h3 className="font-bold text-lg mb-2">{title}</h3>
-          <p className="text-muted-foreground">{info}</p>
+          {typeof title === "string" ? <h3 className="font-bold text-lg mb-2">{title}</h3> : title}
+          {typeof info === "string" ? <p className="text-muted-foreground">{info}</p> : info}
         </div>
       </CardContent>
     </Card>

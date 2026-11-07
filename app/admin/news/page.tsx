@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useEditDeepLink } from "@/hooks/use-edit-deep-link";
 import {
   Card,
   CardContent,
@@ -75,6 +76,9 @@ export default function NewsAdminPage() {
     setSelectedNews(item);
     setDialogOpen(true);
   };
+
+  // ?edit=<id> from the public site's shortcut.
+  useEditDeepLink(loading, news, handleEdit);
 
   const handleCreate = () => {
     setSelectedNews(null);

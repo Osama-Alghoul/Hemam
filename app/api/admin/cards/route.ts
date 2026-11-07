@@ -4,24 +4,33 @@ import { cookies } from "next/headers";
 const BASE_URL = process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
 
 /**
- * In-place card editing for the database-backed cards (statistics,
- * partners, trainers). Multipart body:
+ * In-place card editing for the database-backed cards (the about page's
+ * goals, statistics, partners, trainers). Multipart body:
  *   resource, op (create | update | delete | reorder), id, ids (JSON),
  *   the card's fields, and an optional `image` file.
  * Only the fields listed here are forwarded, under the backend's names.
  */
 const RESOURCES = {
+  aboutGoals: {
+    path: "goals",
+    fields: { text: "text" },
+    image: false,
+    json: true,
+  },
   statistics: {
+    path: "statistics",
     fields: { title: "title", count: "count", icon_name: "icon_name" },
     image: false,
     json: true,
   },
   partners: {
+    path: "partners",
     fields: { name: "name" },
     image: true,
     json: false,
   },
   trainers: {
+    path: "trainers",
     fields: {
       name: "name_ar",
       bio: "bio_ar",
@@ -62,6 +71,7 @@ export async function POST(request: Request) {
   }
 
   const base = `${BASE_URL}/api/admin`;
+  const path = config.path;
   const headers: Record<string, string> = {
     Accept: "application/json",
     Cookie: `admin_token=${token.value}`,
@@ -78,11 +88,11 @@ export async function POST(request: Request) {
     } catch {
       return error("ترتيب غير صحيح.");
     }
-    url = `${base}/reorder/${resource}`;
+    url = `${base}/reorder/${path}`;
     headers["Content-Type"] = "application/json";
     body = JSON.stringify({ ids });
   } else if (op === "delete") {
-    url = `${base}/${resource}/${id}`;
+    url = `${base}/${path}/${id}`;
     method = "DELETE";
   } else if (op === "create" || op === "update") {
     // Copy the whitelisted fields under the backend's names.
@@ -96,7 +106,7 @@ export async function POST(request: Request) {
     if (config.json) {
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(Object.fromEntries(values));
-      url = op === "create" ? `${base}/${resource}` : `${base}/${resource}/${id}`;
+      url = op === "create" ? `${base}/${path}` : `${base}/${path}/${id}`;
       method = op === "create" ? "POST" : "PUT";
     } else {
       const out = new FormData();
@@ -108,7 +118,7 @@ export async function POST(request: Request) {
       // POST with Laravel's method override; partners' update is a POST.
       if (op === "update" && resource === "trainers") out.append("_method", "PUT");
       body = out;
-      url = op === "create" ? `${base}/${resource}` : `${base}/${resource}/${id}`;
+      url = op === "create" ? `${base}/${path}` : `${base}/${path}/${id}`;
     }
   } else {
     return error("عملية غير معروفة.");

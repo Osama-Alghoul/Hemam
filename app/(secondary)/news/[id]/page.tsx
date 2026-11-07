@@ -5,6 +5,7 @@ import { getNewsItem } from "@/lib/api";
 import { NewsItem } from "@/types/news";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 const STORAGE_URL = process.env.NEXT_PUBLIC_STORAGE || "";
 
@@ -49,6 +50,7 @@ export default async function News({
 
   return (
     <section className="py-20 min-h-[60vh] flex items-center">
+      <AdminShortcut href={`/admin/news?edit=${id}`} label="تعديل الخبر في لوحة التحكم" />
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="relative h-[300px] md:h-[400px] w-full">

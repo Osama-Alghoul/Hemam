@@ -1,8 +1,9 @@
 import Breadcrumb from "@/components/ui/breadcrumb";
-import HeroBanner from "@/components/ui/heroBanner";
+import EditableHeroBanner from "@/components/editable/editable-hero-banner";
 import { type AnnualProgramsProps } from "@/types/annual";
 import ProgramsList from "@/components/ProgramsList";
 import { Metadata } from "next";
+import { AdminShortcut } from "@/components/editable/admin-shortcut";
 
 export const metadata: Metadata = {
   title: "البرامج - مركز همم",
@@ -30,7 +31,9 @@ export default async function AnuualProgramsPage() {
 
   return (
     <>
-      <HeroBanner
+      <AdminShortcut href="/admin/programs" label="إدارة البرامج في لوحة التحكم" />
+      <EditableHeroBanner
+        k="programs"
         title="برامجنا السنوية"
         subtitle="برامج متنوعة على مدار العام لتطوير مهارات الشباب"
       />
