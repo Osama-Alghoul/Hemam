@@ -3,6 +3,8 @@ import { Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ToasterProvider from "@/components/ToasterProvider";
+import { EditModeProvider } from "@/components/editable/edit-mode-provider";
+import { getIsAdmin } from "@/lib/page-content";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 const baseUrl = process.env.NEXT_PUBLIC_API || "";
@@ -51,11 +53,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Only a logged-in admin gets the in-place editor (and its JS).
+  const isAdmin = await getIsAdmin();
+
   return (
     <html lang="ar" dir="rtl">
       <head>
@@ -69,7 +74,7 @@ export default function RootLayout({
       <body className={`${cairo.className} font-sans antialiased`}>
         <main>
           <ToasterProvider />
-          {children}
+          {isAdmin ? <EditModeProvider>{children}</EditModeProvider> : children}
         </main>
         <Analytics />
       </body>
