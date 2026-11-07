@@ -1,9 +1,7 @@
 "use client";
 
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
@@ -13,25 +11,10 @@ import { usePathname } from "next/navigation";
 import { Check, Loader2, Pencil, Undo2, X } from "lucide-react";
 import toast from "react-hot-toast";
 import { savePageContent } from "@/app/actions/page-content";
+import { EditModeContext, type Draft } from "./context";
 
 // Rendered only for a logged-in admin (see app/layout.tsx), so visitors never
 // load this file.
-
-type EditModeContextValue = {
-  editing: boolean;
-  /** Unsaved edits, by content key. "" means "restore the default text". */
-  drafts: Record<string, string>;
-  /** Pass null when the text is back to its saved value. */
-  setDraft: (key: string, value: string | null) => void;
-  /** Bumped on save/discard so editable elements remount with fresh text. */
-  version: number;
-};
-
-const EditModeContext = createContext<EditModeContextValue | null>(null);
-
-export function useEditMode() {
-  return useContext(EditModeContext);
-}
 
 const STORAGE_KEY = "hemam:edit-mode";
 
@@ -40,9 +23,16 @@ export function EditModeProvider({ children }: { children: React.ReactNode }) {
   const onAdminPages = pathname?.startsWith("/admin") ?? false;
 
   const [editing, setEditing] = useState(false);
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [version, setVersion] = useState(0);
   const [isSaving, startSaving] = useTransition();
+
+  // Fetch the editors' code ahead of time (they're split out so visitors
+  // never load them), so turning on edit mode doesn't flash empty links.
+  useEffect(() => {
+    void import("./link-editor");
+    void import("./image-editor-dialog");
+  }, []);
 
   // Remember edit mode across page navigations and reloads in this tab.
   useEffect(() => {
@@ -58,14 +48,14 @@ export function EditModeProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   };
 
-  const setDraft = useCallback((key: string, value: string | null) => {
+  const setDraft = useCallback((key: string, value: Draft | null) => {
     setDrafts((prev) => {
       if (value === null) {
         if (!(key in prev)) return prev;
         const { [key]: _, ...rest } = prev;
         return rest;
       }
-      if (prev[key] === value) return prev;
+      if (JSON.stringify(prev[key]) === JSON.stringify(value)) return prev;
       return { ...prev, [key]: value };
     });
   }, []);

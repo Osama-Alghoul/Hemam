@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/navbar";
+import { SiteNavbar } from "@/components/site-navbar";
 import Footer from "@/components/footer";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <Navbar />
+      <SiteNavbar />
       {children}
       <Footer />
     </>

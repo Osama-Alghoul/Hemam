@@ -12,7 +12,8 @@ import { ImageCardWithModal } from "../ui/imageCardWithModal";
 import { getNews } from "@/lib/api";
 import { NewsItem } from "@/types/news";
 
-export default function News() {
+/** `title` lets the (server) homepage pass in an editable heading. */
+export default function News({ title }: { title?: React.ReactNode }) {
   const [news, setNews] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -43,7 +44,9 @@ export default function News() {
   return (
     <section className="py-20 bg-slate-50">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">أخبارنا</h2>
+        {title ?? (
+          <h2 className="text-4xl font-bold text-center mb-12">أخبارنا</h2>
+        )}
         <Carousel
           opts={{
             align: "start",

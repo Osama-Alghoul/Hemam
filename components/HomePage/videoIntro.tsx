@@ -1,5 +1,6 @@
 import LazyYouTubeVideo from "./YTimport";
 import { getVideo } from "@/lib/api";
+import { EditableText } from "@/components/editable/editable-text";
 
 function getYouTubeId(url: string) {
   if (!url) return null;
@@ -30,10 +31,12 @@ export default async function VideoIntro() {
     <section className="py-16 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-4">تعرف على همم</h2>
-          <p className="text-center text-muted-foreground mb-8 text-lg">
+          <EditableText k="home.video.title" as="h2" className="text-4xl font-bold text-center mb-4">
+            تعرف على همم
+          </EditableText>
+          <EditableText k="home.video.subtitle" as="p" className="text-center text-muted-foreground mb-8 text-lg">
             شاهد رحلتنا في بناء جيل واعٍ ومتميز
-          </p>
+          </EditableText>
           <div className="aspect-video bg-card rounded-3xl shadow-lg overflow-hidden">
             <LazyYouTubeVideo videoId={videoId} />
           </div>

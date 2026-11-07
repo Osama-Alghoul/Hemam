@@ -4,7 +4,8 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import ToasterProvider from "@/components/ToasterProvider";
 import { EditModeProvider } from "@/components/editable/edit-mode-provider";
-import { getIsAdmin } from "@/lib/page-content";
+import { getIsAdmin, getSavedText } from "@/lib/page-content";
+import { HERO_BACKGROUND_DEFAULT } from "@/components/HomePage/hero";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"] });
 const baseUrl = process.env.NEXT_PUBLIC_API || "";
@@ -59,14 +60,17 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   // Only a logged-in admin gets the in-place editor (and its JS).
-  const isAdmin = await getIsAdmin();
+  const [isAdmin, heroBackground] = await Promise.all([
+    getIsAdmin(),
+    getSavedText("home.hero.background"),
+  ]);
 
   return (
     <html lang="ar" dir="rtl">
       <head>
         <link
           rel="preload"
-          href="/HeroImage.jpg"
+          href={heroBackground ?? HERO_BACKGROUND_DEFAULT}
           as="image"
           fetchPriority="high"
         />

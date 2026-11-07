@@ -28,7 +28,8 @@ export async function EditableText({
     getPageContent(),
     getIsAdmin(),
   ]);
-  const saved = content[k];
+  const value = content[k];
+  const saved = typeof value === "string" ? value : undefined;
 
   if (!isAdmin) {
     return (

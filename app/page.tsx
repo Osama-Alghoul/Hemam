@@ -7,7 +7,8 @@ import Partners from "@/components/HomePage/partners";
 import Contact from "@/components/HomePage/contact";
 import Donation from "@/components/HomePage/dontations";
 import Map from "@/components/HomePage/map";
-import { Navbar } from "@/components/navbar";
+import { SiteNavbar } from "@/components/site-navbar";
+import { EditableText } from "@/components/editable/editable-text";
 import Footer from "@/components/footer";
 import WhatsAppBtn from "@/components/WAbtn";
 import News from "@/components/HomePage/news";
@@ -21,10 +22,20 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Navbar />
+      <SiteNavbar />
       <Hero />
       <VideoIntro />
-      <News />
+      <News
+        title={
+          <EditableText
+            k="home.news.title"
+            as="h2"
+            className="text-4xl font-bold text-center mb-12"
+          >
+            أخبارنا
+          </EditableText>
+        }
+      />
       <Goals />
       <Achievements />
       <Map />

@@ -1,6 +1,5 @@
 "use client";
 
-import Footer from "@/components/footer";
 import { Navbar } from "@/components/navbar";
 
 export default function error() {
@@ -12,7 +11,6 @@ export default function error() {
           <h1 className="text-red-400 md:text-5xl text-3xl">حدث خطأ ما!</h1>
         </div>
       </div>
-      <Footer />
     </>
   );
 }

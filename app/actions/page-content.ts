@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { updateTag } from "next/cache";
 import { PAGE_CONTENT_TAG } from "@/lib/page-content";
+import type { Draft } from "@/components/editable/context";
 
 const API_BASE =
   process.env.BASE_API_URL || process.env.NEXT_PUBLIC_API || "";
@@ -10,10 +11,11 @@ const API_BASE =
 export type SaveContentResult = { ok: true } | { ok: false; message: string };
 
 /**
- * Saves edited texts. An empty value restores the component's default text.
+ * Saves edited texts and links. "" restores the component's default
+ * (for an image key it also deletes the uploaded file).
  */
 export async function savePageContent(
-  entries: { key: string; value: string }[],
+  entries: { key: string; value: Draft }[],
 ): Promise<SaveContentResult> {
   if (entries.length === 0) return { ok: true };
 

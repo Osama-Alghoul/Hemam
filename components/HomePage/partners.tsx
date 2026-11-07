@@ -7,6 +7,7 @@ import {
   CarouselPrevious,
 } from "../ui/carousel";
 import { getPartners } from "@/lib/api";
+import { EditableText } from "@/components/editable/editable-text";
 
 export default async function Partners() {
   const defaultPartners = [
@@ -35,7 +36,9 @@ export default async function Partners() {
   return (
     <section className="py-20">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">شركاؤنا</h2>
+        <EditableText k="home.partners.title" as="h2" className="text-4xl font-bold text-center mb-12">
+            شركاؤنا
+          </EditableText>
         <Carousel
           opts={{
             align: "start",

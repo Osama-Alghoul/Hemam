@@ -1,6 +1,7 @@
 import { BriefcaseBusiness, Earth, PenTool, Users } from "lucide-react";
 import AnimatedAchievementCard from "./achivmentCard";
 import { StatisticsResponse } from "@/types/statistics";
+import { EditableText } from "@/components/editable/editable-text";
 
 export default async function Achievements() {
   const BASE_URL = process.env.BASE_API_URL;
@@ -26,7 +27,9 @@ export default async function Achievements() {
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">إنجازاتنا</h2>
+          <EditableText k="home.achievements.title" as="h2" className="text-4xl font-bold mb-4">
+            إنجازاتنا
+          </EditableText>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
           {statistics?.data?.map((stat, index) => (

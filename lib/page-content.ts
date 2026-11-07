@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
+import type { LinkValue } from "@/components/editable/values";
 
 // Server-only helpers for the in-place content editor.
 
@@ -8,14 +9,15 @@ const API_BASE =
 
 export const PAGE_CONTENT_TAG = "page-content";
 
-export type PageContent = Record<string, string>;
+/** Text and image values are strings (an image is its URL); links are objects. */
+export type PageContent = Record<string, string | LinkValue>;
 
 /**
  * Every saved value as {key: value}. A key with no saved value is simply
- * absent, and the component shows its built-in default text.
+ * absent, and the component shows its built-in default.
  *
- * Cached in Next's data cache (shared by all visitors) and invalidated with
- * `updateTag(PAGE_CONTENT_TAG)` when an admin saves.
+ * Cached in Next's data cache (shared by all visitors) and expired when an
+ * admin saves (`updateTag`/`revalidateTag` on PAGE_CONTENT_TAG).
  */
 export const getPageContent = cache(async (): Promise<PageContent> => {
   try {
@@ -31,6 +33,20 @@ export const getPageContent = cache(async (): Promise<PageContent> => {
     return {};
   }
 });
+
+/** The saved text (or image URL) for a key, or undefined. */
+export async function getSavedText(key: string): Promise<string | undefined> {
+  const value = (await getPageContent())[key];
+  return typeof value === "string" ? value : undefined;
+}
+
+/** The saved link for a key, or undefined. */
+export async function getSavedLink(key: string): Promise<LinkValue | undefined> {
+  const value = (await getPageContent())[key];
+  return value && typeof value === "object" && typeof value.url === "string"
+    ? { label: value.label ?? "", url: value.url }
+    : undefined;
+}
 
 /**
  * True when the visitor holds an admin_token the backend still accepts.
@@ -55,3 +71,8 @@ export const getIsAdmin = cache(async (): Promise<boolean> => {
     return false;
   }
 });
+
+/** "+972 52-480 9090" → "tel:+972524809090". */
+export function telHref(phone: string) {
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}

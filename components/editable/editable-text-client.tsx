@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { useEditMode } from "./edit-mode-provider";
+import { useEditMode } from "./context";
 
 type Props = {
   k: string;
@@ -25,11 +25,12 @@ function normalize(text: string) {
 export function EditableTextClient({ k, as: Tag, className, fallback, saved }: Props) {
   const editMode = useEditMode();
   const current = saved ?? fallback;
+  const draft = editMode?.drafts[k];
 
   if (!editMode?.editing) {
     return (
       <Tag className={cn(className, "whitespace-pre-line")}>
-        {editMode?.drafts[k] ?? current}
+        {typeof draft === "string" && draft !== "" ? draft : current}
       </Tag>
     );
   }
@@ -61,11 +62,23 @@ function EditableField({
   current: string;
 }) {
   const editMode = useEditMode()!;
-  const isDirty = k in editMode.drafts;
+  const ref = useRef<HTMLElement>(null);
+  const draft = editMode.drafts[k];
+  const isDirty = draft !== undefined;
+  const draftText = typeof draft === "string" ? draft : undefined;
 
   // The element is uncontrolled while typing: React renders this text once,
   // and never touches it again, so the caret doesn't jump.
-  const [initialText] = useState(() => editMode.drafts[k] ?? current);
+  const [initialText] = useState(() => draftText ?? current);
+
+  // The same key can appear twice on a page (the phone in the contact
+  // section and the footer). Mirror edits made in the other copy.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || document.activeElement === el) return;
+    const wanted = draftText ?? current;
+    if (normalize(el.innerText) !== wanted) el.innerText = wanted;
+  }, [draftText, current]);
 
   const onInput = (e: React.FormEvent<HTMLElement>) => {
     const text = normalize(e.currentTarget.innerText);
@@ -85,6 +98,7 @@ function EditableField({
 
   return (
     <Tag
+      ref={ref as React.Ref<never>}
       contentEditable="plaintext-only"
       suppressContentEditableWarning
       spellCheck={false}
@@ -96,6 +110,8 @@ function EditableField({
       onInput={onInput}
       onPaste={onPaste}
       onKeyDown={onKeyDown}
+      // Text inside a link (phone, email) must not navigate while editing.
+      onClick={(e) => e.preventDefault()}
       className={cn(
         className,
         "whitespace-pre-line cursor-text rounded-sm outline-2 outline-dashed outline-offset-4 transition-[outline-color]",

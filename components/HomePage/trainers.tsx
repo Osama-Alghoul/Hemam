@@ -7,6 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "../ui/carousel";
+import { EditableText } from "@/components/editable/editable-text";
 
 export default async function Trainers() {
   const BASE_URL = process.env.BASE_API_URL;
@@ -32,7 +33,9 @@ export default async function Trainers() {
   return (
     <section className="py-20 bg-muted/30">
       <div className="container mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-12">مدربونا</h2>
+        <EditableText k="home.trainers.title" as="h2" className="text-4xl font-bold text-center mb-12">
+            مدربونا
+          </EditableText>
         <div className="relative">
           <Carousel
             opts={{

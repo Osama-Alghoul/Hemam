@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 import {
   Facebook,
@@ -8,6 +7,15 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
+import { EditableText } from "@/components/editable/editable-text";
+import { EditableLink } from "@/components/editable/editable-link";
+import { EditableImage } from "@/components/editable/editable-image";
+import { SITE_EMAIL_DEFAULT } from "@/components/HomePage/contact";
+
+const quickLinkClass =
+  "text-muted-foreground hover:text-primary transition-colors";
+const socialClass =
+  "text-muted-foreground hover:text-primary transition-colors";
 
 export default function Footer() {
   return (
@@ -16,65 +24,97 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Logo and Description */}
           <div className="col-span-1 md:col-span-2">
-            <Image
-              src="/images/himam-logo.png"
-              alt="همم"
-              width={150}
-              height={75}
-              className="h-16 w-auto mb-4"
-            />
-            <p className="text-muted-foreground leading-relaxed">
-              منظمة همم لتطوير الشباب وبناء جيل واعٍ من خلال البرامج التعليمية
-              والمخيمات والمشاريع المتنوعة
-            </p>
+            <div className="mb-4">
+              <EditableImage
+                k="footer.logo"
+                fallback="/images/himam-logo.png"
+                label="شعار الفوتر"
+                maxWidth={600}
+              >
+                {(src) => (
+                  <Image
+                    src={src}
+                    alt="همم"
+                    width={150}
+                    height={75}
+                    className="h-16 w-auto"
+                  />
+                )}
+              </EditableImage>
+            </div>
+            <EditableText
+              k="footer.about"
+              as="p"
+              className="text-muted-foreground leading-relaxed"
+            >
+              منظمة همم لتطوير الشباب وبناء جيل واعٍ من خلال البرامج التعليمية والمخيمات والمشاريع المتنوعة
+            </EditableText>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-bold text-lg mb-4">روابط سريعة</h3>
+            <EditableText
+              k="footer.links_title"
+              as="h3"
+              className="font-bold text-lg mb-4"
+            >
+              روابط سريعة
+            </EditableText>
             <ul className="space-y-2">
               <li>
-                <Link
+                <EditableLink
+                  k="footer.link_1"
+                  label="برامجنا"
                   href="/programs"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  برامجنا
-                </Link>
+                  className={quickLinkClass}
+                />
               </li>
               <li>
-                <Link
+                <EditableLink
+                  k="footer.link_2"
+                  label="انضم كمدرب"
                   href="/join"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  انضم كمدرب
-                </Link>
+                  className={quickLinkClass}
+                />
               </li>
               <li>
-                <Link
+                <EditableLink
+                  k="footer.link_3"
+                  label="آراء المشاركين"
                   href="/reviews"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  آراء المشاركين
-                </Link>
+                  className={quickLinkClass}
+                />
               </li>
             </ul>
           </div>
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-bold text-lg mb-4">تواصل معنا</h3>
+            <EditableText
+              k="footer.contact_title"
+              as="h3"
+              className="font-bold text-lg mb-4"
+            >
+              تواصل معنا
+            </EditableText>
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                <span>+972524809090</span>
+                <EditableText k="site.phone" as="span">
+                  +972524809090
+                </EditableText>
               </li>
               <li className="flex items-center gap-2 text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span>rowadhimam@gmail.com</span>
+                <EditableText k="site.email" as="span">
+                  {SITE_EMAIL_DEFAULT}
+                </EditableText>
               </li>
               <li className="flex items-start gap-2 text-muted-foreground">
                 <MapPin className="h-4 w-4 mt-1" />
-                <span>القدس، فلسطين</span>
+                <EditableText k="site.address" as="span">
+                  القدس، فلسطين
+                </EditableText>
               </li>
             </ul>
           </div>
@@ -82,37 +122,41 @@ export default function Footer() {
 
         {/* Social Media */}
         <div className="border-t border-border pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-muted-foreground text-sm">
+          <EditableText
+            k="footer.copyright"
+            as="p"
+            className="text-muted-foreground text-sm"
+          >
             © 2025 مركز همم - جميع الحقوق محفوظة
-          </p>
+          </EditableText>
           <div className="flex items-center gap-4">
-            <a
+            <EditableLink
+              k="footer.social.facebook"
               href="https://www.facebook.com/rowwad.himam"
-              target="_blank"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Facebook"
-              title="Facebook"
+              hideLabel
+              ariaLabel="Facebook"
+              className={socialClass}
             >
               <Facebook className="h-5 w-5" />
-            </a>
-            <a
+            </EditableLink>
+            <EditableLink
+              k="footer.social.instagram"
               href="https://www.instagram.com/rowwad.himam/"
-              target="_blank"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Instagram"
-              title="Instagram"
+              hideLabel
+              ariaLabel="Instagram"
+              className={socialClass}
             >
               <Instagram className="h-5 w-5" />
-            </a>
-            <a
+            </EditableLink>
+            <EditableLink
+              k="footer.social.youtube"
               href="https://www.youtube.com/channel/UC951WVOa09tYJCAQ31CbqSQ"
-              target="_blank"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Youtube"
-              title="Youtube"
+              hideLabel
+              ariaLabel="Youtube"
+              className={socialClass}
             >
               <Youtube className="h-5 w-5" />
-            </a>
+            </EditableLink>
           </div>
         </div>
       </div>
