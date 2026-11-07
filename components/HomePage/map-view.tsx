@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { mapTiles } from "@/lib/map-tiles";
 import type { Location, MapViewProps } from "@/types/map";
 
 // Fix for default marker icons in Leaflet with Next.js
@@ -97,10 +98,7 @@ export default function MapView({
       className="w-full h-full z-0"
       zoomControl={false}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-      />
+      <TileLayer attribution={mapTiles.attribution} url={mapTiles.url} />
 
       {locations.map((loc) => (
         <Marker

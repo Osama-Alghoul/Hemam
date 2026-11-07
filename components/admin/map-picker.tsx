@@ -10,6 +10,7 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { mapTiles } from "@/lib/map-tiles";
 
 // Fix for default marker icons in Leaflet with Next.js
 const customIcon = new L.Icon({
@@ -85,8 +86,8 @@ export default function MapPicker({
         style={{ height: "100%", width: "100%" }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution={mapTiles.attribution}
+          url={mapTiles.url}
         />
         <MapEvents onChange={onChange} />
         {position && <Marker position={position} icon={customIcon} />}
