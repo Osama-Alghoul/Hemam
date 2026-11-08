@@ -36,6 +36,10 @@ export default function AdminLoginPage() {
       const data = await res.json();
       if (res.ok) {
         router.push("/admin/dashboard");
+        // The root layout decides whether to mount the editor, and layouts
+        // don't re-render on client navigation, so refetch them now that
+        // the admin cookie exists.
+        router.refresh();
       } else {
         toast.error(data.message || "حدث خطأ أثناء تسجيل الدخول");
       }

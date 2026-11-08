@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cairo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+// @ts-expect-error Next.js processes global CSS imports at build time.
 import "./globals.css";
 import ToasterProvider from "@/components/ToasterProvider";
 import { EditModeProvider } from "@/components/editable/edit-mode-provider";

@@ -66,6 +66,8 @@ export function AdminSidebar() {
     }
     localStorage.removeItem("admin_token");
     router.push("/admin/login");
+    // Drop the editor the root layout mounted for the admin session.
+    router.refresh();
   };
 
   return (
