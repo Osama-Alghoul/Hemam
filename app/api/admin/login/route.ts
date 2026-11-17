@@ -1,5 +1,13 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { exchangeForAcademyToken } from "@/lib/academy-sso";
+import {
+  ACADEMY_TOKEN_COOKIE,
+  ACADEMY_USER_COOKIE,
+  SITE_TOKEN_COOKIE,
+  expiredCookieOptions,
+  sessionCookieOptions,
+} from "@/lib/session-cookies";
 
 const API_BASE = process.env.BASE_API_URL;
 const BACKEND_API_URL = `${API_BASE}/api/admin/login`;
@@ -41,13 +49,26 @@ export async function POST(request: Request) {
     const data = await backendResponse.json();
 
     if (tokenValue) {
+      const siteToken = decodeURIComponent(tokenValue);
       const cookiestore = await cookies();
-      cookiestore.set("admin_token", decodeURIComponent(tokenValue), {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "strict",
-        path: "/",
-      });
+      cookiestore.set(
+        SITE_TOKEN_COOKIE,
+        siteToken,
+        sessionCookieOptions({ httpOnly: true }),
+      );
+
+      // Cross-site login: a linked account is signed into the academy too.
+      // An unlinked one leaves any academy session as it is.
+      const academyToken = await exchangeForAcademyToken(siteToken);
+      if (academyToken) {
+        cookiestore.set(
+          ACADEMY_TOKEN_COOKIE,
+          academyToken,
+          sessionCookieOptions({ httpOnly: true }),
+        );
+        // The academy refetches its cached user for the new token.
+        cookiestore.set(ACADEMY_USER_COOKIE, "", expiredCookieOptions());
+      }
     }
 
     return NextResponse.json(
