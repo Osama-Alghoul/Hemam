@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { getAcademyDashboardUrl } from "@/app/admin/actions";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +24,7 @@ import {
   Film,
   Handshake,
   Info,
+  GraduationCap,
 } from "lucide-react";
 
 const navigation = [
@@ -52,6 +55,13 @@ const navigation = [
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
+  // Cross-site login: a link to the academy for accounts signed into it too.
+  const [academyUrl, setAcademyUrl] = useState<string | null>(null);
+  useEffect(() => {
+    getAcademyDashboardUrl()
+      .then(setAcademyUrl)
+      .catch(() => setAcademyUrl(null));
+  }, []);
 
   const handleLogout = async () => {
     try {
@@ -99,7 +109,16 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="p-3 border-t border-border">
+      <div className="p-3 border-t border-border space-y-1">
+        {academyUrl ? (
+          <a
+            href={academyUrl}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-primary hover:bg-accent transition-colors"
+          >
+            <GraduationCap className="w-5 h-5 shrink-0" />
+            لوحة الأكاديمية
+          </a>
+        ) : null}
         <Button
           variant="ghost"
           className="w-full justify-start gap-3 text-muted-foreground hover:text-destructive hover:bg-destructive/10"

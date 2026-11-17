@@ -1,9 +1,20 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SITE_TOKEN_COOKIE, moveHostOnlyCookies } from "@/lib/session-cookies";
 
 export function middleware(request: NextRequest) {
+  const response = route(request);
+  // Cross-site login: move an old host-only admin_token to the shared
+  // domain scope, once per browser (see lib/session-cookies.ts).
+  moveHostOnlyCookies(request, response, [
+    { name: SITE_TOKEN_COOKIE, httpOnly: true },
+  ]);
+  return response;
+}
+
+function route(request: NextRequest): NextResponse {
   const { pathname } = request.nextUrl
-  const adminToken = request.cookies.get('admin_token')
+  const adminToken = request.cookies.get(SITE_TOKEN_COOKIE)
 
   // Check if the path is in the admin section
   if (pathname.startsWith('/admin')) {
